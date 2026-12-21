@@ -1,0 +1,165 @@
+import { useEffect, useRef, useState } from 'react'
+import { Search, Sparkles } from 'lucide-react'
+import AdSlot from '../components/AdSlot'
+import Badge from '../components/Badge'
+import { shell } from '../components/Layout'
+import { categories, tools } from '../data/tools'
+import type { Category, Tool } from '../data/tools'
+import { Link } from '../lib/router'
+
+const cardClasses =
+  'group relative flex min-h-[92px] w-full items-center gap-3.5 rounded-[14px] border border-line bg-surface p-4 text-left shadow-[0_1px_2px_#171b3310] transition hover:border-accent/55 hover:bg-soft'
+
+function ToolCard({ tool }: { tool: Tool }) {
+  const Icon = tool.icon
+  return (
+    <Link href={`/${tool.slug}`} className={cardClasses}>
+      <span className="grid size-11 shrink-0 place-items-center rounded-[11px] bg-tint text-accent">
+        <Icon size={20} strokeWidth={1.7} aria-hidden="true" />
+      </span>
+      <span className="min-w-0 flex-1">
+        <span className="flex flex-wrap items-center gap-x-2 gap-y-1 pr-5">
+          <span className="text-[15px] font-bold tracking-[-0.025em]">{tool.name}</span>
+          <Badge tone={tool.mode === 'edge' ? 'accent' : 'neutral'}>{tool.mode === 'edge' ? 'Edge' : 'Browser'}</Badge>
+        </span>
+        <span title={tool.shortDescription} className="mt-1 block truncate text-sm leading-[1.45] text-muted">
+          {tool.shortDescription}
+        </span>
+      </span>
+      <span className="absolute right-4 top-[18px] text-muted transition-colors group-hover:text-accent" aria-hidden="true">
+        <ArrowForward />
+      </span>
+    </Link>
+  )
+}
+
+function ArrowForward() {
+  return (
+    <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M7 17 17 7M7 7h10v10" />
+    </svg>
+  )
+}
+
+export default function Home() {
+  const [category, setCategory] = useState<Category>('All')
+  const [query, setQuery] = useState('')
+  const search = useRef<HTMLInputElement>(null)
+
+  const visible = tools.filter((tool) => {
+    if (category !== 'All' && tool.category !== category) return false
+    const haystack = `${tool.name} ${tool.shortDescription} ${tool.keywords.join(' ')}`.toLowerCase()
+    return haystack.includes(query.trim().toLowerCase())
+  })
+
+  useEffect(() => {
+    const shortcut = (event: KeyboardEvent) => {
+      if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') {
+        event.preventDefault()
+        search.current?.focus()
+        return
+      }
+      if (event.key !== '/') return
+      const target = event.target as HTMLElement | null
+      const inField = target?.tagName === 'INPUT' || target?.tagName === 'TEXTAREA' || target?.isContentEditable === true
+      if (!inField) {
+        event.preventDefault()
+        search.current?.focus()
+      }
+    }
+    window.addEventListener('keydown', shortcut)
+    return () => window.removeEventListener('keydown', shortcut)
+  }, [])
+
+  function reset() {
+    setCategory('All')
+    setQuery('')
+  }
+
+  return (
+    <main>
+      <section className="relative isolate border-b border-line bg-[linear-gradient(180deg,var(--hero),var(--page))]">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(circle,var(--dots)_1px,transparent_1px)] [background-size:19px_19px] [mask-image:radial-gradient(ellipse_at_50%_13%,black,transparent_72%)]"
+        />
+        <div className={`${shell} flex flex-col items-center pb-10 pt-10 text-center sm:pb-[39px] sm:pt-[42px]`}>
+          <span className="inline-flex items-center gap-2 rounded-full border border-line bg-surface px-3 py-1.5 text-xs font-bold uppercase tracking-[0.15em] text-accent shadow-sm">
+            <Sparkles size={13} aria-hidden="true" /> The everyday toolkit
+          </span>
+          <h1 className="mt-[18px] text-[clamp(2.65rem,6.2vw,4.25rem)] font-extrabold leading-[1.025] tracking-[-0.073em]">
+            Every everyday tool,
+            <br />
+            <span className="text-accent">in one place.</span>
+          </h1>
+          <p className="mt-[18px] max-w-xl text-base leading-relaxed text-muted sm:text-[17px]">
+            Quick, free utilities for the little things you do online.
+            <br className="hidden sm:block" /> No installs, no sign-ups, just tools that work.
+          </p>
+          <div className="mt-7 flex h-[54px] w-full max-w-[520px] items-center gap-3 rounded-[12px] border border-line bg-surface px-4 text-left text-muted shadow-[0_4px_14px_#25275912] focus-within:border-accent">
+            <Search size={19} aria-hidden="true" />
+            <input
+              ref={search}
+              type="search"
+              value={query}
+              onChange={(event) => setQuery(event.target.value)}
+              className="h-full min-w-0 flex-1 rounded text-[15px] text-ink placeholder:text-muted"
+              aria-label="Search tools"
+              placeholder="Search tools..."
+            />
+            <kbd className="hidden shrink-0 rounded-md border border-line bg-soft px-2 py-1 font-sans text-xs font-semibold text-muted sm:block">
+              Ctrl K
+            </kbd>
+          </div>
+        </div>
+      </section>
+      <section className={`${shell} pb-10 pt-[26px]`} aria-labelledby="directory-heading">
+        <div
+          className="-m-1 flex gap-2 overflow-x-auto p-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden motion-safe:scroll-smooth lg:flex-wrap"
+          role="group"
+          aria-label="Filter tools by category"
+        >
+          {categories.map((item) => (
+            <button
+              key={item}
+              type="button"
+              aria-pressed={category === item}
+              onClick={() => setCategory(item)}
+              className={`min-h-11 shrink-0 whitespace-nowrap rounded-full border px-[15px] text-sm font-semibold transition-colors ${
+                category === item ? 'border-[#454bd6] bg-[#454bd6] text-white' : 'border-line bg-surface text-muted hover:border-accent hover:text-accent'
+              }`}
+            >
+              {item}
+            </button>
+          ))}
+        </div>
+        <div className="mb-3.5 mt-7 flex items-baseline justify-between gap-3">
+          <h2 id="directory-heading" className="text-[22px] font-[750] tracking-[-0.045em]">
+            {category === 'All' ? 'All tools' : category}
+          </h2>
+          <p className="text-sm font-medium text-muted" aria-live="polite">
+            {visible.length} {visible.length === 1 ? 'tool' : 'tools'}
+          </p>
+        </div>
+        {visible.length ? (
+          <div className="grid auto-rows-fr grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {visible.map((tool) => (
+              <ToolCard key={tool.slug} tool={tool} />
+            ))}
+          </div>
+        ) : (
+          <div className="rounded-[14px] border border-line bg-soft p-8 text-center">
+            <p className="text-base font-semibold">No tools found</p>
+            <p className="mt-1 text-sm text-muted">Try another search or category.</p>
+            <button type="button" onClick={reset} className="mt-2 min-h-11 px-3 text-sm font-semibold text-accent underline underline-offset-4">
+              Clear filters
+            </button>
+          </div>
+        )}
+        <div className="mt-8">
+          <AdSlot />
+        </div>
+      </section>
+    </main>
+  )
+}

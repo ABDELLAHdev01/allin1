@@ -2,12 +2,12 @@
 
 **100% free. No login. Files never leave your browser.**
 
-`allin1` is a minimal, ad-free, privacy-first suite of everyday web utilities. Every file-based tool runs entirely in your browser — nothing is uploaded, tracked, or stored. Network tools (speed test, domain lookups) run on tiny stateless edge routes that see nothing but the request itself.
+`allin1` is a minimal, privacy-first suite of everyday web utilities. Every file-based tool runs entirely in your browser — nothing is uploaded, tracked, or stored. Network tools (speed test, domain lookups) run on tiny stateless edge routes that see nothing but the request itself.
 
 ## Philosophy
 
 - **Privacy-first** — file processing happens client-side. User files never leave the browser.
-- **Free & ad-free** — no paywalls, no accounts, no trackers, no ads.
+- **Lightweight, non-intrusive ads** — clearly labeled, layout-reserving placements only (`<AdSlot />`). No paywalls, no accounts, no trackers.
 - **Fast** — static site on the edge, lazy-loaded tools, tiny payloads.
 - **Minimal UI** — light/dark mode, instant search (`Ctrl+K` or `/`), no clutter.
 

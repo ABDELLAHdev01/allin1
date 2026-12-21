@@ -29,7 +29,7 @@ Non-negotiable rules for every agent (human or AI) working in this repository. F
 - Light/dark mode: respect `prefers-color-scheme`, with a persisted user toggle.
 - Instant search: `Ctrl+K` or `/` focuses and filters the tool list.
 - Every tool implements all four states: **loading**, **empty** (initial), **error**, and **reset**.
-- No ads, no trackers, no analytics unless explicitly decided and recorded in this repo.
+- Ads render only through the shared `<AdSlot />` component — lightweight, non-intrusive, clearly labeled, with fixed min-heights to prevent layout shift. No trackers, no analytics unless explicitly decided and recorded in this repo.
 
 ## Verification Gate
 
