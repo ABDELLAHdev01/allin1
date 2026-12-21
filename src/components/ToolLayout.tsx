@@ -12,6 +12,9 @@ export interface ToolLayoutProps {
   sidebar?: ReactNode
 }
 
+/** Shared workspace card that every tool renders its controls and output in. */
+export const toolPanel = 'mt-6 rounded-[14px] border border-line bg-surface p-5 shadow-[0_1px_2px_#171b3310] sm:p-6'
+
 export default function ToolLayout({ slug, children, sidebar }: ToolLayoutProps) {
   const tool = findTool(slug)
   if (!tool) throw new Error(`ToolLayout: no tool registered for slug "${slug}"`)

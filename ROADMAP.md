@@ -4,19 +4,19 @@ Build order for allin1.app. Each phase ends in a green `npm run build` and a dep
 
 ## Phase 1 — Foundation
 
-- [ ] Vite + React 19 + TypeScript (strict) + Tailwind CSS scaffold
-- [ ] `src/data/tools.ts` registry (slug, title, description, icon, lazy import)
-- [ ] Minimal homepage: tool grid, `Ctrl+K` / `/` search, light/dark mode
-- [ ] Shared `<ToolLayout />` component
-- [ ] Shared `<Dropzone />` component (drag & drop + file picker)
+- [x] Vite + React 19 + TypeScript (strict) + Tailwind CSS scaffold
+- [x] `src/data/tools.ts` registry (slug, title, description, icon, lazy import)
+- [x] Minimal homepage: tool grid, `Ctrl+K` / `/` search, light/dark mode
+- [x] Shared `<ToolLayout />` component
+- [x] Shared `<Dropzone />` component (drag & drop + file picker)
 
 ## Phase 2 — Client-Side MVP
 
-- [ ] Image Converter — `webp-to-png` first, then PNG / JPG / WebP / AVIF in both directions (client-side via `<canvas>`)
-- [ ] Image Compressor — `browser-image-compression` with quality + target-size controls
-- [ ] Image to PDF — `jsPDF`
-- [ ] Merge PDF — `pdf-lib`
-- [ ] JSON Formatter — format / minify / validate
+- [x] Image Converter — `webp-to-png` first, then PNG / JPG / WebP / AVIF in both directions (client-side via `<canvas>`)
+- [x] Image Compressor — `browser-image-compression` with quality + target-size controls
+- [x] Image to PDF — `jsPDF`
+- [x] Merge PDF — `pdf-lib`
+- [x] JSON Formatter — format / minify / validate
 
 ## Phase 3 — Edge & Network
 

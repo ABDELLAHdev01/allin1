@@ -31,14 +31,14 @@ export const tools: Tool[] = [
     component: () => import('../tools/webp-to-png'),
   },
   {
-    slug: 'image-compressor',
+    slug: 'image-compress',
     name: 'Image Compressor',
     shortDescription: 'Make image files smaller.',
     category: 'Images',
     keywords: ['compress', 'image', 'size', 'optimize', 'quality'],
     icon: Shrink,
     mode: 'client',
-    component: () => import('../tools/image-compressor'),
+    component: () => import('../tools/image-compress'),
   },
   {
     slug: 'image-to-pdf',

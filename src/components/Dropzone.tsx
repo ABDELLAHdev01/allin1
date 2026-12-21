@@ -8,8 +8,10 @@ export interface DropzoneProps {
   title: string
   /** Secondary hint, e.g. "Up to 25 MB". */
   hint: string
-  /** Called with a validated file after a successful drop or pick. */
-  onSelect: (file: File) => void
+  /** Allow picking several files at once; every valid file is passed to onSelect. */
+  multiple?: boolean
+  /** Called with the validated file(s) after a successful drop or pick. */
+  onSelect: (files: File[]) => void
   /** Called when a rejected file is dropped or picked. */
   onError?: (message: string) => void
 }
@@ -26,37 +28,41 @@ function matchesAccept(file: File, accept: string): boolean {
   })
 }
 
-export default function Dropzone({ accept, title, hint, onSelect, onError }: DropzoneProps) {
+export default function Dropzone({ accept, title, hint, multiple = false, onSelect, onError }: DropzoneProps) {
   const [dragging, setDragging] = useState<boolean>(false)
   const [error, setError] = useState<string>('')
   const input = useRef<HTMLInputElement>(null)
 
-  function handleFile(candidate: File | undefined) {
-    if (!candidate) return
-    if (!matchesAccept(candidate, accept)) {
-      const message = `Unsupported file type. Expected ${accept}.`
+  function handleFiles(candidates: File[]) {
+    if (candidates.length === 0) return
+    const pool = multiple ? candidates : candidates.slice(0, 1)
+    const valid = pool.filter((file) => matchesAccept(file, accept))
+    if (valid.length > 0) {
+      setError('')
+      onSelect(valid)
+    }
+    const rejected = pool.length - valid.length
+    if (rejected > 0) {
+      const message = `Unsupported file type — expected ${accept}.`
       setError(message)
       onError?.(message)
-      return
     }
-    setError('')
-    onSelect(candidate)
   }
 
   function handleChange(event: ChangeEvent<HTMLInputElement>) {
-    handleFile(event.target.files?.[0])
+    handleFiles(Array.from(event.target.files ?? []))
     event.target.value = ''
   }
 
   function handleDrop(event: DragEvent<HTMLButtonElement>) {
     event.preventDefault()
     setDragging(false)
-    handleFile(event.dataTransfer.files[0])
+    handleFiles(Array.from(event.dataTransfer.files))
   }
 
   return (
     <div>
-      <input ref={input} type="file" accept={accept} className="hidden" onChange={handleChange} />
+      <input ref={input} type="file" accept={accept} multiple={multiple} className="hidden" onChange={handleChange} />
       <button
         type="button"
         aria-label={title}
