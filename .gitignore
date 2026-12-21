@@ -37,3 +37,8 @@ Thumbs.db
 coverage/
 *.tsbuildinfo
 .eslintcache
+
+# Playwright
+test-results/
+playwright-report/
+.blob-report/
