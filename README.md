@@ -43,10 +43,9 @@ npm install
 npm run dev       # Vite dev server
 npm run build     # Type-check + production build (verification gate)
 npm run preview   # Preview the production build
-
-# Cloudflare Worker (Phase 3+)
-npx wrangler dev      # Local worker dev
-npx wrangler deploy   # Deploy edge routes
+npm run dev:worker        # Cloudflare Worker on :8787 (proxied from Vite /api)
+npm run typecheck:worker  # Type-check the worker (tsc -p worker)
+npm run deploy:worker     # Deploy edge routes
 ```
 
 ## License

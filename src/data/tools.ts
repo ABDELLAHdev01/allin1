@@ -1,6 +1,6 @@
 import type { ComponentType } from 'react'
 import type { LucideIcon } from 'lucide-react'
-import { Braces, FileImage, Gauge, Globe, Image as ImageIcon, Layers, QrCode, Shrink, User } from 'lucide-react'
+import { Braces, FileImage, Gauge, Globe, Image as ImageIcon, Layers, Network, Activity, QrCode, Shrink, User } from 'lucide-react'
 
 export const categories = ['All', 'PDF', 'Images', 'Video & Audio', 'Network', 'Text', 'Security', 'Dev', 'Calculators'] as const
 export type Category = (typeof categories)[number]
@@ -81,24 +81,44 @@ export const tools: Tool[] = [
     component: () => import('../tools/speed-test'),
   },
   {
-    slug: 'domain-checker',
+    slug: 'domain-check',
     name: 'Domain Checker',
     shortDescription: 'Look up domain registration.',
     category: 'Network',
     keywords: ['domain', 'rdap', 'whois', 'availability', 'registration'],
     icon: Globe,
     mode: 'edge',
-    component: () => import('../tools/domain-checker'),
+    component: () => import('../tools/domain-check'),
   },
   {
-    slug: 'username-checker',
+    slug: 'username-check',
     name: 'Username Checker',
     shortDescription: 'Check a handle across platforms.',
     category: 'Network',
     keywords: ['username', 'handle', 'profile', 'availability', 'name'],
     icon: User,
     mode: 'edge',
-    component: () => import('../tools/username-checker'),
+    component: () => import('../tools/username-check'),
+  },
+  {
+    slug: 'dns-lookup',
+    name: 'DNS Lookup',
+    shortDescription: 'Inspect A, AAAA, MX, TXT & more records.',
+    category: 'Network',
+    keywords: ['dns', 'lookup', 'records', 'a', 'aaaa', 'cname', 'mx', 'txt', 'ns', 'resolver'],
+    icon: Network,
+    mode: 'edge',
+    component: () => import('../tools/dns-lookup'),
+  },
+  {
+    slug: 'http-status',
+    name: 'HTTP Status Checker',
+    shortDescription: 'Check any URL’s status and redirects.',
+    category: 'Network',
+    keywords: ['http', 'status', 'url', 'redirect', 'headers', 'uptime', 'response'],
+    icon: Activity,
+    mode: 'edge',
+    component: () => import('../tools/http-status'),
   },
   {
     slug: 'qr-generator',

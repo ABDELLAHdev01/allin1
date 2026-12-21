@@ -20,12 +20,12 @@ Build order for allin1.app. Each phase ends in a green `npm run build` and a dep
 
 ## Phase 3 — Edge & Network
 
-- [ ] `wrangler.toml` + `worker/` (stateless Cloudflare Worker)
-- [ ] Internet Speed Test — `/api/speed/ping`, `/api/speed/down`, `/api/speed/up` with `Cache-Control: no-store`
-- [ ] Domain Availability Checker — RDAP
-- [ ] Username Availability Checker
-- [ ] DNS Lookup — A, AAAA, CNAME, MX, TXT, NS
-- [ ] HTTP Status Checker — URL → status code
+- [x] `wrangler.toml` + `worker/` (stateless Cloudflare Worker)
+- [x] Internet Speed Test — `/api/speed/ping`, `/api/speed/down`, `/api/speed/up` with `Cache-Control: no-store`
+- [x] Domain Availability Checker — RDAP
+- [x] Username Availability Checker
+- [x] DNS Lookup — A, AAAA, CNAME, MX, TXT, NS
+- [x] HTTP Status Checker — URL → status code
 
 ## Phase 4 — Expansion
 
