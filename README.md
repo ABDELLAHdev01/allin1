@@ -1,0 +1,54 @@
+# allin1.app
+
+**100% free. No login. Files never leave your browser.**
+
+`allin1` is a minimal, ad-free, privacy-first suite of everyday web utilities. Every file-based tool runs entirely in your browser — nothing is uploaded, tracked, or stored. Network tools (speed test, domain lookups) run on tiny stateless edge routes that see nothing but the request itself.
+
+## Philosophy
+
+- **Privacy-first** — file processing happens client-side. User files never leave the browser.
+- **Free & ad-free** — no paywalls, no accounts, no trackers, no ads.
+- **Fast** — static site on the edge, lazy-loaded tools, tiny payloads.
+- **Minimal UI** — light/dark mode, instant search (`Ctrl+K` or `/`), no clutter.
+
+## Tech Stack
+
+| Layer     | Choice                                                                            |
+| --------- | --------------------------------------------------------------------------------- |
+| UI        | React 19 + TypeScript (strict)                                                    |
+| Build     | Vite                                                                              |
+| Styling   | Tailwind CSS                                                                      |
+| Icons     | `lucide-react`                                                                    |
+| Client engines | `<canvas>`, `jsPDF`, `pdf-lib`, `browser-image-compression`, lazy `FFmpeg.wasm` (optional) |
+| Edge      | Cloudflare Workers — `/api/speed/*`, RDAP & DNS lookups                           |
+| Hosting   | Cloudflare Pages (primary) / Vercel                                               |
+
+## Architecture
+
+```
+src/
+  tools/<slug>/index.tsx   # One tool per folder: self-contained UI + logic
+  data/tools.ts            # Tool registry: metadata + lazy imports (single source of truth)
+  components/              # Shared UI: <ToolLayout />, <Dropzone />
+worker/                    # Cloudflare Worker: /api/speed/*, RDAP & DNS lookups
+wrangler.toml              # Worker config (routes, bindings)
+```
+
+Tools are lazy-loaded from `src/data/tools.ts` and never imported into `App.tsx` directly. See [AGENTS.md](AGENTS.md) for the non-negotiable engineering rules and [ROADMAP.md](ROADMAP.md) for the build plan.
+
+## Quickstart
+
+```bash
+npm install
+npm run dev       # Vite dev server
+npm run build     # Type-check + production build (verification gate)
+npm run preview   # Preview the production build
+
+# Cloudflare Worker (Phase 3+)
+npx wrangler dev      # Local worker dev
+npx wrangler deploy   # Deploy edge routes
+```
+
+## License
+
+MIT — see [LICENSE](LICENSE).

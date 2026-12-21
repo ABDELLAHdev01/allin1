@@ -1,0 +1,68 @@
+# ROADMAP
+
+Build order for allin1.app. Each phase ends in a green `npm run build` and a deployable state. All rules in [AGENTS.md](AGENTS.md) apply during every phase.
+
+## Phase 1 — Foundation
+
+- [ ] Vite + React 19 + TypeScript (strict) + Tailwind CSS scaffold
+- [ ] `src/data/tools.ts` registry (slug, title, description, icon, lazy import)
+- [ ] Minimal homepage: tool grid, `Ctrl+K` / `/` search, light/dark mode
+- [ ] Shared `<ToolLayout />` component
+- [ ] Shared `<Dropzone />` component (drag & drop + file picker)
+
+## Phase 2 — Client-Side MVP
+
+- [ ] Image Converter — `webp-to-png` first, then PNG / JPG / WebP / AVIF in both directions (client-side via `<canvas>`)
+- [ ] Image Compressor — `browser-image-compression` with quality + target-size controls
+- [ ] Image to PDF — `jsPDF`
+- [ ] Merge PDF — `pdf-lib`
+- [ ] JSON Formatter — format / minify / validate
+
+## Phase 3 — Edge & Network
+
+- [ ] `wrangler.toml` + `worker/` (stateless Cloudflare Worker)
+- [ ] Internet Speed Test — `/api/speed/ping`, `/api/speed/down`, `/api/speed/up` with `Cache-Control: no-store`
+- [ ] Domain Availability Checker — RDAP
+- [ ] Username Availability Checker
+- [ ] DNS Lookup — A, AAAA, CNAME, MX, TXT, NS
+- [ ] HTTP Status Checker — URL → status code
+
+## Phase 4 — Expansion
+
+**PDF suite**
+
+- [ ] Split PDF
+- [ ] Compress PDF
+- [ ] PDF to Image
+- [ ] Rotate PDF
+- [ ] Sign PDF
+- [ ] Protect / Unlock PDF
+
+**Image suite**
+
+- [ ] HEIC to JPG
+- [ ] Image Resizer / Cropper
+- [ ] EXIF Stripper
+- [ ] Color Picker
+
+**Media suite** (lazy-loaded `FFmpeg.wasm`)
+
+- [ ] Video Compressor
+- [ ] Video to GIF
+- [ ] MP4 to MP3
+- [ ] Audio Converter
+
+**Text / Security / Dev / Calculators**
+
+- [ ] Word Counter
+- [ ] Case Converter
+- [ ] Diff Checker
+- [ ] Password Generator
+- [ ] Hash Generator
+- [ ] JWT Decoder
+- [ ] Base64 Encode / Decode
+- [ ] Regex Tester
+- [ ] Timestamp Converter
+- [ ] UUID Generator
+- [ ] Unit Converter
+- [ ] Time Zone Converter
