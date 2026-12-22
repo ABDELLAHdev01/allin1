@@ -1,12 +1,12 @@
 # Deployment Guide
 
-Production for allin1.app is two Cloudflare pieces: a static frontend on **Cloudflare Pages** and a stateless **Worker** for `/api/*`. Nothing else — no servers, no databases.
+Production for allin1.app is a single Cloudflare **Pages** project: static frontend plus a Functions catch-all that serves `/api/*` on the site's own origin. Nothing else — no servers, no databases.
 
-## 1. Frontend (Cloudflare Pages)
+## 1. Frontend + API (Cloudflare Pages)
 
 ```bash
 npm run build          # tsc --noEmit && vite build → dist/
-npx wrangler pages deploy dist --project-name allin1
+npm run deploy:pages   # wrangler pages deploy dist --project-name allin1
 ```
 
 Or connect the Git repo in the Cloudflare dashboard once:
@@ -17,28 +17,26 @@ Or connect the Git repo in the Cloudflare dashboard once:
 
 On Vercel instead: import the repo, framework preset **Vite** — client-side routing needs no extra config there.
 
-## Edge API (Worker)
+## Edge API (Pages Function)
 
-The worker is stateless and needs no bindings. `wrangler.toml` ships with the
-production route commented out; uncomment it for the custom-domain attach:
-
-```toml
-routes = [{ pattern = "allin1.app/api/*", zone_name = "allin1.app" }]
-```
-
-Then:
-
-```bash
-npm run deploy:worker   # wrangler deploy — binds the worker to allin1.app/api/*
-```
+`functions/api/[[path]].ts` is a thin adapter that hands every `/api/*` request to the worker in `worker/index.ts`, so **Pages serves the API on the same origin as the site** — `https://<project>.pages.dev/api/*` works the moment you deploy, with no custom domain and no CORS involved.
 
 Production behavior, verified in review:
 
-- **Same-origin by default** — the Pages site calls `/api/*` on its own domain; browsers send no `Origin` header for same-origin `GET`s, and the worker omits CORS headers entirely for those requests.
+- **Same-origin by design** — the Pages site calls `/api/*` on its own domain; browsers send no `Origin` header for same-origin `GET`s, and the worker omits CORS headers entirely for those requests.
 - **Origin allow-list** — only `https://allin1.app`, `https://www.allin1.app`, and the local dev servers (`http://localhost:5173`, `http://127.0.0.1:5173`) receive `Access-Control-Allow-Origin`. Other origins get no CORS headers, so third-party pages cannot read the API.
 - **`Cache-Control: no-store`** on every `/api/speed/{ping,down,up}` response (and all error responses); lookup routes cache publicly for 60 s.
 - **JSON errors everywhere** — 404/405/400/500 paths return `{ "error": … }` JSON, never HTML.
 - **SSRF guards** on `/api/http-status` (private-address blocking, max 10 redirects, upstream timeouts).
+
+## Custom domain (`allin1.app`)
+
+Two options once the domain is in the Cloudflare account — pick **one**:
+
+- **Recommended: attach the domain to the Pages project** (dashboard → Pages project → Custom domains). The Pages Function then serves `/api/*` on the bare domain automatically — nothing else to deploy.
+- **Standalone worker:** add the zone to your Cloudflare account, uncomment the route in `wrangler.toml`, and run `npm run deploy:worker`. Use this only if the frontend is ever hosted elsewhere; do not bind both to `allin1.app/api/*` at the same time.
+
+Local dev is unchanged: `npm run dev:worker` serves the API on `http://127.0.0.1:8787` for the Playwright suite's second web server.
 
 ## Ad slot configuration
 

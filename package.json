@@ -9,6 +9,7 @@
     "preview": "vite preview",
     "dev:worker": "wrangler dev",
     "deploy:worker": "wrangler deploy",
+    "deploy:pages": "wrangler pages deploy dist --project-name allin1",
     "typecheck:worker": "tsc -p worker --noEmit"
   },
   "dependencies": {
