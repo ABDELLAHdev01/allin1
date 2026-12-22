@@ -1,18 +1,16 @@
 # Overnight Build Sprint Report
 
 **Branch:** `feat/overnight-160-tools` (main untouched) · **Base:** `85f9d0d`
-**Status:** in progress — Wave 1 (Tier 1) complete
+**Status:** in progress — Wave 2 + Wave 3 complete (45/150 tools) · next: Wave 4 (on user review)
 
 ## Summary
 
 | Metric | Value |
 | --- | --- |
-| Tools added this sprint | 14 (Wave 1) |
-| Existing tools reused | 4 so far (001, 002, 005, 010) |
-| Skipped (failed or deferred) | 2 so far (004, 018) |
-| Prerendered route shells in `dist/` | 29 (was 15 at base) |
-| `<loc>` entries in sitemap (build-generated from TOOL_SEO) | 30 (home + 29 tools) |
-| Final Playwright test count | 84 passing (was 57 at base) |
+| Registered tools | 45 after Wave 3 (28 at base → 14 in Wave 1 → 6 in Wave 2 → 10 in Wave 3) |
+| Prerendered route shells in `dist/` | 45 (was 35 after Wave 2) |
+| `<loc>` entries in sitemap (build-generated from TOOL_SEO) | 46 (home + 45 tools) |
+| Playwright | SEO suite 50/50 · interaction suite 23/23 after Wave 3 |
 
 ## Tool status table
 
@@ -43,5 +41,39 @@
 
 - `main` was NOT modified and nothing was pushed to `origin/main`.
 - Cloudflare Pages was NOT deployed; deploys remain manual per repo policy.
-- Validation after the wave: `npm run typecheck:worker` clean, `npm run build` clean (29 shells), `npx playwright test --retries=1` → 84 passed / 0 failed.
-- Sitemap and robots.txt are now generated at build time from `TOOL_SEO` (single source of truth); static `public/` copies were removed.
+- Sitemap and robots.txt are generated at build time from `TOOL_SEO` (single source of truth).
+
+## Wave 2 (landed)
+
+`delete-pdf-pages`, `rotate-pdf`, `image-cropper`, `rotate-flip-image`, `color-picker`, `color-palette` — registered, SEO-complete, committed as `ae87162`. 018 `countdown-timer` rolls into Wave 3.
+
+## Wave 3 (landed)
+
+| Slug | Category | Core | Status |
+| --- | --- | --- | --- |
+| compress-pdf | PDF | pdf-lib object-stream re-save + optional metadata strip | landed |
+| pdf-watermark | PDF | diagonal/horizontal text stamp, color/size/opacity | landed |
+| pdf-page-numbers | PDF | `{n}`/`{total}` formats, position, skip cover | landed |
+| exif-stripper | Images | canvas re-encode kills EXIF/GPS, JPEG quality + PNG out | landed |
+| photo-filters | Images | brightness/contrast/saturation/sepia/grayscale/blur/hue + presets | landed |
+| countdown-timer | Calculators | presets, pause/resume, progress bar, WebAudio alert | landed |
+| case-converter | Text | 9 cases, live, copy buttons | landed |
+| timestamp-converter | Dev | s/ms/µs autodetect ↔ date, both directions | landed |
+| regex-tester | Dev | live matches, highlight, capture groups, flags | landed |
+| hash-generator | Security | SHA-1/256/384/512 via WebCrypto | landed |
+
+## Master catalog to 150 tools
+
+45 land through Wave 3; ~105 remain in the waves below (all client-side; media wave lazy-loads FFmpeg.wasm; pdfjs/qpdf/libheif items wait for a dependency review per AGENTS.md).
+
+**Wave 4 — PDF & image utilities (no new deps):** sign-pdf, pdf-metadata-editor, insert-pdf-pages, reorder-pdf-pages, pdf-attachments, image-to-base64, image-border, circle-crop, image-meme, favicon-generator
+
+**Wave 5 — text & dev:** text-diff, text-cleaner (dedupe/sort/trim lines), slug-generator, lorem-ipsum-generator, url-encoder, html-entities, base-converter, csv-to-json, cron-explainer, ip-subnet-calculator, color-converter
+
+**Wave 6 — security & everyday calculators:** aes-file-lock (WebCrypto AES-GCM), totp-generator, bmi-calculator, calorie-calculator, coin-flip, dice-roller, team-splitter, due-date-calculator, time-zone-converter, compound-interest-calculator, aspect-ratio-calculator
+
+**Wave 7 — media suite (lazy FFmpeg.wasm):** video-compressor, video-to-gif, mp4-to-mp3, audio-converter, video-trimmer, mute-video, video-to-frames, audio-trimmer
+
+**Wave 8 — decode/convert (dependency review first):** pdf-to-image, pdf-to-text (pdfjs-dist), heic-to-jpg (libheif), qr-scan (BarcodeDetector + fallback), image-to-ascii, image-split, placeholder-generator, watermark-image-on-pdf
+
+**Wave 9 — long tail to 150:** pdf-page-size, flatten-pdf-forms, compound fillers per category (e.g. find-and-replace, whitespace tools, savings-goal, download-time, screen-dimension helpers) — final 10 slots chosen by search-volume check at build time.

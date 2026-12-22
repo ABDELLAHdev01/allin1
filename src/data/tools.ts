@@ -1,6 +1,6 @@
 import type { ComponentType } from 'react'
 import type { LucideIcon } from 'lucide-react'
-import { Activity, AlignLeft, ArrowLeftRight, Banknote, Binary, Braces, Cake, Calendar, Crop, Dices, FileDiff, FileX, Fingerprint, FileImage, Gauge, Globe, Image as ImageIcon, KeyRound, Layers, Lock, Network, Orbit, Palette, Percent, Pipette, QrCode, Receipt, Repeat, RotateCcwSquare, RotateCw, Scaling, Scissors, Shrink, Tag, User } from 'lucide-react'
+import { Activity, AlignLeft, ArrowLeftRight, Banknote, Binary, Braces, Cake, Calendar, CaseSensitive, Clock3, Crop, Dices, Eraser, FileDiff, FileDown, FileX, Fingerprint, FileImage, Gauge, Globe, Hash, Image as ImageIcon, KeyRound, Layers, ListOrdered, Lock, Network, Orbit, Palette, Percent, Pipette, QrCode, Receipt, Regex, Repeat, RotateCcwSquare, RotateCw, Scaling, Scissors, Shrink, SlidersHorizontal, Stamp, Tag, Timer, User } from 'lucide-react'
 
 export const categories = ['All', 'PDF', 'Images', 'Video & Audio', 'Network', 'Text', 'Security', 'Dev', 'Calculators'] as const
 export type Category = (typeof categories)[number]
@@ -141,6 +141,26 @@ export const tools: Tool[] = [
     component: () => import('../tools/base64-codec'),
   },
   {
+    slug: 'timestamp-converter',
+    name: 'Timestamp Converter',
+    shortDescription: 'Convert Unix timestamps and dates.',
+    category: 'Dev',
+    keywords: ['timestamp', 'unix', 'epoch', 'date', 'time', 'convert', 'seconds', 'milliseconds'],
+    icon: Clock3,
+    mode: 'client',
+    component: () => import('../tools/timestamp-converter'),
+  },
+  {
+    slug: 'regex-tester',
+    name: 'Regex Tester',
+    shortDescription: 'Test regular expressions with highlights.',
+    category: 'Dev',
+    keywords: ['regex', 'regular', 'expression', 'test', 'match', 'capture', 'groups', 'pattern'],
+    icon: Regex,
+    mode: 'client',
+    component: () => import('../tools/regex-tester'),
+  },
+  {
     slug: 'jwt-decoder',
     name: 'JWT Decoder',
     shortDescription: 'Inspect token headers and claims.',
@@ -201,6 +221,36 @@ export const tools: Tool[] = [
     component: () => import('../tools/rotate-pdf'),
   },
   {
+    slug: 'compress-pdf',
+    name: 'Compress PDF',
+    shortDescription: 'Shrink PDF file size without uploads.',
+    category: 'PDF',
+    keywords: ['compress', 'pdf', 'shrink', 'size', 'smaller', 'optimize', 'reduce'],
+    icon: FileDown,
+    mode: 'client',
+    component: () => import('../tools/compress-pdf'),
+  },
+  {
+    slug: 'pdf-watermark',
+    name: 'PDF Watermark',
+    shortDescription: 'Stamp text across every PDF page.',
+    category: 'PDF',
+    keywords: ['watermark', 'pdf', 'stamp', 'diagonal', 'brand', 'confidential', 'draft'],
+    icon: Stamp,
+    mode: 'client',
+    component: () => import('../tools/pdf-watermark'),
+  },
+  {
+    slug: 'pdf-page-numbers',
+    name: 'Add Page Numbers to PDF',
+    shortDescription: 'Number PDF pages in any format.',
+    category: 'PDF',
+    keywords: ['page', 'numbers', 'pdf', 'numbering', 'footer', 'header', 'label'],
+    icon: ListOrdered,
+    mode: 'client',
+    component: () => import('../tools/pdf-page-numbers'),
+  },
+  {
     slug: 'image-cropper',
     name: 'Image Cropper',
     shortDescription: 'Crop images to exact pixels or a ratio.',
@@ -241,6 +291,26 @@ export const tools: Tool[] = [
     component: () => import('../tools/color-palette'),
   },
   {
+    slug: 'exif-stripper',
+    name: 'EXIF Stripper',
+    shortDescription: 'Remove EXIF, GPS and camera data.',
+    category: 'Images',
+    keywords: ['exif', 'metadata', 'strip', 'remove', 'gps', 'location', 'privacy', 'photo'],
+    icon: Eraser,
+    mode: 'client',
+    component: () => import('../tools/exif-stripper'),
+  },
+  {
+    slug: 'photo-filters',
+    name: 'Photo Filters',
+    shortDescription: 'Adjust brightness, color and blur live.',
+    category: 'Images',
+    keywords: ['filter', 'photo', 'brightness', 'contrast', 'saturation', 'sepia', 'grayscale', 'blur', 'edit'],
+    icon: SlidersHorizontal,
+    mode: 'client',
+    component: () => import('../tools/photo-filters'),
+  },
+  {
     slug: 'image-resizer',
     name: 'Image Resizer',
     shortDescription: 'Resize images with presets or scale.',
@@ -271,6 +341,16 @@ export const tools: Tool[] = [
     component: () => import('../tools/word-counter'),
   },
   {
+    slug: 'case-converter',
+    name: 'Case Converter',
+    shortDescription: 'Switch text between nine letter cases.',
+    category: 'Text',
+    keywords: ['case', 'convert', 'uppercase', 'lowercase', 'title', 'camel', 'snake', 'kebab', 'capitalize'],
+    icon: CaseSensitive,
+    mode: 'client',
+    component: () => import('../tools/case-converter'),
+  },
+  {
     slug: 'age-calculator',
     name: 'Age Calculator',
     shortDescription: 'Exact age in years, months and days.',
@@ -299,6 +379,16 @@ export const tools: Tool[] = [
     icon: Lock,
     mode: 'client',
     component: () => import('../tools/password-generator'),
+  },
+  {
+    slug: 'hash-generator',
+    name: 'Hash Generator',
+    shortDescription: 'SHA-1/256/384/512 hashes of any text.',
+    category: 'Security',
+    keywords: ['hash', 'sha256', 'sha512', 'sha1', 'checksum', 'digest', 'integrity', 'verify'],
+    icon: Hash,
+    mode: 'client',
+    component: () => import('../tools/hash-generator'),
   },
   {
     slug: 'unit-converter',
@@ -369,6 +459,16 @@ export const tools: Tool[] = [
     icon: Orbit,
     mode: 'client',
     component: () => import('../tools/wheel-spinner'),
+  },
+  {
+    slug: 'countdown-timer',
+    name: 'Countdown Timer',
+    shortDescription: 'Set a timer with presets and alerts.',
+    category: 'Calculators',
+    keywords: ['countdown', 'timer', 'alarm', 'pomodoro', 'egg', 'stopwatch', 'minutes'],
+    icon: Timer,
+    mode: 'client',
+    component: () => import('../tools/countdown-timer'),
   },
 ]
 

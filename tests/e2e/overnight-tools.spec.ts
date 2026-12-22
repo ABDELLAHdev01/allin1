@@ -1,5 +1,9 @@
 import { expect, test } from '@playwright/test'
 
+/** 1×1 red PNG used as an upload fixture for the image-based wave-3 tools. */
+const PIXEL_PNG_BASE64 =
+  'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg=='
+
 /**
  * Data-driven core-interaction suite for the overnight tool expansion.
  * Every entry wires one tool's primary interaction into a uniform test:
@@ -41,6 +45,10 @@ const CHECKS: InteractionCheck[] = [
   { kind: 'calc', slug: 'discount-calculator', fields: [{ label: 'Original price', value: '100' }, { label: 'Discount (%)', value: '25' }], expect: '75.00' },
   { kind: 'calc', slug: 'date-difference-calculator', fields: [{ label: 'Start date', value: '2025-01-01' }, { label: 'End date', value: '2025-01-03' }], expect: '2 days' },
   { kind: 'button', slug: 'password-generator', button: 'Generate', expect: 'strong' },
+  // Wave 3
+  { kind: 'text', slug: 'case-converter', input: 'hello world test', expect: 'helloWorldTest' },
+  { kind: 'calc', slug: 'regex-tester', fields: [{ label: 'Pattern', value: '\\d+' }, { label: 'Test string', value: 'abc 123' }], expect: '1 match found' },
+  { kind: 'calc', slug: 'hash-generator', fields: [{ label: 'Your text', value: 'hello' }], expect: 'SHA-256' },
 ]
 
 function runCheck(check: InteractionCheck): void {
@@ -106,5 +114,57 @@ test.describe('overnight bespoke interactions', () => {
     await page.goto('/split-pdf')
     await page.getByRole('button', { name: 'Split PDF' }).click()
     await expect(page.locator('[data-result]')).toBeVisible()
+  })
+
+  test('timestamp-converter converts a Unix timestamp to UTC', async ({ page }) => {
+    await page.goto('/timestamp-converter')
+    await page.getByRole('textbox', { name: 'Unix timestamp' }).fill('1700000000')
+    await expect(page.locator('[data-result]')).toContainText('1700000000 → 2023-11-14T22:13:20.000Z')
+  })
+
+  test('countdown-timer runs down to the Ends-at readout', async ({ page }) => {
+    await page.goto('/countdown-timer')
+    await page.getByLabel('Minutes').fill('1')
+    await page.getByRole('button', { name: 'Start' }).click()
+    await expect.poll(async () => page.locator('[data-result]').textContent(), { timeout: 10_000 }).toContain('Ends at')
+  })
+
+  test('compress-pdf explains it needs a file when run empty', async ({ page }) => {
+    await page.goto('/compress-pdf')
+    await page.getByRole('button', { name: 'Compress PDF' }).click()
+    await expect(page.locator('[data-result]')).toContainText('Nothing to compress')
+  })
+
+  test('pdf-watermark explains it needs a file when run empty', async ({ page }) => {
+    await page.goto('/pdf-watermark')
+    await page.getByRole('button', { name: 'Watermark PDF' }).click()
+    await expect(page.locator('[data-result]')).toContainText('Nothing to watermark')
+  })
+
+  test('pdf-page-numbers explains it needs a file when run empty', async ({ page }) => {
+    await page.goto('/pdf-page-numbers')
+    await page.getByRole('button', { name: 'Add page numbers' }).click()
+    await expect(page.locator('[data-result]')).toContainText('Nothing to number')
+  })
+
+  test('exif-stripper unlocks the clean-up flow once an image is loaded', async ({ page }) => {
+    await page.goto('/exif-stripper')
+    await page.locator('input[type="file"]').setInputFiles({
+      name: 'photo.png',
+      mimeType: 'image/png',
+      buffer: Buffer.from(PIXEL_PNG_BASE64, 'base64'),
+    })
+    await expect(page.getByRole('button', { name: 'Remove metadata & download' })).toBeVisible()
+  })
+
+  test('photo-filters reveals the live preview once an image is loaded', async ({ page }) => {
+    await page.goto('/photo-filters')
+    await page.locator('input[type="file"]').setInputFiles({
+      name: 'photo.png',
+      mimeType: 'image/png',
+      buffer: Buffer.from(PIXEL_PNG_BASE64, 'base64'),
+    })
+    await expect(page.getByLabel('Live filtered preview')).toBeVisible()
+    await expect(page.getByLabel('Brightness adjustment')).toBeVisible()
   })
 })

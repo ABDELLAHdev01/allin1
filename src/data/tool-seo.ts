@@ -750,4 +750,214 @@ export const TOOL_SEO: Record<string, ToolSeoEntry> = {
       },
     ],
   },
+  'compress-pdf': {
+    title: 'Compress PDF Online Free — Shrink PDF Size Without Upload',
+    description:
+      'Reduce PDF file size in your browser by rebuilding the document with object streams and optional metadata removal. Free PDF compressor with no upload.',
+    intro:
+      'Email rejected your PDF for being too large? Drop it below and rebuild it locally with pdf-lib — structure compression plus optional metadata stripping often trims a meaningful chunk, and the file never leaves your device.',
+    faqs: [
+      {
+        question: 'Is my PDF uploaded for compression?',
+        answer: 'No. The rebuild happens inside your browser with pdf-lib and the smaller file downloads straight from your device. Nothing is transmitted or stored.',
+      },
+      {
+        question: 'How much smaller will my PDF get?',
+        answer: 'Text-based PDFs often shrink noticeably because objects are packed into compressed streams and metadata is dropped. PDFs made of scanned image pages barely change — image-heavy compression needs re-rendering, which this tool deliberately avoids.',
+      },
+      {
+        question: 'Will the content or quality change?',
+        answer: 'No. Text, vector graphics and page layout are preserved bit-for-bit; only the internal storage is rebuilt, so text stays selectable and searchable.',
+      },
+    ],
+  },
+  'pdf-watermark': {
+    title: 'Add a Text Watermark to PDF Online Free — No Upload',
+    description:
+      'Stamp a diagonal or horizontal text watermark like DRAFT or CONFIDENTIAL across every page of a PDF in your browser. Free, no upload, no sign-up.',
+    intro:
+      'Mark drafts, protect samples or flag confidential documents before sharing. Type your watermark text, pick the layout, color, size and strength — every page is stamped locally with pdf-lib and the marked file downloads instantly.',
+    faqs: [
+      {
+        question: 'Does watermarking upload my PDF anywhere?',
+        answer: 'Never. The watermark is drawn inside your browser with pdf-lib and the finished file downloads directly. Nothing is transmitted or stored.',
+      },
+      {
+        question: 'Can I watermark only some pages?',
+        answer: 'The watermark is applied to every page for consistency. To mark a range, split the PDF first, watermark the part you need, then merge the files back together.',
+      },
+      {
+        question: 'Is the watermark text removable by others?',
+        answer: 'It is drawn as real text on each page, so it survives printing and most viewers. For stronger protection, combine a large size with the Bold opacity setting.',
+      },
+    ],
+  },
+  'pdf-page-numbers': {
+    title: 'Add Page Numbers to a PDF Online Free — No Upload',
+    description:
+      'Number every page of a PDF with formats like “Page {n} of {total}”, custom start and position — processed entirely in your browser. Free, no sign-up.',
+    intro:
+      'Turn a stack of exported pages into a proper document: pick a format, a starting number and a corner, and every page gets a clean, consistent number. Numbering is drawn locally with pdf-lib, so your PDF never leaves your device.',
+    faqs: [
+      {
+        question: 'How do I control how the numbers look?',
+        answer: 'Use the format field with {n} for the page number and {total} for the last number — for example “Page {n} of {total}” or just {n}. Choose the corner and a starting number to match an existing title page.',
+      },
+      {
+        question: 'Can I skip the cover page?',
+        answer: 'Yes. Enable “Skip the first page” and numbering starts on page two, so the cover stays clean while the body begins at 1 or your custom start number.',
+      },
+      {
+        question: 'Does adding numbers upload or re-render my PDF?',
+        answer: 'No upload happens, and nothing is re-rendered — the text is added on top of each page, so all original content, fonts and quality stay untouched.',
+      },
+    ],
+  },
+  'exif-stripper': {
+    title: 'Remove EXIF Data from Photos Online — Strip GPS & Camera Info',
+    description:
+      'Remove EXIF metadata, GPS location and camera details from JPG, PNG or WebP photos directly in your browser. Free EXIF remover, no upload.',
+    intro:
+      'Photos carry hidden baggage: GPS coordinates, device serials, timestamps and editing history. Drop an image below and download a rebuilt copy that contains nothing but pixels — the re-encode happens locally, so the clean file never touches a server.',
+    faqs: [
+      {
+        question: 'How does the metadata removal work?',
+        answer: 'The image is redrawn pixel-by-pixel onto a blank canvas and re-encoded from scratch. EXIF, GPS and camera tags cannot survive a re-encode, so the output is clean by construction.',
+      },
+      {
+        question: 'Will the image quality change?',
+        answer: 'JPEG outputs are re-encoded at your chosen quality (High by default) and PNG output is lossless. Pixel dimensions never change.',
+      },
+      {
+        question: 'What happens to transparency?',
+        answer: 'PNG keeps transparency intact. If you pick JPEG output, transparent areas are flattened onto white, because JPEG does not support alpha.',
+      },
+    ],
+  },
+  'photo-filters': {
+    title: 'Photo Filter Editor Online — Brightness, Contrast & Color Free',
+    description:
+      'Adjust brightness, contrast, saturation, grayscale, sepia, blur and hue in your browser with live preview and presets. Free photo editor, no upload.',
+    intro:
+      'Fix a dark photo, warm up a shot or go black-and-white without an editor install. Drag the sliders, pick a preset, watch the live preview and download a full-resolution PNG — all processing happens on your device.',
+    faqs: [
+      {
+        question: 'Are my photos uploaded for editing?',
+        answer: 'No. Filters are applied on a canvas in your own browser and the edited image downloads locally. Nothing is uploaded, stored or logged.',
+      },
+      {
+        question: 'Which adjustments are available?',
+        answer: 'Brightness, contrast, saturation, grayscale, sepia, blur and hue rotation, plus one-click presets like Vivid, Noir and Sepia. Combine them freely.',
+      },
+      {
+        question: 'Does exporting reduce the resolution?',
+        answer: 'No. The full-resolution image is re-rendered with your filter stack and saved as a lossless PNG, keeping the original dimensions.',
+      },
+    ],
+  },
+  'countdown-timer': {
+    title: 'Online Countdown Timer — Free, Private, with Presets & Alert',
+    description:
+      'Set a countdown with hour, minute and second inputs or quick presets, with pause, resume and an alert at zero. Free online timer, no sign-up.',
+    intro:
+      'Need a simple timer for focus sessions, workouts, cooking or meetings? Set hours, minutes and seconds or tap a preset, hit Start and watch the progress bar count down — everything runs on your device, even offline.',
+    faqs: [
+      {
+        question: 'Does the timer keep running if I switch tabs?',
+        answer: 'Yes. The countdown is based on real timestamps rather than tick counting, so the end time stays exact even if the tab is backgrounded or throttled.',
+      },
+      {
+        question: 'Will I hear an alert when time is up?',
+        answer: 'Yes. A short beep plays when the timer reaches zero, using your device audio. Most browsers only allow sound after you click Start, which is always the case here.',
+      },
+      {
+        question: 'Is there a maximum duration?',
+        answer: 'Up to 99 hours, 59 minutes and 59 seconds — long enough for slow cooks, study marathons or shift reminders.',
+      },
+    ],
+  },
+  'case-converter': {
+    title: 'Case Converter — UPPER, lower, Title, camel, snake & kebab',
+    description:
+      'Convert text between nine cases instantly: uppercase, lowercase, Title Case, Sentence case, camelCase, PascalCase, snake_case, kebab-case and CONSTANT_CASE. Free, no upload.',
+    intro:
+      'One box in, nine cases out. Paste a headline, identifier or paragraph and copy the exact case you need — from UPPERCASE for titles to camelCase for code — with live conversion and one-click copying, all locally.',
+    faqs: [
+      {
+        question: 'Which cases are supported?',
+        answer: 'UPPERCASE, lowercase, Title Case, Sentence case, camelCase, PascalCase, snake_case, kebab-case and CONSTANT_CASE — each with its own copy button.',
+      },
+      {
+        question: 'Does my text leave the browser?',
+        answer: 'No. Conversion is plain string processing in JavaScript, so nothing is transmitted, stored or logged.',
+      },
+      {
+        question: 'How does it handle punctuation and symbols?',
+        answer: 'Word boundaries split on any non-alphanumeric run, so hyphens, underscores and punctuation are treated as separators for camel, snake and kebab cases.',
+      },
+    ],
+  },
+  'timestamp-converter': {
+    title: 'Unix Timestamp Converter — Epoch to Date & Back, Instantly',
+    description:
+      'Convert Unix timestamps in seconds, milliseconds or microseconds to readable dates — and dates back to epoch — in your browser. Free, no upload.',
+    intro:
+      'Debug a log line, decode an API response or prepare an epoch for a cron job. Paste any timestamp to get local time, UTC and relative age instantly, or pick a date to get its Unix seconds and milliseconds.',
+    faqs: [
+      {
+        question: 'Which timestamp units are supported?',
+        answer: 'Seconds, milliseconds and microseconds are auto-detected from the digit count, so you can paste 10, 13 or 16-digit values without choosing a mode.',
+      },
+      {
+        question: 'Is the conversion done locally?',
+        answer: 'Yes. Date parsing and formatting happen entirely in your browser — no lookups, no requests, nothing stored.',
+      },
+      {
+        question: 'How precise is the conversion?',
+        answer: 'It is exact millisecond precision using the browser date engine, and both directions show their results side by side so you can verify either way.',
+      },
+    ],
+  },
+  'regex-tester': {
+    title: 'Regex Tester Online — Live Matches, Highlights & Capture Groups',
+    description:
+      'Test regular expressions live in your browser with match highlighting, capture groups and flag controls. Free regex tester — no data leaves your device.',
+    intro:
+      'Debug a pattern before it ships: type the expression, flip the flags, and see every match highlighted with capture groups and indexes. Invalid patterns explain themselves, and nothing is ever sent anywhere.',
+    faqs: [
+      {
+        question: 'Which regex flavor is used?',
+        answer: 'JavaScript (ECMAScript) RegExp exactly as it will run in the browser, so results match what your frontend code will do.',
+      },
+      {
+        question: 'Are my patterns or test text uploaded?',
+        answer: 'No. Matching runs in your browser and nothing is sent anywhere — safe for proprietary patterns and confidential samples.',
+      },
+      {
+        question: 'Can I test capture groups?',
+        answer: 'Yes. Each match lists its capture groups as $1…$n, and the preview highlights exactly which spans matched, including with the global flag.',
+      },
+    ],
+  },
+  'hash-generator': {
+    title: 'SHA-256 / SHA-512 Hash Generator — Free & Offline',
+    description:
+      'Generate SHA-1, SHA-256, SHA-384 and SHA-512 hashes of any text in your browser via Web Crypto. Free hash generator with one-click copy, no upload.',
+    intro:
+      'Verify a string, fingerprint a token or compute a checksum without installing anything. Paste your text and get SHA-1, SHA-256, SHA-384 and SHA-512 digests instantly, computed by the Web Crypto API on your own device.',
+    faqs: [
+      {
+        question: 'Is my text sent anywhere for hashing?',
+        answer: 'No. Hashing runs through the Web Crypto API inside your browser. The text and digests never leave your device.',
+      },
+      {
+        question: 'Why is there no MD5?',
+        answer: 'Browsers do not expose MD5 through the Web Crypto standard, and shipping a hand-rolled version would be less trustworthy. SHA-256 and SHA-512 are the modern choice anyway.',
+      },
+      {
+        question: 'Which algorithm should I use?',
+        answer: 'SHA-256 is the default for integrity checks and signatures. SHA-1 remains only for verifying legacy values — treat it as broken for security purposes.',
+      },
+    ],
+  },
 }
