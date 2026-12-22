@@ -48,7 +48,20 @@ function seoPrerender(): Plugin {
         mkdirSync(routeDir, { recursive: true })
         writeFileSync(join(routeDir, 'index.html'), html)
       }
-      console.log(`[seo-prerender] wrote ${Object.keys(TOOL_SEO).length} route shells with unique metadata`)
+
+      // Single-source-of-truth sitemap + robots generated from the same registry
+      // so new tools can never drift from the crawlable route list.
+      const slugs = Object.keys(TOOL_SEO)
+      const urls = ['/', ...slugs.map((entry) => `/${entry}`)]
+      const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls
+        .map((path) => `  <url><loc>https://allin1place.app${path === '/' ? '/' : path}</loc></url>`)
+        .join('\n')}\n</urlset>\n`
+      writeFileSync(join(distDir, 'sitemap.xml'), sitemap)
+      writeFileSync(
+        join(distDir, 'robots.txt'),
+        `User-agent: *\nAllow: /\n\nSitemap: https://allin1place.app/sitemap.xml\n`,
+      )
+      console.log(`[seo-prerender] wrote ${slugs.length} route shells with unique metadata`)
     },
   }
 }
