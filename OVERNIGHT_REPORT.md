@@ -1,16 +1,16 @@
 # Overnight Build Sprint Report
 
 **Branch:** `feat/overnight-160-tools` (main untouched) · **Base:** `85f9d0d`
-**Status:** in progress — Waves 2–4 complete (55/150 tools) · next: Wave 5
+**Status:** in progress — Waves 2–5 complete (66/150 tools) · next: Wave 6
 
 ## Summary
 
 | Metric | Value |
 | --- | --- |
-| Registered tools | 55 after Wave 4 (28 at base → 14 in Wave 1 → 6 in Wave 2 → 10 in Wave 3 → 10 in Wave 4) |
-| Prerendered route shells in `dist/` | 55 (was 45 after Wave 3) |
-| `<loc>` entries in sitemap (build-generated from TOOL_SEO) | 56 (home + 55 tools) |
-| Playwright | full E2E 93/93 after Wave 4 (SEO suite + interaction suite) |
+| Registered tools | 66 after Wave 5 (28 at base → 14+6+10+10+11 through Waves 1–5) |
+| Prerendered route shells in `dist/` | 66 (was 55 after Wave 4) |
+| `<loc>` entries in sitemap (build-generated from TOOL_SEO) | 67 (home + 66 tools) |
+| Playwright | full E2E 115/115 after Wave 5 (SEO suite + interaction suite) |
 
 ## Tool status table
 
@@ -77,9 +77,25 @@
 | image-meme | Images | top/bottom captions, font-size scaling, canvas render | landed |
 | favicon-generator | Images | 16/32/48/180px PNGs + real ICO container | landed |
 
+## Wave 5 (landed)
+
+| Slug | Category | Core | Status |
+| --- | --- | --- | --- |
+| text-diff | Text | word-level LCS diff with add/remove highlighting | landed |
+| text-cleaner | Text | trim / drop empties / dedupe / sort, live output | landed |
+| slug-generator | Text | per-line slugify, separator + lowercase options | landed |
+| lorem-ipsum-generator | Text | 1–20 paragraphs, classic opener, char counts | landed |
+| url-encoder | Dev | encodeURIComponent encode/decode, invalid-% errors | landed |
+| html-entities | Dev | escape/unescape the five critical entities | landed |
+| base-converter | Dev | 2/8/10/16 with digit validation, live result | landed |
+| csv-to-json | Dev | RFC-4180 parser, header toggle, ragged-row warning | landed |
+| cron-explainer | Dev | 5-field cron → plain-English schedule | landed |
+| ip-subnet-calculator | Network | CIDR → network/broadcast/mask/hosts via >>> math | landed |
+| color-converter | Dev | hex/rgb/hsl in, all three out, preview swatch | landed |
+
 ## Master catalog to 150 tools
 
-55 land through Wave 4; ~95 remain in the waves below (all client-side; media wave lazy-loads FFmpeg.wasm; pdfjs/qpdf/libheif items wait for a dependency review per AGENTS.md).
+66 land through Wave 5; ~84 remain in the waves below (all client-side; media wave lazy-loads FFmpeg.wasm; pdfjs/qpdf/libheif items wait for a dependency review per AGENTS.md).
 
 **Wave 4 — PDF & image utilities (no new deps):** sign-pdf, pdf-metadata-editor, insert-pdf-pages, reorder-pdf-pages, pdf-attachments, image-to-base64, image-border, circle-crop, image-meme, favicon-generator
 

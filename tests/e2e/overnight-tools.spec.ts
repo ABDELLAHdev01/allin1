@@ -49,6 +49,14 @@ const CHECKS: InteractionCheck[] = [
   { kind: 'text', slug: 'case-converter', input: 'hello world test', expect: 'helloWorldTest' },
   { kind: 'calc', slug: 'regex-tester', fields: [{ label: 'Pattern', value: '\\d+' }, { label: 'Test string', value: 'abc 123' }], expect: '1 match found' },
   { kind: 'calc', slug: 'hash-generator', fields: [{ label: 'Your text', value: 'hello' }], expect: 'SHA-256' },
+  // Wave 5
+  { kind: 'text', slug: 'slug-generator', input: 'Hello World!', expect: 'hello-world' },
+  { kind: 'text', slug: 'url-encoder', input: 'a b&c', expect: 'a%20b%26c' },
+  { kind: 'text', slug: 'html-entities', input: '<b>', expect: '&lt;b&gt;' },
+  { kind: 'text', slug: 'csv-to-json', inputLabel: 'CSV data', input: 'name,age\nAda,30', expect: '"name"' },
+  { kind: 'calc', slug: 'cron-explainer', fields: [{ label: 'Cron expression', value: '*/5 * * * *' }], expect: 'Every 5 minutes' },
+  { kind: 'calc', slug: 'ip-subnet-calculator', fields: [{ label: 'IP address', value: '192.168.1.130' }, { label: 'Prefix length (CIDR)', value: '26' }], expect: '192.168.1.128' },
+  { kind: 'calc', slug: 'color-converter', fields: [{ label: 'Color value', value: '#ff0000' }], expect: 'rgb(255, 0, 0)' },
 ]
 
 function runCheck(check: InteractionCheck): void {
@@ -250,5 +258,37 @@ test.describe('overnight bespoke interactions', () => {
       buffer: Buffer.from(PIXEL_PNG_BASE64, 'base64'),
     })
     await expect(page.getByRole('textbox', { name: 'Data URI', exact: true })).toHaveValue(/^data:image\/png;base64,/)
+  })
+
+  // Wave 5
+  test('text-diff marks added and removed words', async ({ page }) => {
+    await page.goto('/text-diff')
+    await page.getByLabel('Original text').fill('hello world')
+    await page.getByLabel('Changed text').fill('hello there')
+    await expect(page.locator('[data-result]')).toContainText('1 added · 1 removed')
+  })
+
+  test('text-cleaner trims and removes empty lines', async ({ page }) => {
+    await page.goto('/text-cleaner')
+    await page.getByLabel('Your text').fill('  a  \n\n b ')
+    await page.getByLabel('Trim lines').check()
+    await page.getByLabel('Remove empty lines').check()
+    await expect(page.getByLabel('Cleaned text')).toHaveValue('a\nb')
+  })
+
+  test('lorem-ipsum-generator produces paragraphs on demand', async ({ page }) => {
+    await page.goto('/lorem-ipsum-generator')
+    await page.getByLabel('Paragraphs').fill('2')
+    await page.getByRole('button', { name: 'Generate' }).click()
+    await expect(page.locator('[data-result]')).toContainText('2 paragraphs')
+    await expect(page.getByLabel('Generated lorem ipsum')).not.toBeEmpty()
+  })
+
+  test('base-converter converts decimal to hexadecimal', async ({ page }) => {
+    await page.goto('/base-converter')
+    await page.getByLabel('Value').fill('255')
+    await expect(page.locator('[data-result]')).toContainText('255 base 10 = FF base 16')
+    await page.getByLabel('To base').selectOption({ label: '2' })
+    await expect(page.locator('[data-result]')).toContainText('11111111')
   })
 })

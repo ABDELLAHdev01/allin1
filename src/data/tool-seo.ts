@@ -1150,4 +1150,213 @@ export const TOOL_SEO: Record<string, ToolSeoEntry> = {
       },
     ],
   },
+  'text-diff': {
+    title: 'Text Diff Online — Compare Two Texts Word by Word',
+    description: 'Compare two blocks of text word by word and see additions, removals and unchanged words highlighted. Free, instant and fully private — nothing is uploaded.',
+    intro: 'Paste two versions of a text and see exactly what changed — added words in green, removed words struck through in red. Everything is compared locally in your browser.',
+    faqs: [
+      {
+        question: 'How is the diff computed?',
+        answer: 'A word-level longest-common-subsequence match, so moves and rewording show up cleanly instead of flagging the whole paragraph as changed.',
+      },
+      {
+        question: 'Are my texts uploaded to a server?',
+        answer: 'No. The comparison runs entirely in your browser — your drafts never leave the device, making it safe for confidential documents.',
+      },
+      {
+        question: 'Can I compare large documents?',
+        answer: 'Yes for typical copy — thousands of words. Extremely long texts fall back to a simplified whole-block comparison with a visible note.',
+      },
+    ],
+  },
+  'text-cleaner': {
+    title: 'Text Cleaner Online — Trim, Sort & Deduplicate Lines',
+    description: 'Clean messy lists in one click: trim whitespace, remove empty lines, delete duplicates and sort A to Z. Runs entirely in your browser.',
+    intro: 'Fix copy-pasted lists instantly — trim stray spaces, drop blank lines, remove duplicates and sort alphabetically. Your text is processed locally and never uploaded.',
+    faqs: [
+      {
+        question: 'What does each option do?',
+        answer: 'Trim lines strips leading/trailing whitespace, remove empty lines drops blank rows, remove duplicate lines keeps the first occurrence of each, and Sort A to Z orders the rest alphabetically.',
+      },
+      {
+        question: 'Is the cleaning case-sensitive?',
+        answer: 'Yes — "Apple" and "apple" are treated as different lines, so intentional casing survives deduplication.',
+      },
+      {
+        question: 'Can I clean a list of 100,000 lines?',
+        answer: 'Yes — processing is a few array passes in your browser, comfortably fast for tens of thousands of lines.',
+      },
+    ],
+  },
+  'slug-generator': {
+    title: 'URL Slug Generator Online — SEO-Friendly Permalinks',
+    description: 'Turn titles into clean URL slugs — lowercase, hyphenated and SEO-friendly. Batch-convert lists of titles instantly, right in your browser.',
+    intro: 'Paste one title or a hundred — get clean, lowercase, hyphen-separated slugs ready for permalinks. Generated locally, nothing is uploaded.',
+    faqs: [
+      {
+        question: 'What makes a good URL slug?',
+        answer: 'Short, lowercase, hyphen-separated words with no spaces or special characters — exactly what this tool produces. Search engines read hyphens as word separators.',
+      },
+      {
+        question: 'Can I use underscores instead of hyphens?',
+        answer: 'Yes — switch the separator option. Hyphens are the SEO-recommended default; underscores are provided for legacy systems.',
+      },
+      {
+        question: 'How are apostrophes and symbols handled?',
+        answer: 'They are removed, and runs of non-alphanumeric characters collapse into a single separator — "Can\'t Stop, Won\'t Stop" becomes cant-stop-wont-stop.',
+      },
+    ],
+  },
+  'lorem-ipsum-generator': {
+    title: 'Lorem Ipsum Generator — Free Placeholder Text in One Click',
+    description: 'Generate classic Lorem Ipsum placeholder paragraphs for mockups and design reviews. Choose the length and copy instantly — generated in your browser.',
+    intro: 'Need filler copy for a mockup? Pick how many paragraphs you need and generate classic Lorem Ipsum instantly — no libraries, no tracking.',
+    faqs: [
+      {
+        question: 'Why do designers use Lorem Ipsum?',
+        answer: 'It has a natural-looking word and sentence distribution, so layouts can be judged without readers being distracted by meaningful copy.',
+      },
+      {
+        question: 'Can it start with "Lorem ipsum dolor"?',
+        answer: 'Yes — toggle the option on for the traditional opening, or off when the text should not be recognisable as filler.',
+      },
+      {
+        question: 'How many paragraphs can I generate?',
+        answer: 'Up to 20 per click — roughly a full page of copy. Generate again for more; everything is created locally in your browser.',
+      },
+    ],
+  },
+  'url-encoder': {
+    title: 'URL Encoder / Decoder Online — Percent Encoding Made Easy',
+    description: 'Encode or decode URL components with percent encoding. Safe for query strings and API calls — everything runs locally in your browser.',
+    intro: 'Paste a URL or query value and encode it for safe transport, or decode percent-encoded strings back to readable text. Instant, private, client-side.',
+    faqs: [
+      {
+        question: 'Which characters get encoded?',
+        answer: 'Everything outside the unreserved set — spaces become %20, ampersands %26, and non-ASCII letters become UTF-8 percent sequences, exactly like encodeURIComponent.',
+      },
+      {
+        question: 'Encode vs decode — which mode do I need?',
+        answer: 'Encode turns special characters into %xx sequences before putting them in a URL; decode reverses that so you can read query parameters back.',
+      },
+      {
+        question: 'Why does decoding fail sometimes?',
+        answer: 'A string containing a lone % that does not start a valid hex pair (like 100%) is not valid percent-encoding — the tool tells you instead of guessing.',
+      },
+    ],
+  },
+  'html-entities': {
+    title: 'HTML Entity Encoder — Escape or Unescape Markup Online',
+    description: 'Escape HTML special characters to entities or decode entities back to text. Prevents broken markup and XSS — processed entirely in your browser.',
+    intro: 'Make code samples safe to publish or read entity-encoded text back. Escape and unescape the five critical HTML characters instantly, fully client-side.',
+    faqs: [
+      {
+        question: 'Which characters are escaped?',
+        answer: 'The five that break HTML: & becomes &amp;, < becomes &lt;, > becomes &gt;, " becomes &quot; and \' becomes &#39;.',
+      },
+      {
+        question: 'Why do I need to escape HTML?',
+        answer: 'Unescaped < and & break page rendering, and user-supplied markup can inject scripts (XSS). Escaping makes the text display literally instead of being parsed as HTML.',
+      },
+      {
+        question: 'Does unescaping handle &amp;lt; correctly?',
+        answer: 'Yes — replacements run in the safe order, so double-encoded text like &amp;lt; decodes to &lt; rather than straight to <.',
+      },
+    ],
+  },
+  'base-converter': {
+    title: 'Number Base Converter — Binary, Octal, Decimal & Hex',
+    description: 'Convert numbers between binary, octal, decimal and hexadecimal instantly. Invalid digits are caught as you type — everything runs in your browser.',
+    intro: 'Paste a value, pick the source and target bases, and convert binary, octal, decimal and hex instantly — computed locally in your browser.',
+    faqs: [
+      {
+        question: 'Which bases are supported?',
+        answer: 'Binary (2), octal (8), decimal (10) and hexadecimal (16) — the bases you meet in everyday programming, from color codes to memory addresses.',
+      },
+      {
+        question: 'What happens if I type invalid digits?',
+        answer: 'The tool validates the value against the selected source base — letters beyond F in a decimal value, or an 8 in binary, produce a clear error instead of a wrong result.',
+      },
+      {
+        question: 'Are negative numbers supported?',
+        answer: 'No — conversion is defined for non-negative integers, which covers addresses, color codes and flags where base conversion is actually used.',
+      },
+    ],
+  },
+  'csv-to-json': {
+    title: 'CSV to JSON Converter Online — Free, Private, Instant',
+    description: 'Convert CSV to JSON in your browser with quoted-field and escaped-comma support. Header rows become object keys — nothing is uploaded.',
+    intro: 'Paste spreadsheet CSV and get clean JSON arrays — headers become keys, quoted commas and escaped quotes are handled correctly. Converted locally, never uploaded.',
+    faqs: [
+      {
+        question: 'Are quoted commas handled correctly?',
+        answer: 'Yes — the parser follows RFC 4180, so "Doe, Jane" stays one field, and doubled quotes inside quoted fields ("") decode to a single quote character.',
+      },
+      {
+        question: 'What if my CSV has no header row?',
+        answer: 'Untick "First row is header" and every row converts to a JSON array of arrays instead of objects.',
+      },
+      {
+        question: 'Are numbers converted to JSON numbers?',
+        answer: 'No — values stay as strings so leading zeros and IDs like 007 survive. Convert types downstream where the schema is known.',
+      },
+    ],
+  },
+  'cron-explainer': {
+    title: 'Cron Expression Explainer — Read Crontab Schedules in Plain English',
+    description: 'Turn cryptic cron expressions into plain-English schedules. Supports *, */n, ranges and lists — parsed locally, nothing is uploaded.',
+    intro: 'Paste any 5-field cron expression and get an instant human-readable schedule — no man pages, no guesswork. Explained entirely in your browser.',
+    faqs: [
+      {
+        question: 'Which cron syntax is supported?',
+        answer: 'The classic 5-field format: minute, hour, day-of-month, month, day-of-week — including *, */n steps, a-b ranges, comma lists and combinations of them.',
+      },
+      {
+        question: 'Why does my scheduler disagree slightly?',
+        answer: 'Dialects differ — some support @reboot or a 6th seconds field, and day-of-week numbering varies. This tool explains the standard 5-field POSIX-style syntax.',
+      },
+      {
+        question: 'Is my cron expression sent anywhere?',
+        answer: 'No. Parsing happens in your browser with JavaScript — nothing is uploaded, so internal job schedules stay private.',
+      },
+    ],
+  },
+  'ip-subnet-calculator': {
+    title: 'IP Subnet Calculator — IPv4 CIDR Network & Host Range',
+    description: 'Calculate IPv4 network address, broadcast, mask and usable hosts from an IP and CIDR prefix. Instant and private — computed in your browser.',
+    intro: 'Enter an IPv4 address and CIDR prefix to get the network address, broadcast, mask and usable host count instantly — computed locally, nothing is sent.',
+    faqs: [
+      {
+        question: 'What does /26 mean?',
+        answer: 'The first 26 bits are the network portion, leaving 6 host bits — 64 addresses per subnet, 62 usable after reserving network and broadcast.',
+      },
+      {
+        question: 'Why do /31 and /32 show different host counts?',
+        answer: 'Modern practice allows point-to-point /31 links with 2 usable addresses, and a /32 is a single host route. The tool follows that convention.',
+      },
+      {
+        question: 'Is my IP address uploaded?',
+        answer: 'No — all bit math runs locally in JavaScript. Paste internal RFC-1918 addresses freely; they never leave your device.',
+      },
+    ],
+  },
+  'color-converter': {
+    title: 'Color Converter — HEX to RGB & HSL Online',
+    description: 'Convert colors between HEX, RGB and HSL formats with a live preview swatch. Perfect for CSS work — instant and completely private.',
+    intro: 'Paste any hex, rgb() or hsl() color and get all three formats plus a live preview — ideal for translating design specs into CSS. Runs entirely in your browser.',
+    faqs: [
+      {
+        question: 'Which input formats are accepted?',
+        answer: 'Three-digit and six-digit hex (#f60 or #ff6600), CSS rgb() notation, and CSS hsl() — with or without spaces, so pasted values from design tools just work.',
+      },
+      {
+        question: 'When should I use HSL instead of HEX?',
+        answer: 'HSL makes relationships obvious — spin the hue for a matching palette or drop lightness for hover states, which is painful to eyeball in hex.',
+      },
+      {
+        question: 'Does the converter handle transparency?',
+        answer: 'No — it converts solid colors only. Alpha channels (rgba/hsla) are a separate concern; strip or apply opacity in CSS after converting the base color.',
+      },
+    ],
+  },
 }
