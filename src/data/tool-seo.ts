@@ -330,4 +330,298 @@ export const TOOL_SEO: Record<string, ToolSeoEntry> = {
       },
     ],
   },
+  'split-pdf': {
+    title: 'Split PDF Online — Extract Pages & Page Ranges Free',
+    description:
+      'Split a PDF into separate files by page ranges or one file per page, right in your browser. Free, no upload, no watermark and no sign-up required.',
+    intro:
+      'Need only a few pages from a big PDF? List ranges like 1-3, 5, 8- and download each range as its own PDF without uploading the file anywhere.',
+    faqs: [
+      {
+        question: 'Are my PDF files uploaded anywhere?',
+        answer: 'No. Splitting runs entirely in your browser using pdf-lib, so the document never leaves your device. Nothing is transmitted, stored or logged.',
+      },
+      {
+        question: 'How do I pick which pages to extract?',
+        answer: 'Enter ranges separated by commas, such as 1-3, 5, 8-. Each range becomes its own PDF, and an empty range like 8- runs to the last page.',
+      },
+      {
+        question: 'Is there a page count or file size limit?',
+        answer: 'There is no server-side cap. The practical limit is your device memory — documents of hundreds of pages usually split in a couple of seconds.',
+      },
+    ],
+  },
+  'image-resizer': {
+    title: 'Resize Images Online — Free Photo Resizer with Presets',
+    description:
+      'Resize images to exact pixels, a percentage or ready-made social presets like Instagram and YouTube. Runs locally in your browser — free, no upload.',
+    intro:
+      'Oversized photos slow down websites and get rejected by upload forms. Resize to exact pixels or proven social presets locally, then download the result.',
+    faqs: [
+      {
+        question: 'Which formats can I resize?',
+        answer: 'Any image your browser can decode works as input, including JPG, PNG, WebP and AVIF. Output keeps the original format unless you convert it separately.',
+      },
+      {
+        question: 'Do you keep the aspect ratio?',
+        answer: 'Yes. Presets and pixel inputs scale proportionally by default, and the percentage mode always keeps the original proportions exactly.',
+      },
+      {
+        question: 'Is resizing really done on my device?',
+        answer: 'Completely. The canvas API does the work locally, so your photos are never uploaded, and resizing works even when you are offline.',
+      },
+    ],
+  },
+  'image-converter': {
+    title: 'Convert PNG, JPG, WebP & AVIF Online Free — No Upload',
+    description:
+      'Convert images between PNG, JPG, WebP and AVIF in your browser. Free, unlimited and private — no upload, no sign-up and no watermark on results.',
+    intro:
+      'Some apps still refuse modern formats and older tools choke on new ones. Convert between PNG, JPG, WebP and AVIF right here — the file never leaves your device.',
+    faqs: [
+      {
+        question: 'Which conversions are supported?',
+        answer: 'You can convert any decodable image to PNG, JPG or WebP on every modern browser, and to AVIF where your browser supports AVIF encoding.',
+      },
+      {
+        question: 'What happens to transparency?',
+        answer: 'PNG and WebP keep transparency intact. When converting to JPG, transparent areas are flattened onto white, because JPG cannot store an alpha channel.',
+      },
+      {
+        question: 'Do converted files keep full quality?',
+        answer: 'PNG exports are lossless. JPG and WebP exports are encoded at high quality by default, which keeps photos looking sharp while shrinking the file.',
+      },
+    ],
+  },
+  'word-counter': {
+    title: 'Word & Character Counter — Live Count with Reading Time',
+    description:
+      'Count words, characters, sentences and paragraphs live as you type, plus reading and speaking time estimates. Free, private, nothing is uploaded.',
+    intro:
+      'Writers, students and marketers constantly need exact counts for essays, posts and ads. Paste your text and every stat updates live as you type or edit.',
+    faqs: [
+      {
+        question: 'Is my text uploaded to a server?',
+        answer: 'No. All counting happens in your browser as you type. The text never leaves your device, so it is safe for drafts and confidential content.',
+      },
+      {
+        question: 'How are words and sentences counted?',
+        answer: 'Words are separated by spaces, sentences end with a period, question mark or exclamation mark, and paragraphs are blocks divided by blank lines.',
+      },
+      {
+        question: 'What reading and speaking speeds do you use?',
+        answer: 'Reading time assumes 200 words per minute for silent reading, and speaking time assumes 130 words per minute for presentations and scripts.',
+      },
+    ],
+  },
+  'age-calculator': {
+    title: 'Age Calculator — Exact Years, Months & Days from Birthdate',
+    description:
+      'Work out an exact age in years, months and days from any birth date, plus totals in days, weeks and hours. Free, private and no sign-up needed.',
+    intro:
+      'Forms, visas and insurance papers often ask for an exact age, not a rough guess. Enter a birth date and get exact years, months and days instantly.',
+    faqs: [
+      {
+        question: 'How exact is the result?',
+        answer: 'The tool counts full calendar years and months between the dates, then the leftover days, exactly the way official forms expect the answer.',
+      },
+      {
+        question: 'Are leap years handled?',
+        answer: 'Yes. The calculation walks the real calendar, so February 29, month lengths and leap years are all respected.',
+      },
+      {
+        question: 'Does my birth date get sent anywhere?',
+        answer: 'No. The calculation runs entirely in your browser, and nothing is stored or transmitted, so the birth date stays private.',
+      },
+    ],
+  },
+  'percentage-calculator': {
+    title: 'Percentage Calculator — Percent of a Number & Change',
+    description:
+      'Solve every common percent question at once: X percent of Y, what percent X is of Y, and the percentage change between two numbers. Free and instant.',
+    intro:
+      'Percent questions trip people up in shops, spreadsheets and exams. Enter two numbers and get the share, the reverse percentage and the change in one view.',
+    faqs: [
+      {
+        question: 'What does the tool calculate?',
+        answer: 'It answers the three everyday questions together: what is X percent of Y, X is what percent of Y, and by what percent Y changed from X.',
+      },
+      {
+        question: 'How is percentage change calculated?',
+        answer: 'Change divides the difference by the absolute starting value, so a move from 50 to 75 reads as a 50 percent increase, and back to 50 a 33.33 percent decrease.',
+      },
+      {
+        question: 'Can I use negative numbers or decimals?',
+        answer: 'Yes. Decimals and negative values work in both fields, which is handy for discounts, losses, temperature changes and finance math.',
+      },
+    ],
+  },
+  'password-generator': {
+    title: 'Password Generator — Strong Random Passwords & Passphrases',
+    description:
+      'Generate strong random passwords and passphrases in your browser with symbols, length and bulk options. Cryptographically secure, never transmitted.',
+    intro:
+      'Weak and reused passwords cause most account takeovers. Generate strong random passwords or memorable passphrases locally with your own device randomness.',
+    faqs: [
+      {
+        question: 'How random are the passwords?',
+        answer: 'They use the Web Crypto API, the same cryptographic random generator browsers reserve for security, with rejection sampling for unbiased results.',
+      },
+      {
+        question: 'Are my generated passwords sent anywhere?',
+        answer: 'Never. Generation happens on your device, nothing is logged, and the results disappear the moment you close or reset the page.',
+      },
+      {
+        question: 'What makes a passphrase different?',
+        answer: 'Passphrases join short dictionary words, so they are long, easy to type and memorable while still offering very high entropy for real-world security.',
+      },
+    ],
+  },
+  'unit-converter': {
+    title: 'Unit Converter — Length, Weight, Volume, Data & More',
+    description:
+      'Convert length, mass, volume, area, speed, time, data and temperature units instantly. Free online unit converter — accurate factors, nothing uploaded.',
+    intro:
+      'Recipes, hardware stores and code all mix unit systems. Pick a category, type a value and see the conversion update instantly as you switch units.',
+    faqs: [
+      {
+        question: 'Which unit categories are included?',
+        answer: 'Length, mass, volume, area, speed, time, digital data and temperature, with the everyday units for each, from millimeters to miles and bytes to terabytes.',
+      },
+      {
+        question: 'How accurate are the conversions?',
+        answer: 'Factors use exact standard definitions where they exist, such as 1 inch = 2.54 centimeters, and results keep ten significant digits.',
+      },
+      {
+        question: 'How does temperature conversion work?',
+        answer: 'Celsius, Fahrenheit and Kelvin convert through offset formulas rather than simple factors, and the tool applies them correctly in both directions.',
+      },
+    ],
+  },
+  'loan-calculator': {
+    title: 'Loan Calculator — Monthly Payment & Total Interest',
+    description:
+      'Calculate monthly loan or mortgage payments from amount, rate and term, with total interest and total repaid. Free, instant, no data leaves your browser.',
+    intro:
+      'Before you sign a loan, you want the real monthly cost. Enter amount, rate and term to see the payment, total interest and total repaid instantly.',
+    faqs: [
+      {
+        question: 'Which loans does this cover?',
+        answer: 'Any fixed-rate amortizing loan: mortgages, car loans, personal loans and student loans. Just enter the amount, annual rate and term in years.',
+      },
+      {
+        question: 'How is the monthly payment computed?',
+        answer: 'It uses the standard amortization formula with monthly compounding, the same method banks use for fixed-rate installment loans.',
+      },
+      {
+        question: 'Does it include taxes, insurance or fees?',
+        answer: 'No. The result is principal and interest only, so add escrow items separately when comparing total housing or ownership costs.',
+      },
+    ],
+  },
+  'tip-split-calculator': {
+    title: 'Tip Calculator & Bill Split — Per Person Totals Instantly',
+    description:
+      'Work out the tip and split any bill between friends in seconds. See per-person totals, tip amount and grand total. Free, no sign-up, no upload.',
+    intro:
+      'Splitting dinner is awkward math after a long meal. Enter the bill, a tip percent and the number of people to get a fair per-person amount.',
+    faqs: [
+      {
+        question: 'Can I skip the tip entirely?',
+        answer: 'Yes. Leave the tip field empty or set it to 0, and the tool splits only the bill itself evenly between everyone.',
+      },
+      {
+        question: 'Does everyone pay the same amount?',
+        answer: 'Yes. The total including tip is divided evenly, which is the fairest option when everyone shares the meal equally.',
+      },
+      {
+        question: 'How many people can I split between?',
+        answer: 'From 1 up to 500 people, so it works for couples, big family dinners and whole-team lunches alike.',
+      },
+    ],
+  },
+  'discount-calculator': {
+    title: 'Discount Calculator — Sale Price, Savings & Tax',
+    description:
+      'Find the final price after any percent discount, see exactly how much you save and add sales tax in one step. Free, instant and private.',
+    intro:
+      'Sale tags rarely show the final checkout price. Enter the original price and discount to see savings and the price you will actually pay, tax included.',
+    faqs: [
+      {
+        question: 'How is the discounted price calculated?',
+        answer: 'The discount percent is applied to the original price, and the saved amount is shown separately so you can judge the deal at a glance.',
+      },
+      {
+        question: 'Can I include sales tax or VAT?',
+        answer: 'Yes. Enter a tax rate and it is applied to the discounted price, mirroring how most checkouts calculate the final amount you pay.',
+      },
+      {
+        question: 'Does it support stacked discounts?',
+        answer: 'Apply the first discount, then use the result as the new original price for a second code — that is how stores apply stacking too.',
+      },
+    ],
+  },
+  'date-difference-calculator': {
+    title: 'Date Difference Calculator — Days & Working Days Between',
+    description:
+      'Count days, weeks, average months, hours and working days between any two dates. Great for deadlines, rentals and projects. Free, no sign-up.',
+    intro:
+      'Deadlines, leases and delivery windows all come down to days. Pick two dates to see the span in days, weeks, average months and working days.',
+    faqs: [
+      {
+        question: 'How are working days counted?',
+        answer: 'Monday to Friday days are counted as working days, including both start and end dates when they fall on a weekday. Weekends are skipped.',
+      },
+      {
+        question: 'Does the count include both endpoints?',
+        answer: 'No. The result is the straightforward difference between the two dates, so January 1 to January 3 is 2 days, the same way spreadsheets count it.',
+      },
+      {
+        question: 'Are leap years and month lengths handled?',
+        answer: 'Yes. The difference walks the real calendar, so leap years, 28-day Februaries and 31-day months are all measured correctly.',
+      },
+    ],
+  },
+  'random-number-generator': {
+    title: 'Random Number Generator — Secure Picks in Any Range',
+    description:
+      'Generate one or many truly random numbers in any range, with a unique no-repeats mode for draws and sampling. Free, instant, nothing is uploaded.',
+    intro:
+      'Need fair picks for a raffle, sampling or a game night? Generate one or hundreds of random numbers with real cryptographic randomness, never a server counter.',
+    faqs: [
+      {
+        question: 'How random are the numbers?',
+        answer: 'They come from the Web Crypto API on your device, a cryptographically secure generator that is far fairer than typical Math.random picks.',
+      },
+      {
+        question: 'What does the unique mode do?',
+        answer: 'It guarantees no number appears twice, which is exactly what you want for raffles, giveaways and drawing samples from a population.',
+      },
+      {
+        question: 'How many numbers can I generate at once?',
+        answer: 'Up to 100 numbers per run, each inside your chosen range, so a whole class or team can be assigned picks in a single click.',
+      },
+    ],
+  },
+  'wheel-spinner': {
+    title: 'Wheel Spinner — Random Name Picker for Raffles & Teams',
+    description:
+      'Spin an animated wheel to pick a random name for raffles, classrooms and giveaways. Fair physics, instant result, free and fully in your browser.',
+    intro:
+      'Choosing who goes first or who wins a prize should be visibly fair. Add names, spin the wheel and let the animated pointer decide.',
+    faqs: [
+      {
+        question: 'How do I add names to the wheel?',
+        answer: 'Type one entry per line in the list box. The wheel redraws instantly with every entry, so you can run a draw for any group size.',
+      },
+      {
+        question: 'Is the spin result fair?',
+        answer: 'Yes. The wheel uses a random target angle with realistic easing, so every entry has an equal chance and no spin can be predicted.',
+      },
+      {
+        question: 'Does the wheel work offline?',
+        answer: 'Yes. Animation and selection run entirely in your browser, so the spinner keeps working with no internet connection at all.',
+      },
+    ],
+  },
 }
