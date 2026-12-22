@@ -624,4 +624,130 @@ export const TOOL_SEO: Record<string, ToolSeoEntry> = {
       },
     ],
   },
+  'delete-pdf-pages': {
+    title: 'Delete Pages from a PDF Online Free — No Upload, No Sign-up',
+    description:
+      'Remove single pages or ranges like 1-3, 5 from any PDF directly in your browser. Free PDF page remover with no upload, no watermark and instant download.',
+    intro:
+      'Need to trim scans, drop a cover page or cut confidential pages out of a PDF? Type the page numbers to remove — even open ranges like 8- — and download a cleaned-up file in seconds. Everything is processed locally with pdf-lib.',
+    faqs: [
+      {
+        question: 'Is my PDF uploaded to a server?',
+        answer: 'No. Pages are removed entirely inside your browser with pdf-lib. The file never leaves your device, which makes it safe for confidential documents.',
+      },
+      {
+        question: 'How do I specify which pages to delete?',
+        answer: 'Use page numbers or ranges: 4 deletes page four, 1-3 deletes the first three pages, and 8- deletes page eight through the end. Combine them freely, like 1-3, 7, 10-.',
+      },
+      {
+        question: 'What about encrypted or password-protected PDFs?',
+        answer: 'Encrypted PDFs cannot be modified without the password, so the tool asks you to unlock the file first in a reader and drop the unlocked copy here.',
+      },
+    ],
+  },
+  'rotate-pdf': {
+    title: 'Rotate PDF Pages Online — Fix Sideways Scans in Seconds',
+    description:
+      'Rotate every page or a selected range of a PDF by 90, 180 or 270 degrees in your browser. Free PDF rotator with no upload, no sign-up and instant download.',
+    intro:
+      'Sideways scans and upside-down pages are annoying to read and unprofessional to share. Drop the PDF below, choose which pages to turn and the angle — the fix happens locally with pdf-lib, so the document never leaves your device.',
+    faqs: [
+      {
+        question: 'Does rotating a PDF upload my file anywhere?',
+        answer: 'No. The rotation is applied in your browser with pdf-lib and the result downloads straight from your device. Nothing is transmitted or stored.',
+      },
+      {
+        question: 'Can I rotate only some pages?',
+        answer: 'Yes. Leave the page field empty to rotate every page, or enter ranges like 1-3, 5, 8- to turn just the pages you need — each keeps its own orientation.',
+      },
+      {
+        question: 'Is the rotation permanent and lossless?',
+        answer: 'Yes. The tool changes the page rotation metadata rather than re-rendering content, so text stays selectable, sharp and searchable with no quality loss.',
+      },
+    ],
+  },
+  'image-cropper': {
+    title: 'Crop Images Online Free — Exact Pixels, Ratios & Live Preview',
+    description:
+      'Crop JPG, PNG or WebP images to exact pixel coordinates or 1:1, 4:3, 16:9 ratios right in your browser. Free cropper with live preview and no upload.',
+    intro:
+      'Cut a photo down to the exact region you need — an avatar square, a 16:9 thumbnail or a precise pixel box. Enter X, Y, width and height or pick a ratio, watch the live preview and download the crop as PNG without anything leaving your device.',
+    faqs: [
+      {
+        question: 'Are cropped images uploaded anywhere?',
+        answer: 'No. Cropping runs on the canvas API in your browser and the result is generated locally. Your original image never leaves your computer.',
+      },
+      {
+        question: 'Which aspect ratios are supported?',
+        answer: 'Free crop plus locked 1:1, 4:3, 16:9 and 9:16 presets for squares, prints, video thumbnails and phone wallpapers. Width and height stay locked to the ratio as you type.',
+      },
+      {
+        question: 'What output format and quality do I get?',
+        answer: 'The crop downloads as a lossless PNG at full source resolution, so there is no recompression blur and transparency is preserved.',
+      },
+    ],
+  },
+  'rotate-flip-image': {
+    title: 'Rotate & Flip Images Online Free — No Upload, No Quality Loss',
+    description:
+      'Rotate images by 90, 180 or 270 degrees and flip them horizontally or vertically in your browser. Free image rotator with live preview and no upload.',
+    intro:
+      'Phone photos that open sideways, scans that need mirroring, screenshots that face the wrong way — drop the image below, pick a rotation and flips, preview live and download a corrected PNG. Processing happens entirely on your device.',
+    faqs: [
+      {
+        question: 'Do rotated or flipped images get uploaded?',
+        answer: 'Never. Rotation and flipping run locally with the canvas API, and the corrected image downloads directly from your browser.',
+      },
+      {
+        question: 'Which image formats can I rotate or flip?',
+        answer: 'Any format your browser can decode — JPG, PNG, WebP, GIF and more. The corrected result is saved as a lossless PNG.',
+      },
+      {
+        question: 'Can I combine rotation and flipping?',
+        answer: 'Yes. Apply any angle together with horizontal or vertical mirroring, and the live preview shows the exact combined transform before you download.',
+      },
+    ],
+  },
+  'color-picker': {
+    title: 'Image Color Picker — Grab HEX, RGB & HSL from Any Pixel',
+    description:
+      'Pick any pixel color from an image in your browser and copy it as HEX, RGB or HSL. Free eyedropper tool with hover preview — no upload, no sign-up.',
+    intro:
+      'Match a brand color from a logo, grab a shade from a screenshot or sample a photo tone. Drop the image, hover for a live eyedropper preview, then click to lock the color and copy it as HEX, RGB or HSL — all computed locally.',
+    faqs: [
+      {
+        question: 'Is the image sent to a server when I pick a color?',
+        answer: 'No. Pixel values are read from a canvas in your own browser. The image is never uploaded, stored or logged anywhere.',
+      },
+      {
+        question: 'Which color formats can I copy?',
+        answer: 'Every picked color is shown as HEX (#rrggbb), rgb() and hsl(), each with a one-click copy button for design tools and code.',
+      },
+      {
+        question: 'How precise is the picked color?',
+        answer: 'It is exact. The tool samples the true pixel value from the decoded image, so what you copy is exactly what is in the file.',
+      },
+    ],
+  },
+  'color-palette': {
+    title: 'Color Palette Extractor — Get Dominant Colors from Any Image',
+    description:
+      'Extract the dominant colors of a photo or logo as ready-to-copy HEX codes in your browser. Free palette generator with no upload and no sign-up.',
+    intro:
+      'Building a mood board, theme or brand kit from a photo or logo? Drop the image and get its eight dominant colors as HEX codes in one click — extracted locally from your file, which never leaves your device.',
+    faqs: [
+      {
+        question: 'Does extracting a palette upload my image?',
+        answer: 'No. The image is downscaled and analyzed on a canvas inside your browser. Nothing is transmitted, stored or logged.',
+      },
+      {
+        question: 'How are the dominant colors chosen?',
+        answer: 'Pixels are bucketed into color levels and the most frequent buckets are averaged, so the palette reflects what the eye actually sees, including from JPEG compression.',
+      },
+      {
+        question: 'How do I copy the palette into my design tool?',
+        answer: 'Click the copy icon next to any swatch for a single HEX code, or use Copy all to grab the full palette as a list of HEX values.',
+      },
+    ],
+  },
 }

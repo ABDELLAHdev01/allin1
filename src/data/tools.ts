@@ -1,6 +1,6 @@
 import type { ComponentType } from 'react'
 import type { LucideIcon } from 'lucide-react'
-import { Activity, AlignLeft, ArrowLeftRight, Banknote, Binary, Braces, Cake, Calendar, Dices, FileDiff, Fingerprint, FileImage, Gauge, Globe, Image as ImageIcon, KeyRound, Layers, Lock, Network, Orbit, Percent, QrCode, Receipt, Repeat, Scaling, Scissors, Shrink, Tag, User } from 'lucide-react'
+import { Activity, AlignLeft, ArrowLeftRight, Banknote, Binary, Braces, Cake, Calendar, Crop, Dices, FileDiff, FileX, Fingerprint, FileImage, Gauge, Globe, Image as ImageIcon, KeyRound, Layers, Lock, Network, Orbit, Palette, Percent, Pipette, QrCode, Receipt, Repeat, RotateCcwSquare, RotateCw, Scaling, Scissors, Shrink, Tag, User } from 'lucide-react'
 
 export const categories = ['All', 'PDF', 'Images', 'Video & Audio', 'Network', 'Text', 'Security', 'Dev', 'Calculators'] as const
 export type Category = (typeof categories)[number]
@@ -179,6 +179,66 @@ export const tools: Tool[] = [
     icon: Scissors,
     mode: 'client',
     component: () => import('../tools/split-pdf'),
+  },
+  {
+    slug: 'delete-pdf-pages',
+    name: 'Delete PDF Pages',
+    shortDescription: 'Remove pages from a PDF.',
+    category: 'PDF',
+    keywords: ['delete', 'remove', 'pdf', 'pages', 'trim', 'cut', 'shrink'],
+    icon: FileX,
+    mode: 'client',
+    component: () => import('../tools/delete-pdf-pages'),
+  },
+  {
+    slug: 'rotate-pdf',
+    name: 'Rotate PDF',
+    shortDescription: 'Rotate PDF pages by 90°, 180° or 270°.',
+    category: 'PDF',
+    keywords: ['rotate', 'pdf', 'pages', 'turn', 'landscape', 'portrait', 'fix'],
+    icon: RotateCcwSquare,
+    mode: 'client',
+    component: () => import('../tools/rotate-pdf'),
+  },
+  {
+    slug: 'image-cropper',
+    name: 'Image Cropper',
+    shortDescription: 'Crop images to exact pixels or a ratio.',
+    category: 'Images',
+    keywords: ['crop', 'image', 'photo', 'cut', 'aspect', 'ratio', 'trim', 'pixels'],
+    icon: Crop,
+    mode: 'client',
+    component: () => import('../tools/image-cropper'),
+  },
+  {
+    slug: 'rotate-flip-image',
+    name: 'Rotate & Flip Image',
+    shortDescription: 'Rotate and mirror images without re-upload.',
+    category: 'Images',
+    keywords: ['rotate', 'flip', 'mirror', 'image', 'photo', 'turn', 'upside', 'degrees'],
+    icon: RotateCw,
+    mode: 'client',
+    component: () => import('../tools/rotate-flip-image'),
+  },
+  {
+    slug: 'color-picker',
+    name: 'Image Color Picker',
+    shortDescription: 'Pick any pixel color from an image.',
+    category: 'Images',
+    keywords: ['color', 'picker', 'eyedropper', 'hex', 'rgb', 'hsl', 'pixel', 'pick'],
+    icon: Pipette,
+    mode: 'client',
+    component: () => import('../tools/color-picker'),
+  },
+  {
+    slug: 'color-palette',
+    name: 'Color Palette Extractor',
+    shortDescription: 'Extract dominant colors from an image.',
+    category: 'Images',
+    keywords: ['palette', 'colors', 'extract', 'dominant', 'hex', 'scheme', 'image'],
+    icon: Palette,
+    mode: 'client',
+    component: () => import('../tools/color-palette'),
   },
   {
     slug: 'image-resizer',
