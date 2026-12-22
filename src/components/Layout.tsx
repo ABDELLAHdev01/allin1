@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import type { ReactNode } from 'react'
-import { LayoutGrid, Moon, Sun } from 'lucide-react'
+import { Moon, Sun } from 'lucide-react'
 import { Link } from '../lib/router'
 
 export const shell = 'mx-auto w-full max-w-[1144px] px-5 sm:px-8'
@@ -21,7 +21,7 @@ function Brand() {
       aria-label="allin1place.app home"
     >
       <span className="grid size-[32px] place-items-center rounded-[9px] bg-[#454bd6] text-white">
-        <LayoutGrid size={17} strokeWidth={1.7} aria-hidden="true" />
+        <img src="/logo.png" alt="AllIn1Place" className="h-7 w-7 object-contain" />
       </span>
       <span>
         allin1place<span className="text-accent">.app</span>
