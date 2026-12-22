@@ -2,9 +2,11 @@ import { useEffect, useRef, useState } from 'react'
 import { Search, Sparkles } from 'lucide-react'
 import AdSlot from '../components/AdSlot'
 import Badge from '../components/Badge'
+import FavoriteStar from '../components/FavoriteStar'
 import { shell } from '../components/Layout'
-import { categories, tools } from '../data/tools'
+import { categories, findTool, tools } from '../data/tools'
 import type { Category, Tool } from '../data/tools'
+import { useFavorites, useRecentTools } from '../lib/favorites'
 import { Link } from '../lib/router'
 
 const cardClasses =
@@ -13,23 +15,68 @@ const cardClasses =
 function ToolCard({ tool }: { tool: Tool }) {
   const Icon = tool.icon
   return (
-    <Link href={`/${tool.slug}`} className={cardClasses}>
-      <span className="grid size-11 shrink-0 place-items-center rounded-[11px] bg-tint text-accent">
-        <Icon size={20} strokeWidth={1.7} aria-hidden="true" />
-      </span>
-      <span className="min-w-0 flex-1">
-        <span className="flex flex-wrap items-center gap-x-2 gap-y-1 pr-5">
-          <span className="text-[15px] font-bold tracking-[-0.025em]">{tool.name}</span>
-          <Badge tone={tool.mode === 'edge' ? 'accent' : 'neutral'}>{tool.mode === 'edge' ? 'Edge' : 'Browser'}</Badge>
+    <div className="relative">
+      <Link href={`/${tool.slug}`} className={cardClasses}>
+        <span className="grid size-11 shrink-0 place-items-center rounded-[11px] bg-tint text-accent">
+          <Icon size={20} strokeWidth={1.7} aria-hidden="true" />
         </span>
-        <span title={tool.shortDescription} className="mt-1 block truncate text-sm leading-[1.45] text-muted">
-          {tool.shortDescription}
+        <span className="min-w-0 flex-1">
+          <span className="flex flex-wrap items-center gap-x-2 gap-y-1 pr-5">
+            <span className="text-[15px] font-bold tracking-[-0.025em]">{tool.name}</span>
+            <Badge tone={tool.mode === 'edge' ? 'accent' : 'neutral'}>{tool.mode === 'edge' ? 'Edge' : 'Browser'}</Badge>
+          </span>
+          <span title={tool.shortDescription} className="mt-1 block truncate text-sm leading-[1.45] text-muted">
+            {tool.shortDescription}
+          </span>
         </span>
-      </span>
-      <span className="absolute right-4 top-[18px] text-muted transition-colors group-hover:text-accent" aria-hidden="true">
-        <ArrowForward />
-      </span>
-    </Link>
+        <span className="absolute right-4 top-[18px] text-muted transition-colors group-hover:text-accent" aria-hidden="true">
+          <ArrowForward />
+        </span>
+      </Link>
+      <FavoriteStar slug={tool.slug} className="absolute right-[40px] top-[7px] z-10" />
+    </div>
+  )
+}
+
+/** Compact strip of tool shortcuts; hidden entirely when `slugs` resolves to nothing. */
+function ToolStrip({ heading, id, slugs }: { heading: string; id: string; slugs: string[] }) {
+  const items = slugs.map(findTool).filter((tool): tool is Tool => tool !== undefined)
+  if (!items.length) return null
+  return (
+    <section aria-labelledby={id}>
+      <h2 id={id} className="text-xs font-bold uppercase tracking-[0.14em] text-muted">
+        {heading}
+      </h2>
+      <ul className="mt-2 flex flex-wrap gap-2">
+        {items.map((tool) => {
+          const Icon = tool.icon
+          return (
+            <li key={tool.slug}>
+              <Link
+                href={`/${tool.slug}`}
+                className="inline-flex min-h-11 items-center gap-2 rounded-full border border-line bg-surface px-4 text-sm font-semibold transition-colors hover:border-accent hover:text-accent"
+              >
+                <Icon size={15} strokeWidth={1.7} aria-hidden="true" />
+                {tool.name}
+              </Link>
+            </li>
+          )
+        })}
+      </ul>
+    </section>
+  )
+}
+
+/** Pinned + recently used shortcuts; both strips stay hidden until they have content. */
+function QuickAccessStrips() {
+  const favorites = useFavorites()
+  const recentTools = useRecentTools()
+  if (!favorites.length && !recentTools.length) return null
+  return (
+    <div className={`${shell} flex flex-col gap-4 pt-5`}>
+      <ToolStrip heading="Pinned Tools" id="pinned-tools-heading" slugs={favorites} />
+      <ToolStrip heading="Recently Used" id="recently-used-heading" slugs={recentTools} />
+    </div>
   )
 }
 
@@ -113,6 +160,7 @@ export default function Home() {
           </div>
         </div>
       </section>
+      <QuickAccessStrips />
       <section className={`${shell} pb-10 pt-[26px]`} aria-labelledby="directory-heading">
         <div
           className="-m-1 flex gap-2 overflow-x-auto p-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden motion-safe:scroll-smooth lg:flex-wrap"

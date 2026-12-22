@@ -23,7 +23,8 @@ test.describe('client-side tools', () => {
     await page.goto('/json-formatter')
     await page.getByLabel('JSON input').fill('{"a":1,"b":[1,2]}')
     await page.getByRole('radio', { name: '4 spaces' }).click()
-    await page.getByRole('button', { name: 'Format' }).click()
+    // exact: true — "Format" would also substring-match the "Pin JSON Formatter" star button.
+    await page.getByRole('button', { name: 'Format', exact: true }).click()
     await expect(page.getByText('Formatted with 4 spaces.')).toBeVisible()
     const value = await page.getByLabel('JSON input').inputValue()
     expect(value).toContain('\n    "a"')

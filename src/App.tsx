@@ -1,7 +1,8 @@
-import { lazy, Suspense } from 'react'
+import { lazy, Suspense, useEffect } from 'react'
 import type { ComponentType, LazyExoticComponent } from 'react'
 import Layout from './components/Layout'
 import { findTool, tools } from './data/tools'
+import { recordVisit } from './lib/favorites'
 import { usePath } from './lib/router'
 import { useDocumentMeta } from './lib/seo'
 import Home from './pages/Home'
@@ -23,6 +24,13 @@ function PageLoader() {
 export default function App() {
   const path = usePath()
   useDocumentMeta(path)
+
+  // Track recently used tools as soon as a tool route opens (shell-level routing
+  // state — the tool components themselves stay unaware of it).
+  useEffect(() => {
+    const tool = findTool(path.slice(1))
+    if (tool) recordVisit(tool.slug)
+  }, [path])
 
   if (path === '/') {
     return (
