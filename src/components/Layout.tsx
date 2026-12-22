@@ -20,8 +20,8 @@ function Brand() {
       className="inline-flex min-h-11 items-center gap-2.5 text-[21px] font-extrabold tracking-[-0.06em]"
       aria-label="allin1place.app home"
     >
-      <span className="grid size-[32px] place-items-center rounded-[9px] bg-[#454bd6] text-white">
-        <img src="/logo.png" alt="AllIn1Place" className="h-7 w-7 object-contain" />
+      <span className="grid size-[36px] place-items-center">
+        <img src="/logo.png" alt="AllIn1Place" className="h-9 w-9 object-contain" />
       </span>
       <span>
         allin1place<span className="text-accent">.app</span>
