@@ -1,6 +1,6 @@
 import type { ComponentType } from 'react'
 import type { LucideIcon } from 'lucide-react'
-import { Activity, Binary, Braces, Fingerprint, FileImage, Gauge, Globe, Image as ImageIcon, KeyRound, Layers, Network, QrCode, Shrink, User } from 'lucide-react'
+import { Activity, Binary, Braces, FileDiff, Fingerprint, FileImage, Gauge, Globe, Image as ImageIcon, KeyRound, Layers, Network, QrCode, Shrink, User } from 'lucide-react'
 
 export const categories = ['All', 'PDF', 'Images', 'Video & Audio', 'Network', 'Text', 'Security', 'Dev', 'Calculators'] as const
 export type Category = (typeof categories)[number]
@@ -159,6 +159,16 @@ export const tools: Tool[] = [
     icon: Fingerprint,
     mode: 'client',
     component: () => import('../tools/uuid-generator'),
+  },
+  {
+    slug: 'json-yaml-diff',
+    name: 'JSON / YAML Diff',
+    shortDescription: 'Compare JSON or YAML data.',
+    category: 'Dev',
+    keywords: ['json', 'yaml', 'yml', 'diff', 'compare', 'difference', 'normalize', 'deep'],
+    icon: FileDiff,
+    mode: 'client',
+    component: () => import('../tools/json-yaml-diff'),
   },
 ]
 

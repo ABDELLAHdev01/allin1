@@ -45,6 +45,9 @@ const CHUNK_SIZE = 65_536
 function baseHeaders(origin: string, cacheControl: string): Record<string, string> {
   const headers: Record<string, string> = {
     'Cache-Control': cacheControl,
+    'X-Content-Type-Options': 'nosniff',
+    'X-Frame-Options': 'DENY',
+    'Referrer-Policy': 'strict-origin-when-cross-origin',
   }
   if (origin !== '') {
     headers['Access-Control-Allow-Origin'] = origin

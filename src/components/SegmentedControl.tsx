@@ -1,4 +1,4 @@
-import { useRef } from 'react'
+import { useId, useRef } from 'react'
 import type { KeyboardEvent } from 'react'
 
 interface SegmentedOption<T extends string> {
@@ -17,6 +17,7 @@ interface SegmentedControlProps<T extends string> {
 /** ARIA radio group with roving tabindex: one tab stop, arrow keys move selection. */
 export default function SegmentedControl<T extends string>({ label, value, options, onChange }: SegmentedControlProps<T>) {
   const group = useRef<HTMLDivElement>(null)
+  const labelId = `${useId()}-label`
 
   function move(delta: 1 | -1) {
     const enabled = options.filter((option) => !option.disabled)
@@ -39,11 +40,11 @@ export default function SegmentedControl<T extends string>({ label, value, optio
 
   return (
     <div>
-      <p id={`${label}-label`} className="mb-1.5 text-sm font-semibold">{label}</p>
+      <p id={labelId} className="mb-1.5 text-sm font-semibold">{label}</p>
       <div
         ref={group}
         role="radiogroup"
-        aria-labelledby={`${label}-label`}
+        aria-labelledby={labelId}
         onKeyDown={handleKeyDown}
         className="flex flex-wrap gap-1 rounded-[10px] border border-line bg-soft p-1"
       >

@@ -1,0 +1,11 @@
+# Static security headers for all pages (Cloudflare Pages).
+# NOTE: the script-src hash pins the inline theme-bootstrap script in index.html.
+# If that inline script ever changes, recompute its sha256 from the built
+# dist/index.html — hash the script body AFTER normalizing CRLF/CR to LF
+# (crypto.createHash('sha256').update(body.replace(/\r\n?/g, '\n')).digest('base64'))
+# — and update below. Fonts come from Google Fonts (loaded via index.css @import).
+/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-9v31Mg5zCQT6suc4CIb0J5FLP48Cu/mvSzYEJcKNqJw='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: blob:; font-src 'self' https://fonts.gstatic.com; connect-src 'self'; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
