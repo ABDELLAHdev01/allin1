@@ -20,6 +20,15 @@ export interface Env {}
 const NO_STORE = 'no-store'
 const LOOKUP_CACHE = 'public, max-age=60'
 
+// The worker is attached to allin1.app/api/* (same-origin). Cross-origin reads
+// are only granted to these known origins; everyone else gets no CORS headers.
+const ALLOWED_ORIGINS = new Set([
+  'https://allin1.app',
+  'https://www.allin1.app',
+  'http://localhost:5173',
+  'http://127.0.0.1:5173',
+])
+
 const USER_AGENT = 'allin1.app (+https://allin1.app)'
 const UPSTREAM_TIMEOUT = 8_000
 const STATUS_TIMEOUT = 10_000
@@ -34,12 +43,15 @@ const CHUNK_SIZE = 65_536
 // ---------------------------------------------------------------------------
 
 function baseHeaders(origin: string, cacheControl: string): Record<string, string> {
-  return {
-    'Access-Control-Allow-Origin': origin,
-    'Access-Control-Allow-Headers': 'Content-Type',
+  const headers: Record<string, string> = {
     'Cache-Control': cacheControl,
-    Vary: 'Origin',
   }
+  if (origin !== '') {
+    headers['Access-Control-Allow-Origin'] = origin
+    headers['Access-Control-Allow-Headers'] = 'Content-Type'
+    headers.Vary = 'Origin'
+  }
+  return headers
 }
 
 function json(data: unknown, origin: string, status: number, cacheControl: string): Response {
@@ -53,11 +65,13 @@ function fail(origin: string, status: number, message: string): Response {
   return json({ error: message }, origin, status, NO_STORE)
 }
 
-function preflight(origin: string): Response {
+function preflight(request: Request): Response {
+  const origin = request.headers.get('Origin') ?? ''
+  const allowed = origin !== '' && ALLOWED_ORIGINS.has(origin) ? origin : ''
   return new Response(null, {
     status: 204,
     headers: {
-      ...baseHeaders(origin, NO_STORE),
+      ...baseHeaders(allowed, NO_STORE),
       'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
       'Access-Control-Max-Age': '86400',
     },
@@ -70,9 +84,12 @@ function preflight(origin: string): Response {
 
 export default {
   async fetch(request: Request, _env: Env, _ctx: ExecutionContext): Promise<Response> {
-    const origin = request.headers.get('Origin') ?? '*'
+    // Same-origin requests (no Origin header) or allow-listed origins get CORS
+    // headers; anything else is served without them so browsers cannot read it.
+    const rawOrigin = request.headers.get('Origin') ?? ''
+    const origin = rawOrigin !== '' && ALLOWED_ORIGINS.has(rawOrigin) ? rawOrigin : ''
     try {
-      if (request.method === 'OPTIONS') return preflight(origin)
+      if (request.method === 'OPTIONS') return preflight(request)
       const url = new URL(request.url)
       switch (url.pathname) {
         case '/api/speed/ping':

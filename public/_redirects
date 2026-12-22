@@ -1,0 +1,4 @@
+# SPA fallback — serve index.html for every client-side route.
+# /api/* is NOT listed: in production those paths hit the attached Worker, and
+# locally Vite proxies them to wrangler dev (see vite.config.ts).
+/* /index.html 200

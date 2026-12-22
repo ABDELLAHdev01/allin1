@@ -3,6 +3,7 @@ import type { ComponentType, LazyExoticComponent } from 'react'
 import Layout from './components/Layout'
 import { findTool, tools } from './data/tools'
 import { usePath } from './lib/router'
+import { useDocumentMeta } from './lib/seo'
 import Home from './pages/Home'
 import NotFound from './pages/NotFound'
 
@@ -21,6 +22,7 @@ function PageLoader() {
 
 export default function App() {
   const path = usePath()
+  useDocumentMeta(path)
 
   if (path === '/') {
     return (

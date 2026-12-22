@@ -48,6 +48,21 @@ npm run typecheck:worker  # Type-check the worker (tsc -p worker)
 npm run deploy:worker     # Deploy edge routes
 ```
 
+## Testing
+
+```bash
+npx playwright test   # 25 E2E tests (boots Vite dev + wrangler dev automatically)
+```
+
+## Deployment
+
+Production is two Cloudflare pieces — see [DEPLOY.md](DEPLOY.md) for the full walkthrough:
+
+1. **Frontend** — Cloudflare Pages serving the Vite build (`public/_redirects` provides the SPA fallback).
+2. **Edge API** — the Worker from `wrangler.toml` attached to `allin1.app/api/*`, with an origin allow-list, `Cache-Control: no-store` on all `/api/speed/*` routes, and JSON error responses.
+
+Ad slots are deploy-time configurable without layout changes via `VITE_AD_HORIZONTAL_HTML` / `VITE_AD_SIDEBAR_HTML` (see [DEPLOY.md](DEPLOY.md)).
+
 ## License
 
 MIT — see [LICENSE](LICENSE).

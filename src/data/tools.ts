@@ -1,6 +1,6 @@
 import type { ComponentType } from 'react'
 import type { LucideIcon } from 'lucide-react'
-import { Braces, FileImage, Gauge, Globe, Image as ImageIcon, Layers, Network, Activity, QrCode, Shrink, User } from 'lucide-react'
+import { Activity, Binary, Braces, Fingerprint, FileImage, Gauge, Globe, Image as ImageIcon, KeyRound, Layers, Network, QrCode, Shrink, User } from 'lucide-react'
 
 export const categories = ['All', 'PDF', 'Images', 'Video & Audio', 'Network', 'Text', 'Security', 'Dev', 'Calculators'] as const
 export type Category = (typeof categories)[number]
@@ -129,6 +129,36 @@ export const tools: Tool[] = [
     icon: QrCode,
     mode: 'client',
     component: () => import('../tools/qr-generator'),
+  },
+  {
+    slug: 'base64-codec',
+    name: 'Base64 Encode / Decode',
+    shortDescription: 'Convert text to and from Base64.',
+    category: 'Dev',
+    keywords: ['base64', 'encode', 'decode', 'btoa', 'atob', 'utf-8', 'url-safe'],
+    icon: Binary,
+    mode: 'client',
+    component: () => import('../tools/base64-codec'),
+  },
+  {
+    slug: 'jwt-decoder',
+    name: 'JWT Decoder',
+    shortDescription: 'Inspect token headers and claims.',
+    category: 'Security',
+    keywords: ['jwt', 'token', 'decode', 'header', 'payload', 'claims', 'expiry', 'auth'],
+    icon: KeyRound,
+    mode: 'client',
+    component: () => import('../tools/jwt-decoder'),
+  },
+  {
+    slug: 'uuid-generator',
+    name: 'UUID Generator',
+    shortDescription: 'Create v4 UUIDs in bulk.',
+    category: 'Dev',
+    keywords: ['uuid', 'guid', 'v4', 'generate', 'random', 'unique', 'id'],
+    icon: Fingerprint,
+    mode: 'client',
+    component: () => import('../tools/uuid-generator'),
   },
 ]
 

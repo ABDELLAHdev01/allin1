@@ -5,9 +5,9 @@ test.describe('homepage', () => {
     await page.goto('/')
     await expect(page.getByRole('heading', { level: 1 })).toContainText('Every everyday tool')
     await expect(page.getByRole('button', { name: 'Network', exact: true })).toBeVisible()
-    await expect(page.getByText('11 tools')).toBeVisible()
+    await expect(page.getByText('14 tools')).toBeVisible()
     // One card for every registered tool, including the newest ones.
-    for (const slug of ['webp-to-png', 'json-formatter', 'speed-test', 'dns-lookup', 'http-status', 'qr-generator']) {
+    for (const slug of ['webp-to-png', 'json-formatter', 'speed-test', 'dns-lookup', 'http-status', 'qr-generator', 'base64-codec', 'jwt-decoder', 'uuid-generator']) {
       await expect(page.locator(`a[href="/${slug}"]`)).toBeVisible()
     }
   })
@@ -26,7 +26,7 @@ test.describe('homepage', () => {
     await expect(page.getByText('No tools found')).toBeVisible()
     await page.getByRole('button', { name: 'Clear filters' }).click()
     await expect(search).toHaveValue('')
-    await expect(page.getByText('11 tools')).toBeVisible()
+    await expect(page.getByText('14 tools')).toBeVisible()
   })
 
   test('Ctrl+K focuses the search field', async ({ page }) => {

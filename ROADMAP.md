@@ -54,6 +54,9 @@ Build order for allin1.app. Each phase ends in a green `npm run build` and a dep
 
 **Text / Security / Dev / Calculators**
 
+- [x] Base64 Encode / Decode
+- [x] JWT Decoder
+- [x] UUID Generator
 - [ ] Word Counter
 - [ ] Case Converter
 - [ ] Diff Checker
