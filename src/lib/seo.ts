@@ -1,5 +1,6 @@
 import { useEffect } from 'react'
 import { findTool } from '../data/tools'
+import { TOOL_SEO } from '../data/tool-seo'
 
 export const SITE_URL = 'https://allin1place.app'
 export const SITE_NAME = 'allin1place.app'
@@ -35,12 +36,16 @@ function toolTitleSuffix(tool: NonNullable<ReturnType<typeof findTool>>): string
 /** Syncs document title, description, canonical and Open Graph tags to the active route. */
 export function useDocumentMeta(path: string): void {
   useEffect(() => {
-    const tool = path === '/' ? undefined : findTool(path.slice(1))
-    const title = tool === undefined ? (path === '/' ? HOME_TITLE : NOT_FOUND_TITLE) : `${tool.name} — ${tool.shortDescription}`
-    const description =
+    const slug = path === '/' ? undefined : path.slice(1)
+    const tool = slug === undefined ? undefined : findTool(slug)
+    const seo = slug === undefined ? undefined : TOOL_SEO[slug]
+    const fallbackTitle = tool === undefined ? (path === '/' ? HOME_TITLE : NOT_FOUND_TITLE) : `${tool.name} — ${tool.shortDescription}`
+    const fallbackDescription =
       tool === undefined
         ? HOME_DESCRIPTION
         : `${tool.shortDescription} ${toolTitleSuffix(tool)}`
+    const title = seo?.title ?? fallbackTitle
+    const description = seo?.description ?? fallbackDescription
     const url = `${SITE_URL}${path}`
 
     document.title = title

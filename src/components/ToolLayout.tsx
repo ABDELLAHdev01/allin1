@@ -2,8 +2,17 @@ import { ArrowLeft, ShieldCheck, Zap } from 'lucide-react'
 import type { ReactNode } from 'react'
 import Badge from './Badge'
 import { shell } from './Layout'
-import { findTool } from '../data/tools'
+import { findTool, tools } from '../data/tools'
+import { TOOL_SEO } from '../data/tool-seo'
 import { Link } from '../lib/router'
+
+function relatedTools(slug: string, count = 3) {
+  const current = findTool(slug)
+  if (!current) return []
+  const sameCategory = tools.filter((tool) => tool.slug !== slug && tool.category === current.category)
+  const rest = tools.filter((tool) => tool.slug !== slug && tool.category !== current.category)
+  return [...sameCategory, ...rest].slice(0, count)
+}
 
 export interface ToolLayoutProps {
   slug: string
@@ -18,6 +27,8 @@ export const toolPanel = 'mt-6 rounded-[14px] border border-line bg-surface p-5 
 export default function ToolLayout({ slug, children, sidebar }: ToolLayoutProps) {
   const tool = findTool(slug)
   if (!tool) throw new Error(`ToolLayout: no tool registered for slug "${slug}"`)
+  const seoEntry = TOOL_SEO[slug]
+  const related = relatedTools(slug)
   return (
     <main className={`${shell} pb-12 pt-5`}>
       <Link href="/" className="inline-flex min-h-11 items-center gap-2 rounded-md text-sm font-semibold text-muted hover:text-accent">
@@ -36,7 +47,43 @@ export default function ToolLayout({ slug, children, sidebar }: ToolLayoutProps)
               <Zap size={13} aria-hidden="true" /> Runs on Cloudflare edge
             </Badge>
           )}
+          {seoEntry?.intro ? <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted">{seoEntry.intro}</p> : null}
           {children}
+          {seoEntry && seoEntry.faqs.length > 0 ? (
+            <section aria-labelledby={`${slug}-faq-heading`} className="mt-10">
+              <h2 id={`${slug}-faq-heading`} className="text-lg font-bold text-ink">
+                Frequently asked questions
+              </h2>
+              <div className="mt-3 space-y-4">
+                {seoEntry.faqs.map((faq) => (
+                  <div key={faq.question}>
+                    <h3 className="text-sm font-semibold text-ink">{faq.question}</h3>
+                    <p className="mt-1 text-sm leading-relaxed text-muted">{faq.answer}</p>
+                  </div>
+                ))}
+              </div>
+            </section>
+          ) : null}
+          {related.length > 0 ? (
+            <section aria-labelledby={`${slug}-related-heading`} className="mt-10">
+              <h2 id={`${slug}-related-heading`} className="text-lg font-bold text-ink">
+                Related tools
+              </h2>
+              <ul className="mt-3 grid gap-2 sm:grid-cols-3">
+                {related.map((item) => (
+                  <li key={item.slug}>
+                    <Link
+                      href={`/${item.slug}`}
+                      className="group block rounded-[12px] border border-line bg-surface p-3 transition-colors hover:border-accent"
+                    >
+                      <span className="text-sm font-semibold text-ink group-hover:text-accent">{item.name}</span>
+                      <span className="mt-0.5 block text-xs text-muted">{item.shortDescription}</span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          ) : null}
         </div>
         {sidebar ? <div className="lg:sticky lg:top-6 lg:pt-3">{sidebar}</div> : null}
       </div>

@@ -13,3 +13,14 @@ Before writing any code in this repository, load and follow these two files:
 - Cloudflare Worker routes live under `worker/` and are used only for network/lookup tools, with `Cache-Control: no-store` on `/api/speed/{ping,down,up}`.
 - Stack: React 19, TypeScript (strict), Vite, Tailwind CSS, `lucide-react`.
 - Gate: `npm run build` with zero TypeScript/Vite errors after significant changes.
+
+## New Tool SEO Checklist (mandatory)
+
+Every tool route is a landing page. A new tool is not done until **all** of the following are true (enforced by `tests/e2e/seo.spec.ts`):
+
+1. A `src/data/tool-seo.ts` entry (applied by `src/lib/seo.ts`): unique intent-matched `title`, search-copy `description` with the client-side privacy angle, visible `intro` copy, and 3–4 `faqs`. The lib emits the `<title>`, `<meta name="description">`, self-referencing `<link rel="canonical">` (from `SITE_URL`) and Open Graph tags per route.
+2. Intent-matched `<h1>` and problem/solution copy with format examples on the page (no thin input-only pages).
+3. Visible FAQ (3–4 Q&As) with strictly matching `FAQPage` JSON-LD in the prerendered shell.
+4. An entry in `public/sitemap.xml` using the exact `https://allin1place.app/<slug>` URL, plus "Related tools" internal links (rendered automatically by `<ToolLayout />`).
+5. Lazy-loaded route/dependencies, crawler-ready initial HTML via the build-time prerender shells, and no `noindex`/`X-Robots-Tag` headers anywhere in `public/_headers` or `robots.txt`.
+6. Playwright E2E coverage asserting `<title>`, `<meta name="description">`, canonical URL, `<h1>` and the core tool interaction.

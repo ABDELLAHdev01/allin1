@@ -17,6 +17,18 @@ Non-negotiable rules for every agent (human or AI) working in this repository. F
 - **Never** import a tool directly into `App.tsx` or the homepage, and never put tool logic in `App.tsx` — `App.tsx` is shell/routing only.
 - **Shared components first**: file inputs use `<Dropzone />`; every tool page renders inside `<ToolLayout />`. Do not duplicate layout, theming, or drag-and-drop logic per tool.
 
+## New Tool SEO Checklist (mandatory)
+
+Every tool route is a landing page. When adding or touching a tool, ship **all** of the following — `tests/e2e/seo.spec.ts` fails the repo when they drift:
+
+1. **Metadata entry** in `src/data/tool-seo.ts` (applied by `src/lib/seo.ts` via the registry): unique intent-matched `<title>` (format + action + edge case — never a generic suite name), search-result `<meta name="description">` copy (what it does, key formats, client-side privacy), self-referencing canonical and Open Graph tags. Canonical and OG are derived automatically — no duplicate home-page collapsing.
+2. **Intent-matched `<h1>`** plus concise problem/solution `intro` copy with supported format examples. No thin, input-only tool pages.
+3. **Visible FAQ (3–4 Q&As)** covering privacy/no-upload behavior, formats and limits — rendered by `<ToolLayout />` with strictly matching `FAQPage` JSON-LD emitted into the prerendered route shell. The JSON-LD must never diverge from the visible text.
+4. **Sitemap entry**: `https://allin1place.app/<slug>` added to `public/sitemap.xml` (exact URL, no hash routes, no dead slugs) and consistent with `public/robots.txt` (`Allow: /` + Sitemap, never `noindex`).
+5. **Internal linking**: "Related tools" links render automatically at the bottom of each tool page — keep them; do not generate duplicate or thin doorway clone pages.
+6. **Lazy-loaded route & dependencies**: register via lazy `import()` in `src/data/tools.ts`; keep heavy libraries in the tool's lazy chunk so initial HTML stays light. Build-time prerendering (`vite.config.ts` `seoPrerender`) gives crawlers meaningful `<title>`, `<meta name="description">` and `<link rel="canonical">` without client-side JS — extend `TOOL_SEO`, never hand-edit shells.
+7. **Playwright E2E**: assertions verify `<title>`, `<meta name="description">`, canonical URL, `<h1>`, visible FAQ and core tool interaction for every route (see `tests/e2e/seo.spec.ts`).
+
 ## Execution Boundary
 
 - **Client-side by default.** Anything that can run in the browser (images, PDFs, text, media via lazy `FFmpeg.wasm`) must run in the browser. Never upload user files to a backend.
