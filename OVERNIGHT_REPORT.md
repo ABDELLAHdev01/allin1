@@ -1,16 +1,16 @@
 # Overnight Build Sprint Report
 
 **Branch:** `feat/overnight-160-tools` (main untouched) · **Base:** `85f9d0d`
-**Status:** in progress — Wave 2 + Wave 3 complete (45/150 tools) · next: Wave 4 (on user review)
+**Status:** in progress — Waves 2–4 complete (55/150 tools) · next: Wave 5
 
 ## Summary
 
 | Metric | Value |
 | --- | --- |
-| Registered tools | 45 after Wave 3 (28 at base → 14 in Wave 1 → 6 in Wave 2 → 10 in Wave 3) |
-| Prerendered route shells in `dist/` | 45 (was 35 after Wave 2) |
-| `<loc>` entries in sitemap (build-generated from TOOL_SEO) | 46 (home + 45 tools) |
-| Playwright | SEO suite 50/50 · interaction suite 23/23 after Wave 3 |
+| Registered tools | 55 after Wave 4 (28 at base → 14 in Wave 1 → 6 in Wave 2 → 10 in Wave 3 → 10 in Wave 4) |
+| Prerendered route shells in `dist/` | 55 (was 45 after Wave 3) |
+| `<loc>` entries in sitemap (build-generated from TOOL_SEO) | 56 (home + 55 tools) |
+| Playwright | full E2E 93/93 after Wave 4 (SEO suite + interaction suite) |
 
 ## Tool status table
 
@@ -62,9 +62,24 @@
 | regex-tester | Dev | live matches, highlight, capture groups, flags | landed |
 | hash-generator | Security | SHA-1/256/384/512 via WebCrypto | landed |
 
+## Wave 4 (landed)
+
+| Slug | Category | Core | Status |
+| --- | --- | --- | --- |
+| sign-pdf | PDF | canvas signature pad → PNG embedded via pdf-lib, page/anchor/width | landed |
+| pdf-metadata-editor | PDF | edit title/author/subject/keywords, apply → new file | landed |
+| pdf-attachments | PDF | embed any files via `doc.attach`, MIME-aware | landed |
+| insert-pdf-pages | PDF | copy pages from second PDF at start/after-N/end | landed |
+| reorder-pdf-pages | PDF | typed page order with live duplicate/range validation | landed |
+| image-to-base64 | Dev | data URI + raw base64, optional 512px downscale | landed |
+| image-border | Images | width/color/radius + transparent/white/black/custom backdrop | landed |
+| circle-crop | Images | centered circular mask, zoom, transparent/solid bg | landed |
+| image-meme | Images | top/bottom captions, font-size scaling, canvas render | landed |
+| favicon-generator | Images | 16/32/48/180px PNGs + real ICO container | landed |
+
 ## Master catalog to 150 tools
 
-45 land through Wave 3; ~105 remain in the waves below (all client-side; media wave lazy-loads FFmpeg.wasm; pdfjs/qpdf/libheif items wait for a dependency review per AGENTS.md).
+55 land through Wave 4; ~95 remain in the waves below (all client-side; media wave lazy-loads FFmpeg.wasm; pdfjs/qpdf/libheif items wait for a dependency review per AGENTS.md).
 
 **Wave 4 — PDF & image utilities (no new deps):** sign-pdf, pdf-metadata-editor, insert-pdf-pages, reorder-pdf-pages, pdf-attachments, image-to-base64, image-border, circle-crop, image-meme, favicon-generator
 

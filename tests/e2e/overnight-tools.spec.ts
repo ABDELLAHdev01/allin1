@@ -167,4 +167,88 @@ test.describe('overnight bespoke interactions', () => {
     await expect(page.getByLabel('Live filtered preview')).toBeVisible()
     await expect(page.getByLabel('Brightness adjustment')).toBeVisible()
   })
+
+  // Wave 4
+  test('sign-pdf keeps signing disabled until a PDF arrives', async ({ page }) => {
+    await page.goto('/sign-pdf')
+    await expect(page.getByLabel('Signature pad')).toBeVisible()
+    await expect(page.getByRole('button', { name: 'Sign & download' })).toBeDisabled()
+  })
+
+  test('pdf-metadata-editor shows the idle hint before a PDF is loaded', async ({ page }) => {
+    await page.goto('/pdf-metadata-editor')
+    await page.locator('[data-result]').scrollIntoViewIfNeeded()
+    await expect(page.locator('[data-result]')).toContainText('Drop a PDF above to load its metadata')
+  })
+
+  test('pdf-attachments keeps attaching disabled until a base PDF exists', async ({ page }) => {
+    await page.goto('/pdf-attachments')
+    await expect(page.getByRole('button', { name: 'Attach & download' })).toBeDisabled()
+  })
+
+  test('insert-pdf-pages keeps inserting disabled until both PDFs exist', async ({ page }) => {
+    await page.goto('/insert-pdf-pages')
+    await expect(page.getByRole('button', { name: 'Insert & Download' })).toBeDisabled()
+  })
+
+  test('reorder-pdf-pages shows the idle hint before a PDF is loaded', async ({ page }) => {
+    await page.goto('/reorder-pdf-pages')
+    await page.locator('[data-result]').scrollIntoViewIfNeeded()
+    await expect(page.locator('[data-result]')).toContainText('Fill in the new page order')
+  })
+
+  test('image-border renders the bordered preview after upload', async ({ page }) => {
+    await page.goto('/image-border')
+    await page.locator('input[type="file"]').setInputFiles({
+      name: 'photo.png',
+      mimeType: 'image/png',
+      buffer: Buffer.from(PIXEL_PNG_BASE64, 'base64'),
+    })
+    await expect(page.getByLabel('Live border preview')).toBeVisible()
+    await expect(page.locator('[data-result]')).toContainText('Ready — output')
+  })
+
+  test('circle-crop renders the circular preview after upload', async ({ page }) => {
+    await page.goto('/circle-crop')
+    await page.locator('input[type="file"]').setInputFiles({
+      name: 'photo.png',
+      mimeType: 'image/png',
+      buffer: Buffer.from(PIXEL_PNG_BASE64, 'base64'),
+    })
+    await expect(page.getByLabel('Live circular crop preview')).toBeVisible()
+    await expect(page.locator('[data-result]')).toContainText('Ready — output')
+  })
+
+  test('image-meme previews the captioned canvas after upload', async ({ page }) => {
+    await page.goto('/image-meme')
+    await page.locator('input[type="file"]').setInputFiles({
+      name: 'photo.png',
+      mimeType: 'image/png',
+      buffer: Buffer.from(PIXEL_PNG_BASE64, 'base64'),
+    })
+    await page.getByLabel('Top text').fill('HELLO')
+    await expect(page.getByLabel('Meme preview')).toBeVisible()
+    await expect(page.locator('[data-result]')).toContainText('Ready')
+  })
+
+  test('favicon-generator offers every favicon size after upload', async ({ page }) => {
+    await page.goto('/favicon-generator')
+    await page.locator('input[type="file"]').setInputFiles({
+      name: 'logo.png',
+      mimeType: 'image/png',
+      buffer: Buffer.from(PIXEL_PNG_BASE64, 'base64'),
+    })
+    await expect(page.getByRole('button', { name: 'Download 16px favicon' })).toBeVisible()
+    await expect(page.getByRole('button', { name: 'Download favicon.ico' })).toBeEnabled()
+  })
+
+  test('image-to-base64 fills the data URI after upload', async ({ page }) => {
+    await page.goto('/image-to-base64')
+    await page.locator('input[type="file"]').setInputFiles({
+      name: 'photo.png',
+      mimeType: 'image/png',
+      buffer: Buffer.from(PIXEL_PNG_BASE64, 'base64'),
+    })
+    await expect(page.getByRole('textbox', { name: 'Data URI', exact: true })).toHaveValue(/^data:image\/png;base64,/)
+  })
 })

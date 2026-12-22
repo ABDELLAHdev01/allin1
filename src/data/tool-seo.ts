@@ -960,4 +960,194 @@ export const TOOL_SEO: Record<string, ToolSeoEntry> = {
       },
     ],
   },
+  'sign-pdf': {
+    title: 'Sign PDF Online Free — Draw a Signature Without Upload',
+    description: 'Draw your signature on a trackpad-style pad and stamp it onto any PDF page. Signing happens entirely in your browser — the document is never uploaded.',
+    intro: 'Need to sign a PDF fast? Draw your signature, choose where it lands, and download the signed file — all inside your browser, with no upload and no account.',
+    faqs: [
+      {
+        question: 'Is signing a PDF here legally binding?',
+        answer: 'A drawn signature placed on a document can be treated as an electronic signature under laws like the ESIGN Act, but whether it satisfies a specific contract depends on the agreement and jurisdiction. Check with the requesting party.',
+      },
+      {
+        question: 'Does my PDF get uploaded to a server?',
+        answer: 'No. The signature is drawn on a canvas and stamped into the PDF locally with pdf-lib. Your document never leaves the browser.',
+      },
+      {
+        question: 'Which pages can I sign?',
+        answer: 'Any page in the document. Pick the page number, drag-free position the signature by choosing the anchor point, and adjust the width until it looks right.',
+      },
+    ],
+  },
+  'pdf-metadata-editor': {
+    title: 'Edit PDF Metadata Online — Change Title, Author & Keywords',
+    description: 'View and edit PDF metadata like title, author, subject and keywords in your browser. Strip identifying details or fix document properties without uploading.',
+    intro: 'PDFs carry hidden properties — author name, editing software, timestamps. Edit or clear them right here; the file is processed in your browser and never uploaded.',
+    faqs: [
+      {
+        question: 'What metadata can I change?',
+        answer: 'Title, author, subject and keywords — the standard document information fields most readers display. Values are rewritten with pdf-lib and saved into a fresh download.',
+      },
+      {
+        question: 'Why would I edit PDF metadata?',
+        answer: 'To remove personal details before sharing (your name or username in the Author field), fix wrong titles shown in reader tabs, or add searchable keywords for document management.',
+      },
+      {
+        question: 'Does editing metadata change the PDF content?',
+        answer: 'No. Pages, text, images and formatting are untouched — only the document information dictionary is rewritten.',
+      },
+    ],
+  },
+  'pdf-attachments': {
+    title: 'Add Attachments to PDF Online Free — Embed Files in Browser',
+    description: 'Embed extra files (images, spreadsheets, documents) inside a PDF as attachments. Everything is embedded locally in your browser — no upload.',
+    intro: 'Bundle supplementary files inside a PDF — contracts with appendices, reports with data files. Attachments are embedded locally with pdf-lib; nothing is uploaded.',
+    faqs: [
+      {
+        question: 'What file types can I attach to a PDF?',
+        answer: 'Any file: images, spreadsheets, ZIPs, text files and more. The PDF attachment spec stores the raw bytes plus a name and optional MIME type.',
+      },
+      {
+        question: 'Will recipients see the attachments?',
+        answer: 'Yes. Attachments appear in the paper-clip / attachments panel of desktop PDF readers like Adobe Acrobat, Foxit and PDF-XChange. Some lightweight mobile viewers hide them.',
+      },
+      {
+        question: 'Are attachments compressed or encrypted?',
+        answer: 'They are stored exactly as provided — the PDF acts as a container. Compress large files yourself if size matters, and remember attachments are not encrypted unless the PDF is.',
+      },
+    ],
+  },
+  'insert-pdf-pages': {
+    title: 'Insert Pages into a PDF Online Free — No Upload Required',
+    description: 'Insert pages from one PDF into another at any position — start, end or after a specific page. Runs entirely in your browser with pdf-lib.',
+    intro: 'Slip a certificate into a report or a cover page into a contract. Pick both PDFs, choose the insertion point, and download the merged file — all client-side.',
+    faqs: [
+      {
+        question: 'Can I insert pages in the middle of a PDF?',
+        answer: 'Yes. Choose "After page" and enter a number — the extracted pages are spliced in right after that page, shifting the rest back automatically.',
+      },
+      {
+        question: 'Does the inserted page keep its quality?',
+        answer: 'Yes. Pages are copied losslessly with pdf-lib — text stays selectable and images keep their original resolution because nothing is rasterized.',
+      },
+      {
+        question: 'Are both PDFs uploaded to a server?',
+        answer: 'No. Both documents stay in your browser the whole time. The merge happens in memory and the result downloads straight from your device.',
+      },
+    ],
+  },
+  'reorder-pdf-pages': {
+    title: 'Reorder PDF Pages Online Free — Sort, Reverse & Rearrange',
+    description: 'Rearrange, reverse or sort the pages of a PDF with live validation. Free, no upload — page reordering runs entirely in your browser.',
+    intro: 'Fix scrambled scans or flip a document backwards. Type the new page order, get instant validation as you type, and download the rearranged PDF — no upload.',
+    faqs: [
+      {
+        question: 'How do I specify the new page order?',
+        answer: 'Enter a comma-separated list like 3,1,2,4 — each number is the original page position at that spot in the new document. Live validation flags typos, duplicates and out-of-range pages before you download.',
+      },
+      {
+        question: 'Can I reverse the whole PDF?',
+        answer: 'Yes — the "Reverse order" button flips the sequence in one click, perfect for documents scanned back-to-front.',
+      },
+      {
+        question: 'Is the page content re-rendered?',
+        answer: 'No. Pages are moved as complete objects with pdf-lib, so text, vectors and images are untouched and stay sharp.',
+      },
+    ],
+  },
+  'image-border': {
+    title: 'Add a Border to an Image Online Free — No Upload',
+    description: 'Add a colored or rounded border to any PNG, JPG or WebP image right in your browser. Adjustable width, radius and background — nothing is uploaded.',
+    intro: 'Give photos a clean frame or padded edge for social posts. Set width, color and corner radius, preview instantly, and download — the image never leaves your device.',
+    faqs: [
+      {
+        question: 'Which image formats can I add a border to?',
+        answer: 'Anything your browser can decode — PNG, JPEG, WebP, GIF (first frame) and BMP. The output is a PNG so transparency is preserved.',
+      },
+      {
+        question: 'Can the border corners be rounded?',
+        answer: 'Yes. The corner-radius slider rounds the outer corners of the frame; at radius 0 you get a sharp rectangular border.',
+      },
+      {
+        question: 'Does adding a border reduce image quality?',
+        answer: 'No. The original pixels are re-drawn onto a larger canvas untouched — there is no recompression beyond standard PNG encoding.',
+      },
+    ],
+  },
+  'circle-crop': {
+    title: 'Circle Crop Image Online Free — Transparent PNG Avatars',
+    description: 'Crop any photo into a perfect circle with a transparent background. Ideal avatars and profile pictures — runs entirely in your browser.',
+    intro: 'Turn a square photo into a round avatar with transparent corners. Zoom to frame the subject, pick a background, and download the PNG — no upload needed.',
+    faqs: [
+      {
+        question: 'Why is the output a PNG?',
+        answer: 'PNG supports transparency, so the area outside the circle stays see-through — ideal for avatars. JPEG would force solid corners.',
+      },
+      {
+        question: 'Can I choose a solid background instead of transparency?',
+        answer: 'Yes — white or black if the destination site flattens transparency, or a custom color to match your brand.',
+      },
+      {
+        question: 'How do I control which part of the photo is cropped?',
+        answer: 'Use the zoom slider to enlarge the image inside the circle; the crop stays centered, so compose the photo first if your subject is off-center.',
+      },
+    ],
+  },
+  'image-meme': {
+    title: 'Meme Generator Online Free — Add Top & Bottom Text',
+    description: 'Add classic top-and-bottom captions to any image and download the meme as a PNG. 100% browser-based — your pictures and jokes never leave your device.',
+    intro: 'The classic meme format, no watermarks and no signup. Drop in a picture, type top and bottom text, tweak the size, and download your meme instantly.',
+    faqs: [
+      {
+        question: 'What image formats work as meme templates?',
+        answer: 'PNG, JPG, WebP and GIF (first frame) all work. The finished meme downloads as a PNG with the captions burned in.',
+      },
+      {
+        question: 'Can I change the text size?',
+        answer: 'Yes — the font-size slider scales captions from 50% to 150%, so short phrases stay readable on tall images and long jokes still fit.',
+      },
+      {
+        question: 'Are my memes uploaded anywhere?',
+        answer: 'No. Rendering happens on a canvas element in your browser. Your image and captions never leave your device.',
+      },
+    ],
+  },
+  'favicon-generator': {
+    title: 'Favicon Generator Online Free — 16, 32 & Apple Touch Sizes',
+    description: 'Turn your logo into a full favicon set — 16px, 32px, 48px and 180px Apple Touch icons plus a real .ico file. Generated in-browser, nothing uploaded.',
+    intro: 'Drop in a square logo and get every favicon your site needs — PNG sizes for modern browsers and a genuine multi-size .ico — rendered locally in your browser.',
+    faqs: [
+      {
+        question: 'Which favicon sizes do I actually need?',
+        answer: '16px and 32px cover browser tabs, 48px suits shortcuts, and 180px is the Apple Touch icon for iOS home screens. A legacy .ico bundling the small sizes is generated too.',
+      },
+      {
+        question: 'What image should I start from?',
+        answer: 'A square PNG at 512px or larger with transparency gives the sharpest results. Non-square images are fitted automatically, so check the preview for cropping.',
+      },
+      {
+        question: 'Is a real .ico file generated, or just PNGs?',
+        answer: 'A genuine ICO container is built in the browser — an ICONDIR header wraps the PNG data, so favicon.ico conventions and older browsers keep working.',
+      },
+    ],
+  },
+  'image-to-base64': {
+    title: 'Image to Base64 Converter Online Free — Data URI Encoder',
+    description: 'Convert PNG, JPG or WebP images to Base64 data URIs for CSS, HTML or JSON. Encoding happens in your browser — images are never uploaded.',
+    intro: 'Inline small images as data URIs to cut HTTP requests or embed them in CSS and JSON. Copy the Base64 straight into your code — encoding runs entirely client-side.',
+    faqs: [
+      {
+        question: 'When should I inline an image as Base64?',
+        answer: 'For small icons, logos and background patterns where an extra HTTP request costs more than the ~33% size overhead. Large photos are better served as separate optimized files.',
+      },
+      {
+        question: 'What is the difference between the Data URI and raw Base64?',
+        answer: 'The data URI includes the `data:image/png;base64,` prefix and drops straight into HTML or CSS. The raw Base64 is the payload alone — handy for JSON APIs that expect pure base64 strings.',
+      },
+      {
+        question: 'Can I resize the image before encoding?',
+        answer: 'Yes — the "Max 512px" option downscales the image before encoding, keeping the Base64 string lean for email templates or single-file HTML.',
+      },
+    ],
+  },
 }
