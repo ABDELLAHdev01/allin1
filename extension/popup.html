@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>AllIn1Place — Quick Tools</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <header>
+      <span class="brand" aria-hidden="true"></span>
+      <h1>AllIn1Place</h1>
+      <input id="search" type="search" placeholder="Search tools…" aria-label="Search tools" autocomplete="off" spellcheck="false" autofocus />
+    </header>
+    <main>
+      <ul id="tool-list"></ul>
+      <p id="empty" hidden>No tool matches. <button type="button" id="clear">Clear search</button></p>
+    </main>
+    <footer>
+      <span id="favorite-note" hidden>★ = pinned</span>
+      <a id="open-site" href="#" title="Open allin1place.app">allin1place.app</a>
+    </footer>
+    <script src="config.js"></script>
+    <script src="popup.js"></script>
+  </body>
+</html>

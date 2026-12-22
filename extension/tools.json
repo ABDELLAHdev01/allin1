@@ -1,0 +1,207 @@
+[
+  {
+    "slug": "webp-to-png",
+    "name": "WebP to PNG",
+    "category": "Images",
+    "keywords": [
+      "convert",
+      "image",
+      "png",
+      "webp",
+      "jpg",
+      "jpeg",
+      "avif",
+      "format"
+    ]
+  },
+  {
+    "slug": "image-compress",
+    "name": "Image Compressor",
+    "category": "Images",
+    "keywords": [
+      "compress",
+      "image",
+      "size",
+      "optimize",
+      "quality"
+    ]
+  },
+  {
+    "slug": "image-to-pdf",
+    "name": "Image to PDF",
+    "category": "PDF",
+    "keywords": [
+      "image",
+      "jpg",
+      "png",
+      "pdf",
+      "convert",
+      "combine"
+    ]
+  },
+  {
+    "slug": "merge-pdf",
+    "name": "Merge PDF",
+    "category": "PDF",
+    "keywords": [
+      "pdf",
+      "merge",
+      "combine",
+      "join",
+      "documents"
+    ]
+  },
+  {
+    "slug": "json-formatter",
+    "name": "JSON Formatter",
+    "category": "Dev",
+    "keywords": [
+      "json",
+      "format",
+      "beautify",
+      "minify",
+      "validate",
+      "pretty"
+    ]
+  },
+  {
+    "slug": "speed-test",
+    "name": "Internet Speed Test",
+    "category": "Network",
+    "keywords": [
+      "speed",
+      "internet",
+      "bandwidth",
+      "ping",
+      "download",
+      "upload",
+      "latency"
+    ]
+  },
+  {
+    "slug": "domain-check",
+    "name": "Domain Checker",
+    "category": "Network",
+    "keywords": [
+      "domain",
+      "rdap",
+      "whois",
+      "availability",
+      "registration"
+    ]
+  },
+  {
+    "slug": "username-check",
+    "name": "Username Checker",
+    "category": "Network",
+    "keywords": [
+      "username",
+      "handle",
+      "profile",
+      "availability",
+      "name"
+    ]
+  },
+  {
+    "slug": "dns-lookup",
+    "name": "DNS Lookup",
+    "category": "Network",
+    "keywords": [
+      "dns",
+      "lookup",
+      "records",
+      "a",
+      "aaaa",
+      "cname",
+      "mx",
+      "txt",
+      "ns",
+      "resolver"
+    ]
+  },
+  {
+    "slug": "http-status",
+    "name": "HTTP Status Checker",
+    "category": "Network",
+    "keywords": [
+      "http",
+      "status",
+      "url",
+      "redirect",
+      "headers",
+      "uptime",
+      "response"
+    ]
+  },
+  {
+    "slug": "qr-generator",
+    "name": "QR Generator",
+    "category": "Text",
+    "keywords": [
+      "qr",
+      "code",
+      "barcode",
+      "link",
+      "url",
+      "generate"
+    ]
+  },
+  {
+    "slug": "base64-codec",
+    "name": "Base64 Encode / Decode",
+    "category": "Dev",
+    "keywords": [
+      "base64",
+      "encode",
+      "decode",
+      "btoa",
+      "atob",
+      "utf-8",
+      "url-safe"
+    ]
+  },
+  {
+    "slug": "jwt-decoder",
+    "name": "JWT Decoder",
+    "category": "Security",
+    "keywords": [
+      "jwt",
+      "token",
+      "decode",
+      "header",
+      "payload",
+      "claims",
+      "expiry",
+      "auth"
+    ]
+  },
+  {
+    "slug": "uuid-generator",
+    "name": "UUID Generator",
+    "category": "Dev",
+    "keywords": [
+      "uuid",
+      "guid",
+      "v4",
+      "generate",
+      "random",
+      "unique",
+      "id"
+    ]
+  },
+  {
+    "slug": "json-yaml-diff",
+    "name": "JSON / YAML Diff",
+    "category": "Dev",
+    "keywords": [
+      "json",
+      "yaml",
+      "yml",
+      "diff",
+      "compare",
+      "difference",
+      "normalize",
+      "deep"
+    ]
+  }
+]

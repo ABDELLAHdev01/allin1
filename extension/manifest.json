@@ -1,0 +1,33 @@
+{
+  "manifest_version": 3,
+  "name": "AllIn1Place — Quick Tools",
+  "version": "1.0.0",
+  "description": "One-click access to allin1place.app tools — free, no-login utilities that run 100% client-side.",
+  "icons": {
+    "16": "icons/16.png",
+    "32": "icons/32.png",
+    "48": "icons/48.png",
+    "128": "icons/128.png"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "AllIn1Place — Quick Tools",
+    "default_icon": {
+      "16": "icons/16.png",
+      "32": "icons/32.png",
+      "48": "icons/48.png",
+      "128": "icons/128.png"
+    }
+  },
+  "background": {
+    "scripts": ["config.js", "background.js"],
+    "service_worker": "background.js"
+  },
+  "permissions": ["storage", "contextMenus"],
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "quick-tools@allin1place.app",
+      "strict_min_version": "109.0"
+    }
+  }
+}
