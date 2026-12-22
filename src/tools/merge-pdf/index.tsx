@@ -103,7 +103,7 @@ export default function MergePdfPage() {
         for (const page of pages) merged.addPage(page)
       }
       const bytes = await merged.save()
-      downloadBlob(new Blob([bytes.slice()]), 'allin1-merged.pdf')
+      downloadBlob(new Blob([bytes.slice()]), 'allin1place-merged.pdf')
       const pages = queue.reduce((sum, item) => sum + item.pages, 0)
       setSummary(`Merged ${queue.length} ${queue.length === 1 ? 'file' : 'files'} — ${pages} pages. Download started.`)
     } catch {

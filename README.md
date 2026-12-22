@@ -1,8 +1,8 @@
-# allin1.app
+# allin1place.app
 
 **100% free. No login. Files never leave your browser.**
 
-`allin1` is a minimal, privacy-first suite of everyday web utilities. Every file-based tool runs entirely in your browser — nothing is uploaded, tracked, or stored. Network tools (speed test, domain lookups) run on tiny stateless edge routes that see nothing but the request itself.
+`allin1place` is a minimal, privacy-first suite of everyday web utilities. Every file-based tool runs entirely in your browser — nothing is uploaded, tracked, or stored. Network tools (speed test, domain lookups) run on tiny stateless edge routes that see nothing but the request itself.
 
 ## Philosophy
 
@@ -59,7 +59,7 @@ npx playwright test   # 25 E2E tests (boots Vite dev + wrangler dev automaticall
 Production is two Cloudflare pieces — see [DEPLOY.md](DEPLOY.md) for the full walkthrough:
 
 1. **Frontend** — Cloudflare Pages serving the Vite build (`public/_redirects` provides the SPA fallback).
-2. **Edge API** — the Worker from `wrangler.toml` attached to `allin1.app/api/*`, with an origin allow-list, `Cache-Control: no-store` on all `/api/speed/*` routes, and JSON error responses.
+2. **Edge API** — the Worker from `wrangler.toml` attached to `allin1place.app/api/*`, with an origin allow-list, `Cache-Control: no-store` on all `/api/speed/*` routes, and JSON error responses.
 
 Ad slots are deploy-time configurable without layout changes via `VITE_AD_HORIZONTAL_HTML` / `VITE_AD_SIDEBAR_HTML` (see [DEPLOY.md](DEPLOY.md)).
 

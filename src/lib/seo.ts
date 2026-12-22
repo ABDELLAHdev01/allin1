@@ -1,8 +1,8 @@
 import { useEffect } from 'react'
 import { findTool } from '../data/tools'
 
-export const SITE_URL = 'https://allin1.app'
-export const SITE_NAME = 'allin1.app'
+export const SITE_URL = 'https://allin1place.app'
+export const SITE_NAME = 'allin1place.app'
 
 const HOME_TITLE = `${SITE_NAME} — The everyday toolkit`
 const HOME_DESCRIPTION = '100% free, no-login everyday utilities. Files never leave your browser.'

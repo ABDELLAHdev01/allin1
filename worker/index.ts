@@ -1,5 +1,5 @@
 /**
- * allin1.app edge worker — stateless Cloudflare Worker backing the
+ * allin1place.app edge worker — stateless Cloudflare Worker backing the
  * network/lookup tools:
  *
  *   GET  /api/speed/ping   — latency probe
@@ -20,16 +20,16 @@ export interface Env {}
 const NO_STORE = 'no-store'
 const LOOKUP_CACHE = 'public, max-age=60'
 
-// The worker is attached to allin1.app/api/* (same-origin). Cross-origin reads
+// The worker is attached to allin1place.app/api/* (same-origin). Cross-origin reads
 // are only granted to these known origins; everyone else gets no CORS headers.
 const ALLOWED_ORIGINS = new Set([
-  'https://allin1.app',
-  'https://www.allin1.app',
+  'https://allin1place.app',
+  'https://www.allin1place.app',
   'http://localhost:5173',
   'http://127.0.0.1:5173',
 ])
 
-const USER_AGENT = 'allin1.app (+https://allin1.app)'
+const USER_AGENT = 'allin1place.app (+https://allin1place.app)'
 const UPSTREAM_TIMEOUT = 8_000
 const STATUS_TIMEOUT = 10_000
 const MAX_REDIRECTS = 10

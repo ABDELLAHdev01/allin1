@@ -34,7 +34,7 @@ test.describe('client-side tools', () => {
     await expect(page.getByText('Enter text or a link above', { exact: false })).toBeVisible()
     await expect(page.getByRole('button', { name: 'Download PNG' })).toBeDisabled()
 
-    await page.getByPlaceholder('https://allin1.app').fill('https://allin1.app/qr-test')
+    await page.getByPlaceholder('https://allin1place.app').fill('https://allin1place.app/qr-test')
     await expect(page.locator('canvas')).toBeVisible({ timeout: 10_000 })
     await expect(page.getByRole('button', { name: 'Download PNG' })).toBeEnabled()
     await expect(page.getByRole('button', { name: 'Download SVG' })).toBeEnabled()
@@ -51,12 +51,12 @@ test.describe('client-side tools', () => {
 
   test('Base64 codec round-trips UTF-8 text', async ({ page }) => {
     await page.goto('/base64-codec')
-    await page.getByLabel('Text to encode').fill('héllo ✨ allin1')
+    await page.getByLabel('Text to encode').fill('héllo ✨ allin1place')
     await expect(page.getByLabel('Base64 result')).toHaveValue(/^[A-Za-z0-9+/]+=*$/)
     const encoded = await page.getByLabel('Base64 result').inputValue()
     expect(encoded.length).toBeGreaterThan(0)
     await page.getByRole('button', { name: 'Swap' }).click()
-    await expect(page.getByLabel('Decoded text')).toHaveValue('héllo ✨ allin1')
+    await expect(page.getByLabel('Decoded text')).toHaveValue('héllo ✨ allin1place')
     await page.getByRole('button', { name: 'Clear' }).click()
     // Swap left the tool in decode mode, so the input textarea carries the decode label.
     await expect(page.getByLabel('Base64 to decode')).toHaveValue('')

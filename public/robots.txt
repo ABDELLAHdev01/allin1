@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://allin1.app/sitemap.xml
+Sitemap: https://allin1place.app/sitemap.xml

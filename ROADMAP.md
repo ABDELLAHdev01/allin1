@@ -1,6 +1,6 @@
 # ROADMAP
 
-Build order for allin1.app. Each phase ends in a green `npm run build` and a deployable state. All rules in [AGENTS.md](AGENTS.md) apply during every phase.
+Build order for allin1place.app. Each phase ends in a green `npm run build` and a deployable state. All rules in [AGENTS.md](AGENTS.md) apply during every phase.
 
 ## Phase 1 — Foundation
 

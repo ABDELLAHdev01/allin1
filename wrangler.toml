@@ -1,4 +1,4 @@
-# allin1.app edge worker — stateless speed-test + lookup routes.
+# allin1place.app edge worker — stateless speed-test + lookup routes.
 # Local dev:   npm run dev:worker   (serves on http://localhost:8787)
 # Deploy:      npm run deploy:worker
 name = "allin1-api"
@@ -7,5 +7,5 @@ compatibility_date = "2026-01-01"
 
 # Production attaches the worker to the site's /api/* routes:
 # Production (custom domain): attaches the worker to the site's /api/* routes.
-# Once allin1.app is added as a Cloudflare zone, uncomment and redeploy:
-# routes = [{ pattern = "allin1.app/api/*", zone_name = "allin1.app" }]
+# Once allin1place.app is added as a Cloudflare zone, uncomment and redeploy:
+# routes = [{ pattern = "allin1place.app/api/*", zone_name = "allin1place.app" }]

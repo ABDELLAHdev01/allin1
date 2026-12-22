@@ -192,7 +192,7 @@ export default function ImageToPdfPage() {
         )
       }
       if (pdf === null) throw new Error('No images queued.')
-      pdf.save('allin1-images.pdf')
+      pdf.save('allin1place-images.pdf')
       setSuccess(`PDF created — ${queue.length} ${queue.length === 1 ? 'page' : 'pages'}. Check your downloads.`)
     } catch (error) {
       const message = error instanceof Error ? error.message : 'PDF creation failed.'

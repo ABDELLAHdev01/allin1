@@ -56,7 +56,7 @@ export default function QrGeneratorPage() {
     const canvas = canvasRef.current
     if (canvas === null || isEmpty) return
     canvas.toBlob((blob) => {
-      if (blob !== null) downloadBlob(blob, 'allin1-qr.png')
+      if (blob !== null) downloadBlob(blob, 'allin1place-qr.png')
     }, 'image/png')
   }
 
@@ -70,7 +70,7 @@ export default function QrGeneratorPage() {
         margin: 2,
         color: { dark, light },
       })
-      downloadBlob(new Blob([svg], { type: 'image/svg+xml' }), 'allin1-qr.svg')
+      downloadBlob(new Blob([svg], { type: 'image/svg+xml' }), 'allin1place-qr.svg')
     } catch (error) {
       setRenderError(error instanceof Error ? error.message : 'Could not generate the SVG.')
     }
@@ -88,7 +88,7 @@ export default function QrGeneratorPage() {
               setContent(event.target.value)
               setRenderError(null)
             }}
-            placeholder="https://allin1.app"
+            placeholder="https://allin1place.app"
             spellCheck={false}
             className="w-full rounded-[10px] border border-line bg-soft px-3 py-2.5 font-mono text-sm outline-none transition-colors placeholder:text-muted/70 focus:border-accent"
           />

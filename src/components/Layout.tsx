@@ -18,13 +18,13 @@ function Brand() {
     <Link
       href="/"
       className="inline-flex min-h-11 items-center gap-2.5 text-[21px] font-extrabold tracking-[-0.06em]"
-      aria-label="allin1.app home"
+      aria-label="allin1place.app home"
     >
       <span className="grid size-[32px] place-items-center rounded-[9px] bg-[#454bd6] text-white">
         <LayoutGrid size={17} strokeWidth={1.7} aria-hidden="true" />
       </span>
       <span>
-        allin1<span className="text-accent">.app</span>
+        allin1place<span className="text-accent">.app</span>
       </span>
     </Link>
   )

@@ -79,7 +79,7 @@ test.describe('real binary file flows', () => {
     const downloadPromise = page.waitForEvent('download')
     await page.getByRole('button', { name: 'Create PDF' }).click()
     const download = await downloadPromise
-    expect(download.suggestedFilename()).toBe('allin1-images.pdf')
+    expect(download.suggestedFilename()).toBe('allin1place-images.pdf')
     const parsed = await PDFDocument.load(readFileSync(await download.path()))
     expect(parsed.getPageCount()).toBe(2)
   })
@@ -94,7 +94,7 @@ test.describe('real binary file flows', () => {
     const downloadPromise = page.waitForEvent('download')
     await page.getByRole('button', { name: 'Merge & Download' }).click()
     const download = await downloadPromise
-    expect(download.suggestedFilename()).toBe('allin1-merged.pdf')
+    expect(download.suggestedFilename()).toBe('allin1place-merged.pdf')
     const parsed = await PDFDocument.load(readFileSync(await download.path()))
     expect(parsed.getPageCount()).toBe(5)
   })
