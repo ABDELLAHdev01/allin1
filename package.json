@@ -13,7 +13,9 @@
     "typecheck:worker": "tsc -p worker --noEmit"
   },
   "dependencies": {
+    "@breezystack/lamejs": "^1.2.7",
     "browser-image-compression": "^2.0.2",
+    "gifenc": "^1.0.3",
     "jspdf": "^4.2.1",
     "lucide-react": "^1.94.0",
     "pdf-lib": "^1.17.1",

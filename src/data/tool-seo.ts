@@ -1568,4 +1568,156 @@ export const TOOL_SEO: Record<string, ToolSeoEntry> = {
       },
     ],
   },
+  'video-to-frames': {
+    title: 'Video to Frames Online — Extract Stills from Any Video',
+    description: 'Extract sharp still frames from any video as PNG or JPEG without uploading. Free video-to-frame extractor that runs fully in your browser.',
+    intro: 'Drop a video, pick how many stills you need, and grab evenly spaced frames as PNG or JPEG — captured in your browser, never uploaded.',
+    faqs: [
+      {
+        question: 'How many frames can I extract?',
+        answer: 'Pick 3, 4, 6, 9 or 12 frames sampled evenly across the video — from quick thumbnails to a contact-sheet overview of the whole clip.',
+      },
+      {
+        question: 'Is the original video quality preserved?',
+        answer: 'Frames are captured at the video\'s native resolution as crisp PNG or JPEG stills — no watermarking or rescaling.',
+      },
+      {
+        question: 'Is my video uploaded anywhere?',
+        answer: 'No — the video is read locally in your browser and each frame is captured with canvas on your machine.',
+      },
+    ],
+  },
+  'video-to-gif': {
+    title: 'Video to GIF Online — Animated GIFs Without Uploading',
+    description: 'Turn any video clip into an animated GIF in your browser. Choose FPS and width, keep files private — no upload, no watermark, no sign-up.',
+    intro: 'Clip-to-GIF conversion that runs entirely on your machine — pick FPS and width, get a lightweight looping GIF without uploading the video.',
+    faqs: [
+      {
+        question: 'How large can the GIF be?',
+        answer: 'GIFs grow quickly with width and frame count — 360 px at 10 fps keeps most clips snappy; the tool caps frame count so long videos still convert.',
+      },
+      {
+        question: 'Why is the GIF bigger than the video?',
+        answer: 'GIF stores every frame losslessly with a 256-color palette — far less efficient than modern video codecs, so trimming length or lowering FPS keeps files small.',
+      },
+      {
+        question: 'Does the conversion happen in the browser?',
+        answer: 'Yes — frames are sampled locally and encoded with a WASM-free JavaScript encoder; nothing is uploaded to any server.',
+      },
+    ],
+  },
+  'video-compressor': {
+    title: 'Video Compressor Online — Shrink Video Size in the Browser',
+    description: 'Compress videos to smaller files right in your browser with quality presets. No upload, no account — the clip never leaves your device.',
+    intro: 'Shrink heavy videos with a quality preset (480p/720p/1080p, optional audio) and download a smaller file — compressed locally, nothing uploaded.',
+    faqs: [
+      {
+        question: 'How much smaller will my video be?',
+        answer: 'It depends on the source resolution and bitrate — re-encoding a phone clip at the 480p/600 kbps preset commonly halves the size or better; the result area shows the exact saving.',
+      },
+      {
+        question: 'What output format do I get?',
+        answer: 'A WebM file — the open codec the browser records natively. It plays in every modern browser and converts anywhere WebM is accepted.',
+      },
+      {
+        question: 'Is the compression lossless?',
+        answer: 'No — re-encoding trades some quality for size. The presets tune resolution and bitrate so the result stays watchable while files get much smaller.',
+      },
+    ],
+  },
+  'mute-video': {
+    title: 'Remove Audio from Video Online — Mute Without Upload',
+    description: 'Strip the sound track from any video right in your browser and download the silent clip. No upload, no account — fully private.',
+    intro: 'Drop a clip, hit remove audio, and download a silent version — the sound track is stripped locally in your browser, so the file never leaves your device.',
+    faqs: [
+      {
+        question: 'Does removing audio re-encode the video?',
+        answer: 'The picture is re-recorded to an open WebM stream, which may slightly change quality. The audio track is simply never copied into the new file.',
+      },
+      {
+        question: 'Which formats work?',
+        answer: 'Anything your browser can play — MP4, WebM and MOV generally work; the download is a silent WebM.',
+      },
+      {
+        question: 'Is the video uploaded anywhere?',
+        answer: 'No — everything happens in your browser with local canvas capture; the file never leaves your device.',
+      },
+    ],
+  },
+  'video-trimmer': {
+    title: 'Video Trimmer Online — Cut Clips Without Upload',
+    description: 'Trim videos to a start and end time directly in your browser and download the clip. Private, quick and free — nothing is uploaded.',
+    intro: 'Cut a clip down to the moments you need — set start and end seconds, trim and download without uploading the video anywhere.',
+    faqs: [
+      {
+        question: 'How precise is the trimming?',
+        answer: 'Trims are seeked to the exact second you set; the recording re-encodes while playing, so keep clips reasonably short for best quality.',
+      },
+      {
+        question: 'Does the trimmed clip keep its sound?',
+        answer: 'Yes — the source audio track is captured along with the picture while the trimmed range plays.',
+      },
+      {
+        question: 'What is the output format?',
+        answer: 'A WebM video recorded by your browser — playable everywhere modern and convertible elsewhere.',
+      },
+    ],
+  },
+  'audio-trimmer': {
+    title: 'Audio Trimmer Online — Cut MP3 & WAV Without Upload',
+    description: 'Trim audio files to a start and end point in your browser and download the cut as WAV. Private audio cutting — nothing is uploaded.',
+    intro: 'Cut audio to the exact seconds you need — decoding, slicing and encoding all happen locally in your browser; the file never leaves your device.',
+    faqs: [
+      {
+        question: 'Which formats can I trim?',
+        answer: 'Anything your browser can decode — MP3, WAV, M4A, OGG, plus the audio inside MP4/WebM video files.',
+      },
+      {
+        question: 'What is the output format?',
+        answer: 'The trimmed audio is saved as an uncompressed 16-bit PCM WAV — a universal format that opens in every editor.',
+      },
+      {
+        question: 'Is my audio uploaded to a server?',
+        answer: 'No — decoding and trimming happen locally with the Web Audio API, so your audio stays on your machine.',
+      },
+    ],
+  },
+  'audio-converter': {
+    title: 'Audio Converter Online — WAV & MP3 Without Upload',
+    description: 'Convert audio to WAV or MP3 with quality options, entirely in your browser. Decoding and encoding happen locally — files never leave you.',
+    intro: 'Convert audio files to WAV or MP3 without uploading a thing — decoding and encoding run in your browser with the Web Audio API.',
+    faqs: [
+      {
+        question: 'Which input formats are supported?',
+        answer: 'Anything your browser can decode — MP3, WAV, M4A, OGG, FLAC and the audio of most MP4/WebM videos.',
+      },
+      {
+        question: 'Should I choose WAV or MP3?',
+        answer: 'WAV is lossless and ideal for editing; MP3 is far smaller for sharing and listening. Both are encoded locally.',
+      },
+      {
+        question: 'What MP3 bitrate should I pick?',
+        answer: '128 kbps suits voice, 192 kbps is a solid default for music, and 320 kbps is near-transparent quality at a bigger file size.',
+      },
+    ],
+  },
+  'mp4-to-mp3': {
+    title: 'MP4 to MP3 Online — Extract Audio Without Upload',
+    description: 'Pull the audio track out of MP4, MOV or WebM video and save it as MP3 — all locally in your browser. No upload, no waiting.',
+    intro: 'Extract the audio from any video as MP3, entirely in your browser — decoding and encoding happen locally, nothing is uploaded.',
+    faqs: [
+      {
+        question: 'Does the video file get uploaded anywhere?',
+        answer: 'No — your browser decodes the audio track locally, converts it with a JavaScript MP3 encoder, and hands you the file. Nothing is sent anywhere.',
+      },
+      {
+        question: 'Which bitrates are supported?',
+        answer: '128, 192 and 320 kbps — 192 is a good default for music, 128 keeps files small for voice and podcasts, 320 is maximum quality.',
+      },
+      {
+        question: 'What about M4A or WEBM audio?',
+        answer: 'Anything the browser can decode works — M4A, AAC and Opus audio decode natively and come out as MP3.',
+      },
+    ],
+  },
 }

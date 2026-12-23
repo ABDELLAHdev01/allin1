@@ -1,16 +1,16 @@
 # Overnight Build Sprint Report
 
 **Branch:** `feat/overnight-160-tools` (main untouched) · **Base:** `85f9d0d`
-**Status:** in progress — Waves 2–6 complete (77/150 tools) · next: Wave 7
+**Status:** in progress — Waves 2–7 complete (85/150 tools) · next: Wave 8
 
 ## Summary
 
 | Metric | Value |
 | --- | --- |
-| Registered tools | 77 after Wave 6 (28 at base → 14+6+10+10+11+11 through Waves 1–6) |
-| Prerendered route shells in `dist/` | 77 (was 66 after Wave 5) |
-| `<loc>` entries in sitemap (build-generated from TOOL_SEO) | 78 (home + 77 tools) |
-| Playwright | full E2E 137/137 after Wave 6 (SEO suite + interaction suite) |
+| Registered tools | 85 after Wave 7 (28 at base → 14+6+10+10+11+11+8 through Waves 1–7) |
+| Prerendered route shells in `dist/` | 85 (was 77 after Wave 6) |
+| `<loc>` entries in sitemap (build-generated from TOOL_SEO) | 86 (home + 85 tools) |
+| Playwright | full E2E 153/153 after Wave 7 (SEO suite + interaction suite) |
 
 ## Tool status table
 
@@ -109,9 +109,24 @@
 | compound-interest-calculator | Calculators | monthly compounding, future value + contributions + interest | landed |
 | aspect-ratio-calculator | Calculators | GCD ratio simplification, common-standard match | landed |
 
+## Wave 7 (landed)
+
+New runtime deps (one-line justification per AGENTS.md): `gifenc` (~3 kB, in-browser GIF encoding for video-to-gif — no native alternative) and `@breezystack/lamejs` (typed MP3 encoder for mp4-to-mp3/audio-converter — the browser cannot encode MP3 natively). Everything else uses canvas, MediaRecorder and Web Audio.
+
+| Slug | Category | Core | Status |
+| --- | --- | --- | --- |
+| video-to-frames | Video & Audio | canvas frame sampling (3–12 stills), PNG/JPEG, per-frame downloads | landed |
+| video-to-gif | Video & Audio | canvas sampling + gifenc quantize/encode, FPS & width presets, 120-frame cap | landed |
+| video-compressor | Video & Audio | MediaRecorder VP8/WebM re-encode, 480/720/1080p presets, keep/remove audio, size-saved report | landed |
+| mute-video | Video & Audio | video-only captureStream re-record, audio track never copied | landed |
+| video-trimmer | Video & Audio | seek-start + stop-at recording with live progress, WebM output | landed |
+| audio-trimmer | Video & Audio | WebAudio decode → sample slice → 16-bit PCM WAV | landed |
+| audio-converter | Video & Audio | decode any browser audio → WAV or MP3 (128/192/320 kbps via lamejs) | landed |
+| mp4-to-mp3 | Video & Audio | video audio-track extraction → MP3, bitrate select | landed |
+
 ## Master catalog to 150 tools
 
-77 land through Wave 6; ~73 remain in the waves below (all client-side; media wave lazy-loads FFmpeg.wasm; pdfjs/qpdf/libheif items wait for a dependency review per AGENTS.md).
+85 land through Wave 7; ~65 remain in the waves below (media wave landed without FFmpeg.wasm — canvas/MediaRecorder/WebAudio covers the suite; pdfjs/qpdf/libheif items wait for a dependency review per AGENTS.md).
 
 **Wave 4 — PDF & image utilities (no new deps):** sign-pdf, pdf-metadata-editor, insert-pdf-pages, reorder-pdf-pages, pdf-attachments, image-to-base64, image-border, circle-crop, image-meme, favicon-generator
 

@@ -1,6 +1,6 @@
 import type { ComponentType } from 'react'
 import type { LucideIcon } from 'lucide-react'
-import { Activity, AlignLeft, AppWindow, ArrowDownUp, ArrowLeftRight, Baby, Banknote, Binary, Braces, Cake, Calendar, CalendarClock, CalendarHeart, CaseSensitive, CircleDot, Clock3, CodeXml, Coins, CopyPlus, Crop, Dices, Eraser, FileCog, FileDiff, FileDown, FileX, Fingerprint, FileImage, Flame, Frame, Gauge, Ghost, GitCompare, Globe, Hash, HeartPulse, Image as ImageIcon, KeyRound, Layers, Link, ListOrdered, Lock, Network, Orbit, Palette, Paperclip, PenLine, Percent, Pipette, QrCode, Ratio, Receipt, Regex, Repeat, RotateCcwSquare, RotateCw, Scaling, Scissors, Shrink, ShieldCheck, Sigma, SlidersHorizontal, Stamp, Table, Tag, TextQuote, Timer, TrendingUp, User, Users, Waypoints } from 'lucide-react'
+import { Activity, AlignLeft, AppWindow, ArrowDownUp, ArrowLeftRight, Baby, Banknote, Binary, Braces, Cake, Calendar, CalendarClock, CalendarHeart, CaseSensitive, CircleDot, Clock3, CodeXml, Coins, CopyPlus, Crop, Dices, Eraser, FileCog, FileDiff, FileDown, FileX, Fingerprint, FileImage, Flame, Frame, Gauge, Ghost, GitCompare, AudioLines, Globe, Hash, HeartPulse, Image as ImageIcon, KeyRound, Layers, Link, ListOrdered, Lock, Network, Orbit, Palette, Paperclip, PenLine, Percent, Pipette, QrCode, Ratio, Receipt, Regex, Repeat, RotateCcwSquare, RotateCw, Scaling, Scissors, Shrink, ShieldCheck, Sigma, SlidersHorizontal, Stamp, Table, Tag, TextQuote, Timer, TrendingUp, User, Users, Volume2, VolumeX, Waypoints, Film } from 'lucide-react'
 
 export const categories = ['All', 'PDF', 'Images', 'Video & Audio', 'Network', 'Text', 'Security', 'Dev', 'Calculators'] as const
 export type Category = (typeof categories)[number]
@@ -792,6 +792,86 @@ export const tools: Tool[] = [
     icon: Ratio,
     mode: 'client',
     component: () => import('../tools/aspect-ratio-calculator'),
+  },
+  {
+    slug: 'video-to-frames',
+    name: 'Video to Frames',
+    shortDescription: 'Extract still frames from video.',
+    category: 'Video & Audio',
+    keywords: ['video', 'frames', 'png', 'jpeg', 'stills', 'extract', 'screenshot'],
+    icon: Frame,
+    mode: 'client',
+    component: () => import('../tools/video-to-frames'),
+  },
+  {
+    slug: 'video-to-gif',
+    name: 'Video to GIF',
+    shortDescription: 'Turn clips into animated GIFs.',
+    category: 'Video & Audio',
+    keywords: ['gif', 'video', 'animated', 'convert', 'mp4', 'webm'],
+    icon: Film,
+    mode: 'client',
+    component: () => import('../tools/video-to-gif'),
+  },
+  {
+    slug: 'video-compressor',
+    name: 'Video Compressor',
+    shortDescription: 'Shrink videos with quality presets.',
+    category: 'Video & Audio',
+    keywords: ['compress', 'video', 'smaller', 'webm', 'size'],
+    icon: Gauge,
+    mode: 'client',
+    component: () => import('../tools/video-compressor'),
+  },
+  {
+    slug: 'mute-video',
+    name: 'Mute Video',
+    shortDescription: 'Strip audio from video clips.',
+    category: 'Video & Audio',
+    keywords: ['mute', 'video', 'remove', 'audio', 'silent', 'strip'],
+    icon: VolumeX,
+    mode: 'client',
+    component: () => import('../tools/mute-video'),
+  },
+  {
+    slug: 'video-trimmer',
+    name: 'Video Trimmer',
+    shortDescription: 'Cut clips by start and end time.',
+    category: 'Video & Audio',
+    keywords: ['trim', 'video', 'cut', 'clip', 'seconds', 'shorten'],
+    icon: Scissors,
+    mode: 'client',
+    component: () => import('../tools/video-trimmer'),
+  },
+  {
+    slug: 'audio-trimmer',
+    name: 'Audio Trimmer',
+    shortDescription: 'Cut audio to exact seconds.',
+    category: 'Video & Audio',
+    keywords: ['trim', 'audio', 'cut', 'wav', 'mp3', 'slice'],
+    icon: Timer,
+    mode: 'client',
+    component: () => import('../tools/audio-trimmer'),
+  },
+  {
+    slug: 'audio-converter',
+    name: 'Audio Converter',
+    shortDescription: 'Convert audio to WAV or MP3.',
+    category: 'Video & Audio',
+    keywords: ['convert', 'audio', 'wav', 'mp3', 'bitrate'],
+    icon: Volume2,
+    mode: 'client',
+    component: () => import('../tools/audio-converter'),
+  },
+  {
+    slug: 'mp4-to-mp3',
+    name: 'MP4 to MP3',
+    shortDescription: 'Extract MP3 audio from video.',
+    category: 'Video & Audio',
+    keywords: ['mp4', 'mp3', 'extract', 'audio', 'convert', 'video'],
+    icon: AudioLines,
+    mode: 'client',
+    component: () => import('../tools/mp4-to-mp3'),
   },
 ]
 

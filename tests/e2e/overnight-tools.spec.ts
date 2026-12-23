@@ -338,4 +338,52 @@ test.describe('overnight bespoke interactions', () => {
     await page.getByRole('button', { name: 'Encrypt & download' }).click()
     await expect(page.locator('[data-result]')).toContainText('Drop a file first')
   })
+
+  // Wave 7 — media tools idle states (no media fixtures: assert privacy copy + disabled actions)
+  test('video-to-frames idles with disabled extraction', async ({ page }) => {
+    await page.goto('/video-to-frames')
+    await expect(page.getByRole('button', { name: 'Extract frames' })).toBeDisabled()
+    await expect(page.locator('[data-result]')).toContainText('thumbnails appear here after a short processing pass')
+  })
+
+  test('video-to-gif idles with privacy copy', async ({ page }) => {
+    await page.goto('/video-to-gif')
+    await expect(page.getByRole('button', { name: 'Convert to GIF' })).toBeDisabled()
+    await expect(page.locator('[data-result]')).toContainText('No uploads')
+  })
+
+  test('video-compressor idles with disabled compress', async ({ page }) => {
+    await page.goto('/video-compressor')
+    await expect(page.getByRole('button', { name: 'Compress & download' })).toBeDisabled()
+    await expect(page.locator('[data-result]')).toContainText('never uploaded')
+  })
+
+  test('mute-video idles with disabled remove-audio', async ({ page }) => {
+    await page.goto('/mute-video')
+    await expect(page.getByRole('button', { name: 'Remove audio' })).toBeDisabled()
+    await expect(page.locator('[data-result]')).toContainText('Audio is stripped locally')
+  })
+
+  test('video-trimmer requires a file before trimming', async ({ page }) => {
+    await page.goto('/video-trimmer')
+    await expect(page.getByRole('button', { name: 'Trim & download' })).toBeDisabled()
+    await expect(page.locator('[data-result]')).toContainText('never uploaded')
+  })
+
+  test('audio-trimmer disables trim inputs until decoded', async ({ page }) => {
+    await page.goto('/audio-trimmer')
+    await expect(page.getByRole('button', { name: 'Trim & download' })).toBeDisabled()
+    await expect(page.locator('[data-result]')).toContainText('Decoded and trimmed locally')
+  })
+
+  test('audio-converter offers WAV and MP3 targets', async ({ page }) => {
+    await page.goto('/audio-converter')
+    await expect(page.locator('text=WAV (16-bit)')).toBeVisible()
+    await expect(page.locator('[data-result]')).toContainText('never leaves your device')
+  })
+
+  test('mp4-to-mp3 explains local extraction before use', async ({ page }) => {
+    await page.goto('/mp4-to-mp3')
+    await expect(page.locator('[data-result]')).toContainText('nothing is uploaded')
+  })
 })
