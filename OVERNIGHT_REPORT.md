@@ -1,16 +1,16 @@
 # Overnight Build Sprint Report
 
 **Branch:** `feat/overnight-160-tools` (main untouched) · **Base:** `85f9d0d`
-**Status:** in progress — Waves 2–5 complete (66/150 tools) · next: Wave 6
+**Status:** in progress — Waves 2–6 complete (77/150 tools) · next: Wave 7
 
 ## Summary
 
 | Metric | Value |
 | --- | --- |
-| Registered tools | 66 after Wave 5 (28 at base → 14+6+10+10+11 through Waves 1–5) |
-| Prerendered route shells in `dist/` | 66 (was 55 after Wave 4) |
-| `<loc>` entries in sitemap (build-generated from TOOL_SEO) | 67 (home + 66 tools) |
-| Playwright | full E2E 115/115 after Wave 5 (SEO suite + interaction suite) |
+| Registered tools | 77 after Wave 6 (28 at base → 14+6+10+10+11+11 through Waves 1–6) |
+| Prerendered route shells in `dist/` | 77 (was 66 after Wave 5) |
+| `<loc>` entries in sitemap (build-generated from TOOL_SEO) | 78 (home + 77 tools) |
+| Playwright | full E2E 137/137 after Wave 6 (SEO suite + interaction suite) |
 
 ## Tool status table
 
@@ -93,9 +93,25 @@
 | ip-subnet-calculator | Network | CIDR → network/broadcast/mask/hosts via >>> math | landed |
 | color-converter | Dev | hex/rgb/hsl in, all three out, preview swatch | landed |
 
+## Wave 6 (landed)
+
+| Slug | Category | Core | Status |
+| --- | --- | --- | --- |
+| aes-file-lock | Security | WebCrypto AES-256-GCM + PBKDF2-SHA-256 (250k iters), AIL1 magic+salt+IV container, encrypt/decrypt any file | landed |
+| totp-generator | Security | RFC 4226/6238 HMAC-SHA-1 via WebCrypto, base32 decode, 6/8 digits, 30/60 s period, live countdown | landed |
+| bmi-calculator | Calculators | metric BMI with WHO category banding | landed |
+| calorie-calculator | Calculators | Mifflin-St Jeor BMR + activity-factor maintenance | landed |
+| coin-flip | Calculators | crypto.getRandomValues flip, 1–50 coins, tally | landed |
+| dice-roller | Calculators | 2–1000 sides × 1–10 dice, crypto randomness, roll total | landed |
+| team-splitter | Calculators | crypto shuffle + round-robin deal, 2–10 teams | landed |
+| due-date-calculator | Calculators | Naegele's rule (+280 days) from last period date | landed |
+| time-zone-converter | Calculators | Intl-based zone conversion, DST-safe wall-time resolution | landed |
+| compound-interest-calculator | Calculators | monthly compounding, future value + contributions + interest | landed |
+| aspect-ratio-calculator | Calculators | GCD ratio simplification, common-standard match | landed |
+
 ## Master catalog to 150 tools
 
-66 land through Wave 5; ~84 remain in the waves below (all client-side; media wave lazy-loads FFmpeg.wasm; pdfjs/qpdf/libheif items wait for a dependency review per AGENTS.md).
+77 land through Wave 6; ~73 remain in the waves below (all client-side; media wave lazy-loads FFmpeg.wasm; pdfjs/qpdf/libheif items wait for a dependency review per AGENTS.md).
 
 **Wave 4 — PDF & image utilities (no new deps):** sign-pdf, pdf-metadata-editor, insert-pdf-pages, reorder-pdf-pages, pdf-attachments, image-to-base64, image-border, circle-crop, image-meme, favicon-generator
 

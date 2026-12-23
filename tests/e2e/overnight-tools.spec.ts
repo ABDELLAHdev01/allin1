@@ -57,6 +57,12 @@ const CHECKS: InteractionCheck[] = [
   { kind: 'calc', slug: 'cron-explainer', fields: [{ label: 'Cron expression', value: '*/5 * * * *' }], expect: 'Every 5 minutes' },
   { kind: 'calc', slug: 'ip-subnet-calculator', fields: [{ label: 'IP address', value: '192.168.1.130' }, { label: 'Prefix length (CIDR)', value: '26' }], expect: '192.168.1.128' },
   { kind: 'calc', slug: 'color-converter', fields: [{ label: 'Color value', value: '#ff0000' }], expect: 'rgb(255, 0, 0)' },
+  // Wave 6
+  { kind: 'calc', slug: 'bmi-calculator', fields: [{ label: 'Weight (kg)', value: '70' }, { label: 'Height (cm)', value: '175' }], expect: 'BMI 22.9' },
+  { kind: 'calc', slug: 'calorie-calculator', fields: [{ label: 'Age', value: '30' }, { label: 'Weight (kg)', value: '70' }, { label: 'Height (cm)', value: '175' }], expect: 'BMR: 1649' },
+  { kind: 'calc', slug: 'compound-interest-calculator', fields: [{ label: 'Principal', value: '10000' }, { label: 'Monthly contribution', value: '100' }, { label: 'Annual rate (%)', value: '5' }, { label: 'Years', value: '10' }], expect: '$31,998.32' },
+  { kind: 'calc', slug: 'due-date-calculator', fields: [{ label: 'First day of last period', value: '2025-06-01' }], expect: '2026-03-08' },
+  { kind: 'calc', slug: 'aspect-ratio-calculator', fields: [{ label: 'Width', value: '1920' }, { label: 'Height', value: '1080' }], expect: '16:9' },
 ]
 
 function runCheck(check: InteractionCheck): void {
@@ -290,5 +296,46 @@ test.describe('overnight bespoke interactions', () => {
     await expect(page.locator('[data-result]')).toContainText('255 base 10 = FF base 16')
     await page.getByLabel('To base').selectOption({ label: '2' })
     await expect(page.locator('[data-result]')).toContainText('11111111')
+  })
+
+  // Wave 6
+  test('coin-flip lands on heads or tails', async ({ page }) => {
+    await page.goto('/coin-flip')
+    await expect(page.locator('[data-result]')).toContainText('Press flip')
+    await page.getByRole('button', { name: 'Flip a coin' }).click()
+    await expect(page.locator('[data-result]')).toContainText(/Heads|Tails/)
+  })
+
+  test('dice-roller totals the rolled dice', async ({ page }) => {
+    await page.goto('/dice-roller')
+    await page.getByLabel('How many dice').fill('2')
+    await page.getByRole('button', { name: 'Roll dice' }).click()
+    await expect(page.locator('[data-result]')).toContainText(/\d+ \+ \d+ = \d+/)
+  })
+
+  test('team-splitter deals round-robin teams', async ({ page }) => {
+    await page.goto('/team-splitter')
+    await page.getByLabel('Names, one per line').fill('Ada\nGrace\nAlan\nEdsger')
+    await page.getByRole('button', { name: 'Split into teams' }).click()
+    await expect(page.locator('[data-result]')).toContainText('Team 1:')
+    await expect(page.locator('[data-result]')).toContainText('Team 2:')
+  })
+
+  test('time-zone-converter resolves defaults instantly', async ({ page }) => {
+    await page.goto('/time-zone-converter')
+    await expect(page.locator('[data-result]')).toContainText(/UTC = .* America\/New_York/)
+  })
+
+  test('totp-generator derives a live 6-digit code', async ({ page }) => {
+    await page.goto('/totp-generator')
+    await page.getByLabel('Secret key').fill('GEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQ')
+    await expect(page.getByLabel('One-time code')).toHaveText(/^\d{6}$/)
+    await expect(page.locator('[data-result]')).toContainText('expires in')
+  })
+
+  test('aes-file-lock asks for a file before encrypting', async ({ page }) => {
+    await page.goto('/aes-file-lock')
+    await page.getByRole('button', { name: 'Encrypt & download' }).click()
+    await expect(page.locator('[data-result]')).toContainText('Drop a file first')
   })
 })

@@ -1359,4 +1359,213 @@ export const TOOL_SEO: Record<string, ToolSeoEntry> = {
       },
     ],
   },
+  'aes-file-lock': {
+    title: 'AES-256 File Encryption Online — Password-Lock Any File',
+    description: 'Encrypt and decrypt any file with AES-256-GCM using a password, right in your browser. Nothing is uploaded — true client-side file encryption.',
+    intro: 'Password-protect any file with AES-256-GCM right here — the file is encrypted (or decrypted) in your browser and never uploaded to any server.',
+    faqs: [
+      {
+        question: 'How strong is the encryption?',
+        answer: 'AES-256-GCM with a key stretched through 250,000 rounds of PBKDF2-SHA-256 — the same primitives used by serious vault software, applied entirely in your browser.',
+      },
+      {
+        question: 'What happens if I forget the password?',
+        answer: 'The file cannot be recovered — there is no backdoor, key escrow or reset. That is the point of real end-to-end encryption.',
+      },
+      {
+        question: 'Can I decrypt files on another computer?',
+        answer: 'Yes — anyone with this tool and the password can decrypt the .enc file, because the salt and IV travel inside the file and the key is derived from your password.',
+      },
+    ],
+  },
+  'totp-generator': {
+    title: 'TOTP Generator Online — 2FA Codes Without Your Phone',
+    description: 'Generate TOTP two-factor codes from a base32 secret using WebCrypto. Codes never leave your browser — no sync, no upload, no account.',
+    intro: 'Paste your base32 secret and get a live 2FA code with countdown — the same algorithm as Google Authenticator, computed locally in your browser.',
+    faqs: [
+      {
+        question: 'Is a TOTP code generated here safe to use?',
+        answer: 'Yes — the code is computed from the secret with the standard RFC 6238 algorithm inside your browser. The secret is never transmitted, and codes expire every 30 seconds anyway.',
+      },
+      {
+        question: 'Where do I find my base32 secret?',
+        answer: 'Most services show it as a text code (A–Z and 2–7) when setting up 2FA — look for "enter code manually" if only a QR code is shown.',
+      },
+      {
+        question: 'Why does the code change every 30 seconds?',
+        answer: 'TOTP derives the code from the current time window, which is what makes it a moving one-time password — the server computes the same value and compares.',
+      },
+    ],
+  },
+  'bmi-calculator': {
+    title: 'BMI Calculator (Metric) — Body Mass Index in Seconds',
+    description: 'Calculate body mass index from weight and height with instant WHO-category feedback. Private metric BMI calculator — nothing is stored or uploaded.',
+    intro: 'Enter weight and height for an instant BMI with its WHO weight category. Calculated locally in your browser — no accounts, no storage.',
+    faqs: [
+      {
+        question: 'How is BMI calculated?',
+        answer: 'BMI = weight (kg) ÷ height (m)². For example 70 kg at 175 cm gives 22.9, which falls in the healthy-weight band.',
+      },
+      {
+        question: 'Are BMI categories the same for everyone?',
+        answer: 'The WHO bands (under 18.5, 25, 30) apply to adults but ignore muscle mass, age and ethnicity — treat BMI as a rough screening number, not a diagnosis.',
+      },
+      {
+        question: 'Does the tool support imperial units?',
+        answer: 'This version uses kilograms and centimetres; convert pounds and feet first, or use the metric values from any scale that shows both.',
+      },
+    ],
+  },
+  'calorie-calculator': {
+    title: 'Calorie Calculator — BMR & Daily Maintenance Calories',
+    description: 'Find your BMR and daily maintenance calories with the Mifflin-St Jeor equation. Free, instant and fully private — computed in your browser.',
+    intro: 'Get your BMR and maintenance calories in one tap using the Mifflin-St Jeor equation — the same math dietitians start from. Everything runs locally in your browser.',
+    faqs: [
+      {
+        question: 'What is the difference between BMR and maintenance?',
+        answer: 'BMR is what your body burns at complete rest; maintenance multiplies that by an activity factor (from 1.2 for sedentary to 1.725) to estimate your real daily burn.',
+      },
+      {
+        question: 'Which equation does the calculator use?',
+        answer: 'Mifflin-St Jeor — the most accurate widely-validated formula for resting metabolic rate — with separate offsets for male and female.',
+      },
+      {
+        question: 'How should I use the maintenance number?',
+        answer: 'Eat around maintenance to hold weight, roughly 10–20% below it to cut, or above it to gain — and treat the number as a starting point to adjust over two weeks.',
+      },
+    ],
+  },
+  'coin-flip': {
+    title: 'Coin Flip Online — Heads or Tails, Instantly',
+    description: 'Flip one or many fair coins instantly with browser crypto randomness. Great for decisions and games — no download, no tracking.',
+    intro: 'Need a quick yes-or-no? Flip one coin or fifty with cryptographically secure randomness — no ads bloating the page, results are yours alone.',
+    faqs: [
+      {
+        question: 'Is the coin flip really fair?',
+        answer: 'Yes — results come from crypto.getRandomValues, your browser\'s cryptographically secure random generator, not a predictable Math.random() shortcut.',
+      },
+      {
+        question: 'Can I flip more than one coin?',
+        answer: 'Yes — request up to 50 coins and the tool tallies heads and tails plus the total flip count in one go.',
+      },
+      {
+        question: 'Does flipping many coins change the odds?',
+        answer: 'Each coin is independent with a 50/50 chance. Over many flips results converge to roughly 50/50 — that is the law of large numbers at work.',
+      },
+    ],
+  },
+  'dice-roller': {
+    title: 'Dice Roller Online — D6, D20 & Any-Sided Dice',
+    description: 'Roll up to 10 dice with any number of sides using cryptographically secure randomness. Free dice roller — runs entirely in your browser.',
+    intro: 'Roll d6s, d20s or anything from 2 to 1000 sides — as many dice as you need, with cryptographically secure randomness and instant totals.',
+    faqs: [
+      {
+        question: 'How random are the rolls?',
+        answer: 'The roller uses crypto.getRandomValues — the same cryptographically secure source browsers use for keys — which beats typical dice-app randomness.',
+      },
+      {
+        question: 'Can I roll a d20, d100 or odd dice like d7?',
+        answer: 'Yes — any side count from 2 to 1000 works, so d20 tabletop games and exotic dice are both covered.',
+      },
+      {
+        question: 'How many dice can I roll at once?',
+        answer: 'Up to 10 dice per roll, with the individual values and their total shown together — ideal for common board-game and RPG turns.',
+      },
+    ],
+  },
+  'team-splitter': {
+    title: 'Random Team Splitter Online — Shuffle Names into Fair Groups',
+    description: 'Paste a list of names and split them into balanced random teams instantly. Cryptographically shuffled — nothing leaves your browser.',
+    intro: 'Paste player names, choose how many teams you need, and get balanced random groups instantly — shuffled with your browser\'s crypto API.',
+    faqs: [
+      {
+        question: 'How does it keep teams fair?',
+        answer: 'Names are shuffled with a cryptographically secure random source, then dealt round-robin — so team sizes never differ by more than one player.',
+      },
+      {
+        question: 'Can I split into 3, 4 or more teams?',
+        answer: 'Yes — anywhere from 2 to 10 teams. Extra teams just get fewer players each, distributed round-robin.',
+      },
+      {
+        question: 'Does it handle duplicate or empty lines?',
+        answer: 'Blank lines are ignored automatically. Duplicate names stay (two "Alex" players are two people) — clean your list first if that matters.',
+      },
+    ],
+  },
+  'due-date-calculator': {
+    title: 'Due Date Calculator — Estimate Your Pregnancy Due Date',
+    description: 'Estimate a due date from the first day of the last period using Naegele\'s rule (280 days). Instant, private and free — nothing is uploaded.',
+    intro: 'Enter the first day of the last period for an instant due-date estimate using the standard 280-day rule — computed locally, completely private.',
+    faqs: [
+      {
+        question: 'How accurate is the 280-day estimate?',
+        answer: 'It is the standard Naegele\'s-rule estimate that most due dates start from, but only a small share of babies arrive exactly on the day — treat it as a midpoint, not a deadline.',
+      },
+      {
+        question: 'What if my cycle is longer or shorter than 28 days?',
+        answer: 'The rule assumes 28-day cycles; adjust mentally by adding or subtracting the difference. An early ultrasound gives a more precise clinical estimate.',
+      },
+      {
+        question: 'Is my data stored anywhere?',
+        answer: 'No — the date maths runs entirely in your browser and nothing is uploaded, stored or shared.',
+      },
+    ],
+  },
+  'time-zone-converter': {
+    title: 'Time Zone Converter — Compare Meeting Times Worldwide',
+    description: 'Convert date and time between world time zones with correct DST handling. Instant, accurate and completely private in your browser.',
+    intro: 'Schedule across time zones without mistakes — pick zones, get the exact equivalent time with DST handled automatically by your browser\'s Intl database.',
+    faqs: [
+      {
+        question: 'Does the converter handle daylight saving time?',
+        answer: 'Yes — offsets are resolved for the specific date and time you enter, so summer vs winter rules in each zone are applied automatically.',
+      },
+      {
+        question: 'Which time zones are supported?',
+        answer: 'The major zones covering most meeting planning: UTC, US East/West coasts, London, Berlin, Dubai, Kolkata, Tokyo and Sydney.',
+      },
+      {
+        question: 'Why is the time shown for "that exact instant"?',
+        answer: 'The conversion resolves the instant you picked in the source zone, then re-renders it in the target zone — so a meeting time stays a true instant across zones.',
+      },
+    ],
+  },
+  'compound-interest-calculator': {
+    title: 'Compound Interest Calculator — Project Savings Growth',
+    description: 'See how savings grow with compound interest and monthly contributions. Future value, contributions and interest earned — computed in your browser.',
+    intro: 'Enter a principal, contribution and rate to see the future value of your savings with monthly compounding — projected instantly, right in your browser.',
+    faqs: [
+      {
+        question: 'How does compound interest differ from simple interest?',
+        answer: 'Compound interest pays on your interest as well as your principal — over years, that snowball dwarfs the linear growth of simple interest.',
+      },
+      {
+        question: 'What assumptions does the projection make?',
+        answer: 'A fixed rate and fixed monthly contribution, compounded monthly, with no fees or taxes. Real returns vary — treat the output as a model, not a promise.',
+      },
+      {
+        question: 'Are my numbers sent anywhere?',
+        answer: 'No — the projection is computed in your browser. Nothing is uploaded, saved or shared.',
+      },
+    ],
+  },
+  'aspect-ratio-calculator': {
+    title: 'Aspect Ratio Calculator — Simplify 1920×1080 and More',
+    description: 'Work out the simplest ratio for any screen or image dimensions and match common standards like 16:9 and 4:3. Instant, private, in-browser.',
+    intro: 'Enter any width and height to get the cleanest aspect ratio, matched against common standards like 16:9 and 4:3 — computed locally in your browser.',
+    faqs: [
+      {
+        question: 'What does the simplified ratio mean?',
+        answer: 'It divides both sides by their greatest common divisor, so 1920×1080 becomes 16:9 — the same shape expressed in the smallest whole numbers.',
+      },
+      {
+        question: 'What about non-integer or odd dimensions?',
+        answer: 'Odd pixel sizes still simplify — you may see ratios like 683:384 that do not match a marketing name, plus the closest common standard within 0.5%.',
+      },
+      {
+        question: 'Can I use it for video and print sizes?',
+        answer: 'Yes — any two dimensions work, from 8.5×11 paper to 3840×2160 video, as long as the units are the same on both sides.',
+      },
+    ],
+  },
 }
