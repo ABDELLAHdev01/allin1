@@ -1,6 +1,6 @@
 import type { ComponentType } from 'react'
 import type { LucideIcon } from 'lucide-react'
-import { Activity, AlignLeft, AppWindow, ArrowDownUp, ArrowLeftRight, Baby, Banknote, Binary, Braces, Cake, Calendar, CalendarClock, CalendarHeart, CaseSensitive, CircleDot, Clock3, CodeXml, Coins, CopyPlus, Crop, Dices, Eraser, FileCog, FileDiff, FileDown, FileX, Fingerprint, FileImage, Flame, Frame, Gauge, Ghost, GitCompare, AudioLines, Globe, Hash, HeartPulse, Image as ImageIcon, KeyRound, Layers, Link, ListOrdered, Lock, Network, Orbit, Palette, Paperclip, PenLine, Percent, Pipette, QrCode, Ratio, Receipt, Regex, Repeat, RotateCcwSquare, RotateCw, Scaling, Scissors, Shrink, ShieldCheck, Sigma, SlidersHorizontal, Stamp, Table, Tag, TextQuote, Timer, TrendingUp, User, Users, Volume2, VolumeX, Waypoints, Film } from 'lucide-react'
+import { Activity, AlignLeft, AppWindow, ArrowDownUp, ArrowLeftRight, Baby, Banknote, Binary, Braces, Cake, Calendar, CalendarClock, CalendarHeart, CaseSensitive, CircleDot, Clock3, CodeXml, Coins, CopyPlus, Crop, Dices, Eraser, FileCog, FileDiff, FileDown, FileX, Fingerprint, FileImage, Flame, Frame, Gauge, Ghost, GitCompare, AudioLines, Globe, Hash, HeartPulse, Image as ImageIcon, KeyRound, Layers, Link, ListOrdered, Lock, Network, Orbit, Palette, Paperclip, PenLine, Percent, Pipette, QrCode, Ratio, Receipt, Regex, Repeat, RotateCcwSquare, RotateCw, Ruler, Scaling, Scissors, Shrink, ShieldCheck, Sigma, SlidersHorizontal, Stamp, Table, Tag, TextQuote, Timer, TrendingUp, User, Users, Volume2, VolumeX, Waypoints, Film, FileText, Wand, Grid2x2, LayoutTemplate } from 'lucide-react'
 
 export const categories = ['All', 'PDF', 'Images', 'Video & Audio', 'Network', 'Text', 'Security', 'Dev', 'Calculators'] as const
 export type Category = (typeof categories)[number]
@@ -872,6 +872,86 @@ export const tools: Tool[] = [
     icon: AudioLines,
     mode: 'client',
     component: () => import('../tools/mp4-to-mp3'),
+  },
+  {
+    slug: 'pdf-to-image',
+    name: 'PDF to Image',
+    shortDescription: 'Render PDF pages to images.',
+    category: 'PDF',
+    keywords: ['pdf', 'png', 'jpeg', 'convert', 'render', 'page'],
+    icon: FileImage,
+    mode: 'client',
+    component: () => import('../tools/pdf-to-image'),
+  },
+  {
+    slug: 'pdf-to-text',
+    name: 'PDF to Text',
+    shortDescription: 'Extract text from PDF pages.',
+    category: 'PDF',
+    keywords: ['pdf', 'text', 'extract', 'ocr', 'copy', 'convert'],
+    icon: FileText,
+    mode: 'client',
+    component: () => import('../tools/pdf-to-text'),
+  },
+  {
+    slug: 'qr-scan',
+    name: 'QR Scan',
+    shortDescription: 'Read QR codes from images.',
+    category: 'Images',
+    keywords: ['qr', 'scan', 'decode', 'barcode', 'read'],
+    icon: QrCode,
+    mode: 'client',
+    component: () => import('../tools/qr-scan'),
+  },
+  {
+    slug: 'image-to-ascii',
+    name: 'Image to ASCII',
+    shortDescription: 'Turn images into text art.',
+    category: 'Images',
+    keywords: ['ascii', 'art', 'text', 'convert', 'monospace', 'luminance'],
+    icon: Wand,
+    mode: 'client',
+    component: () => import('../tools/image-to-ascii'),
+  },
+  {
+    slug: 'image-split',
+    name: 'Image Split',
+    shortDescription: 'Slice images into grid tiles.',
+    category: 'Images',
+    keywords: ['split', 'slice', 'grid', 'tiles', 'divide', 'crop'],
+    icon: Grid2x2,
+    mode: 'client',
+    component: () => import('../tools/image-split'),
+  },
+  {
+    slug: 'placeholder-generator',
+    name: 'Placeholder Generator',
+    shortDescription: 'Create placeholder images.',
+    category: 'Images',
+    keywords: ['placeholder', 'dummy', 'mockup', 'layout', 'svg', 'png'],
+    icon: LayoutTemplate,
+    mode: 'client',
+    component: () => import('../tools/placeholder-generator'),
+  },
+  {
+    slug: 'image-watermark',
+    name: 'Image Watermark',
+    shortDescription: 'Stamp text watermarks on images.',
+    category: 'Images',
+    keywords: ['watermark', 'image', 'text', 'brand', 'protect', 'stamp'],
+    icon: Stamp,
+    mode: 'client',
+    component: () => import('../tools/image-watermark'),
+  },
+  {
+    slug: 'pdf-page-size',
+    name: 'PDF Page Size',
+    shortDescription: 'Inspect PDF page dimensions.',
+    category: 'PDF',
+    keywords: ['pdf', 'page', 'size', 'a4', 'letter', 'dimensions', 'orientation'],
+    icon: Ruler,
+    mode: 'client',
+    component: () => import('../tools/pdf-page-size'),
   },
 ]
 

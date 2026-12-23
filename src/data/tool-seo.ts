@@ -1720,4 +1720,156 @@ export const TOOL_SEO: Record<string, ToolSeoEntry> = {
       },
     ],
   },
+  'pdf-to-image': {
+    title: 'PDF to Image Online — Render PDF Pages as PNG/JPEG',
+    description: 'Convert PDF pages to PNG or JPEG images right in your browser. Choose scale, no upload — the document is rasterized on your device.',
+    intro: 'Turn PDF pages into sharp PNG or JPEG stills without uploading the document — rendering happens locally with the browser\'s PDF engine.',
+    faqs: [
+      {
+        question: 'Which pages can I convert?',
+        answer: 'Any selection — leave the field empty for every page, or use ranges like 1-3, 5 or 8-. Rendering happens page by page at 1x or 2x scale.',
+      },
+      {
+        question: 'Does the PDF get uploaded?',
+        answer: 'No — rendering uses the PDF engine built into your browser via pdf.js; the document is processed entirely on your machine.',
+      },
+      {
+        question: 'How sharp are the rendered images?',
+        answer: 'The 1x scale matches the PDF\'s natural print size; 2x doubles the pixels for crisp high-resolution exports.',
+      },
+    ],
+  },
+  'pdf-to-text': {
+    title: 'PDF to Text Online — Extract Text Without Upload',
+    description: 'Extract text from any PDF right in your browser with page ranges and copy support. Free PDF text extraction — nothing is uploaded.',
+    intro: 'Pull the text out of any PDF without uploading it — extraction runs in your browser with the built-in PDF engine, page by page.',
+    faqs: [
+      {
+        question: 'Will it read scanned PDFs?',
+        answer: 'Scanned pages are images, so they contain no selectable text — the tool tells you when a document looks like a scan rather than returning empty output.',
+      },
+      {
+        question: 'How is the text organized?',
+        answer: 'Text is extracted page by page with "--- Page N ---" separators, preserving the document\'s order so long documents stay navigable.',
+      },
+      {
+        question: 'Is the PDF uploaded anywhere?',
+        answer: 'No — parsing happens in your browser with the built-in PDF engine; the file never leaves your device.',
+      },
+    ],
+  },
+  'qr-scan': {
+    title: 'QR Code Scanner Online — Read QR from Images',
+    description: 'Decode QR codes from any image right in your browser. Paste or drop a picture and copy the text — scanned locally, nothing uploaded.',
+    intro: 'Drop an image with a QR code and get the decoded text instantly — scanning happens locally, the picture never leaves your device.',
+    faqs: [
+      {
+        question: 'Which browsers can scan QR codes?',
+        answer: 'Chrome and Edge support the native BarcodeDetector engine; Firefox and Safari do not yet, and the tool tells you when that is the case.',
+      },
+      {
+        question: 'Does my image get uploaded?',
+        answer: 'No — the QR pattern is decoded inside your browser; the image file never leaves your device.',
+      },
+      {
+        question: 'Can it read other barcode types?',
+        answer: 'The native decoder recognizes most 1D and 2D barcodes too — the decoded value appears exactly as the code encodes it.',
+      },
+    ],
+  },
+  'image-to-ascii': {
+    title: 'Image to ASCII Art Online — Text Art Without Upload',
+    description: 'Turn any image into ASCII art in your browser — plain text or colored HTML. No upload, instant results, free forever.',
+    intro: 'Turn any picture into text art right in your browser — pick a density, choose plain ASCII or colored HTML, and download the result.',
+    faqs: [
+      {
+        question: 'How does the character mapping work?',
+        answer: 'Each sampled pixel\'s luminance picks a character from dark to light (@ is darkest, space is brightest) — the classic density ramp.',
+      },
+      {
+        question: 'What is the colored mode?',
+        answer: 'Colored mode keeps each character\'s original pixel color in a self-contained HTML file you can download and share.',
+      },
+      {
+        question: 'Which images work best?',
+        answer: 'High-contrast photos with clear subjects work best — portraits and logos produce the most readable text art.',
+      },
+    ],
+  },
+  'image-split': {
+    title: 'Image Splitter Online — Slice Images into Grid Tiles',
+    description: 'Slice any image into a grid of tiles directly in your browser. Free image splitter with per-tile downloads — nothing is uploaded.',
+    intro: 'Split any picture into a grid of tiles for grids, collages or social media — sliced locally in your browser, no uploads.',
+    faqs: [
+      {
+        question: 'What grid sizes can I use?',
+        answer: 'From 2×2 to 4×4 — up to 16 tiles cut from the original image at exact pixel boundaries.',
+      },
+      {
+        question: 'What if the image does not divide evenly?',
+        answer: 'Tile sizes are rounded down to whole pixels, so every tile is a clean integer crop with no stretching.',
+      },
+      {
+        question: 'Is my image uploaded anywhere?',
+        answer: 'No — slicing happens with canvas in your browser and each tile downloads straight from your machine.',
+      },
+    ],
+  },
+  'placeholder-generator': {
+    title: 'Placeholder Image Generator Online — PNG & SVG',
+    description: 'Generate placeholder images with custom size, label and colors instantly. PNG or SVG, generated locally — nothing to upload.',
+    intro: 'Create mockup placeholders in any size with a custom label and colors — generated locally in your browser, downloadable as PNG or SVG.',
+    faqs: [
+      {
+        question: 'Which formats can I generate?',
+        answer: 'PNG for pixel-perfect raster mockups or SVG for infinitely scalable placeholders — both generated in your browser.',
+      },
+      {
+        question: 'How large can a placeholder be?',
+        answer: 'Anything from 1 to 5000 pixels per side — big enough for full-screen mockups, small enough for tiny avatars.',
+      },
+      {
+        question: 'Can I add a custom label?',
+        answer: 'Yes — any text renders centered on the placeholder; leave it empty and the dimensions are used automatically.',
+      },
+    ],
+  },
+  'image-watermark': {
+    title: 'Image Watermark Online — Stamp Text on Photos',
+    description: 'Add text watermarks to images in your browser with position and opacity options. Protect your photos without uploading them.',
+    intro: 'Stamp a text watermark on any image with position, opacity and tiling options — applied locally in your browser, nothing uploaded.',
+    faqs: [
+      {
+        question: 'What watermark positions are available?',
+        answer: 'Center, four corners, or a tiled pattern rotated 45° — the tiled mode is hardest to crop out, corners stay subtle.',
+      },
+      {
+        question: 'Which formats can I save as?',
+        answer: 'PNG for lossless quality or JPEG for smaller files — both rendered locally from canvas.',
+      },
+      {
+        question: 'Does the watermark survive re-compression?',
+        answer: 'Yes — the text is baked into the pixels at your chosen opacity, so it survives sharing and re-encoding.',
+      },
+    ],
+  },
+  'pdf-page-size': {
+    title: 'PDF Page Size Checker — Find Page Dimensions Online',
+    description: 'Inspect PDF page dimensions in points and inches with page size names (A4, Letter) and orientation. Private PDF inspection in your browser.',
+    intro: 'Drop a PDF to see every page\'s dimensions in points and inches, with orientation and common size names — analyzed locally, nothing uploaded.',
+    faqs: [
+      {
+        question: 'What sizes does it recognize?',
+        answer: 'Common standards — A3–A6, B5, Letter, Legal, Tabloid and Executive — in both orientations, matched within 1 point; anything else reports Custom.',
+      },
+      {
+        question: 'Why do pages have different sizes?',
+        answer: 'Documents mix page boxes after merges or mixed templates — the table shows every page individually so odd ones stand out.',
+      },
+      {
+        question: 'Are points and inches both shown?',
+        answer: 'Yes — every page shows its dimensions in PDF points and the equivalent in inches, since print workflows use both.',
+      },
+    ],
+  },
 }

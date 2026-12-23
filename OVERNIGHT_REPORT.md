@@ -1,16 +1,16 @@
 # Overnight Build Sprint Report
 
 **Branch:** `feat/overnight-160-tools` (main untouched) · **Base:** `85f9d0d`
-**Status:** in progress — Waves 2–7 complete (85/150 tools) · next: Wave 8
+**Status:** in progress — Waves 2–8 complete (93/150 tools) · next: Wave 9
 
 ## Summary
 
 | Metric | Value |
 | --- | --- |
-| Registered tools | 85 after Wave 7 (28 at base → 14+6+10+10+11+11+8 through Waves 1–7) |
-| Prerendered route shells in `dist/` | 85 (was 77 after Wave 6) |
-| `<loc>` entries in sitemap (build-generated from TOOL_SEO) | 86 (home + 85 tools) |
-| Playwright | full E2E 153/153 after Wave 7 (SEO suite + interaction suite) |
+| Registered tools | 93 after Wave 8 (28 at base → 14+6+10+10+11+11+8+8 through Waves 1–8) |
+| Prerendered route shells in `dist/` | 93 (was 85 after Wave 7) |
+| `<loc>` entries in sitemap (build-generated from TOOL_SEO) | 94 (home + 93 tools) |
+| Playwright | full E2E 169/169 after Wave 8 (SEO suite + interaction suite) |
 
 ## Tool status table
 
@@ -124,9 +124,24 @@ New runtime deps (one-line justification per AGENTS.md): `gifenc` (~3 kB, in-bro
 | audio-converter | Video & Audio | decode any browser audio → WAV or MP3 (128/192/320 kbps via lamejs) | landed |
 | mp4-to-mp3 | Video & Audio | video audio-track extraction → MP3, bitrate select | landed |
 
+## Wave 8 (landed)
+
+Dependency review: `pdfjs-dist` added (v5.6.205, ~120 kB gzipped in a lazy per-route chunk) — the only viable in-browser PDF rasterizer/text extractor, worker loaded from `pdf.worker.min.mjs` via `import.meta.url`. `libheif`/heic-to-jpg **rejected**: wasm payload too heavy for the tool's value, poor types, flaky CI; `image-watermark` (canvas) shipped instead of the catalog's watermark-on-pdf variant.
+
+| Slug | Category | Core | Status |
+| --- | --- | --- | --- |
+| pdf-to-image | PDF | pdf.js page rendering, ranges `1-3,5,8-`, PNG/JPEG, 1x/2x scale, per-page downloads | landed |
+| pdf-to-text | PDF | pdf.js text layer per page, `--- Page N ---` separators, copy, scan detection | landed |
+| qr-scan | Images | BarcodeDetector API with graceful unsupported fallback, paste support, copy output | landed |
+| image-to-ascii | Images | canvas luminance sampling → ASCII ramp, 3 densities, mono/colored HTML export | landed |
+| image-split | Images | canvas grid slicing 2×2–4×4, per-tile + sequential download-all | landed |
+| placeholder-generator | Images | canvas/SVG placeholder renderer, 1–5000 px, custom label + colors, live preview | landed |
+| image-watermark | Images | canvas text stamp, 5 positions + 45° tiled mode, opacity, PNG/JPEG | landed |
+| pdf-page-size | PDF | pdf-lib page-box inspection → pt/inches, A-series/Letter/Legal matching, orientation | landed |
+
 ## Master catalog to 150 tools
 
-85 land through Wave 7; ~65 remain in the waves below (media wave landed without FFmpeg.wasm — canvas/MediaRecorder/WebAudio covers the suite; pdfjs/qpdf/libheif items wait for a dependency review per AGENTS.md).
+93 land through Wave 8; 57 remain for Wave 9 (compound fillers chosen at build time by search-volume check).
 
 **Wave 4 — PDF & image utilities (no new deps):** sign-pdf, pdf-metadata-editor, insert-pdf-pages, reorder-pdf-pages, pdf-attachments, image-to-base64, image-border, circle-crop, image-meme, favicon-generator
 
@@ -136,6 +151,6 @@ New runtime deps (one-line justification per AGENTS.md): `gifenc` (~3 kB, in-bro
 
 **Wave 7 — media suite (lazy FFmpeg.wasm):** video-compressor, video-to-gif, mp4-to-mp3, audio-converter, video-trimmer, mute-video, video-to-frames, audio-trimmer
 
-**Wave 8 — decode/convert (dependency review first):** pdf-to-image, pdf-to-text (pdfjs-dist), heic-to-jpg (libheif), qr-scan (BarcodeDetector + fallback), image-to-ascii, image-split, placeholder-generator, watermark-image-on-pdf
+**Wave 8 — decode/convert (dependency review first):** pdf-to-image, pdf-to-text (pdfjs-dist), qr-scan (BarcodeDetector + fallback), image-to-ascii, image-split, placeholder-generator, image-watermark — heic-to-jpg dropped in dependency review
 
-**Wave 9 — long tail to 150:** pdf-page-size, flatten-pdf-forms, compound fillers per category (e.g. find-and-replace, whitespace tools, savings-goal, download-time, screen-dimension helpers) — final 10 slots chosen by search-volume check at build time.
+**Wave 9 — long tail to 150:** compound fillers per category (e.g. find-and-replace, whitespace tools, savings-goal, download-time, screen-dimension helpers) — final 57 slots chosen by search-volume check at build time.

@@ -1,8 +1,18 @@
 import { expect, test } from '@playwright/test'
+import { PDFDocument, StandardFonts } from 'pdf-lib'
 
 /** 1×1 red PNG used as an upload fixture for the image-based wave-3 tools. */
 const PIXEL_PNG_BASE64 =
   'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg=='
+
+/** Synthesized single-page A4 PDF with visible text, for the wave-8 PDF tools. */
+async function makePdfWithText(text = 'Hello wave eight'): Promise<Buffer> {
+  const doc = await PDFDocument.create()
+  const font = await doc.embedFont(StandardFonts.Helvetica)
+  const page = doc.addPage([595.28, 841.89])
+  page.drawText(text, { x: 72, y: 700, size: 24, font })
+  return Buffer.from(await doc.save())
+}
 
 /**
  * Data-driven core-interaction suite for the overnight tool expansion.
@@ -385,5 +395,66 @@ test.describe('overnight bespoke interactions', () => {
   test('mp4-to-mp3 explains local extraction before use', async ({ page }) => {
     await page.goto('/mp4-to-mp3')
     await expect(page.locator('[data-result]')).toContainText('nothing is uploaded')
+  })
+
+  // Wave 8 — decode/convert tools (pdfjs, BarcodeDetector, canvas)
+  test('pdf-to-image renders a synthesized PDF page', async ({ page }) => {
+    await page.goto('/pdf-to-image')
+    await page.locator('input[type="file"]').setInputFiles({ name: 'doc.pdf', mimeType: 'application/pdf', buffer: await makePdfWithText() })
+    await page.getByRole('button', { name: 'Convert' }).click()
+    await expect(page.getByText(/Page 1 ·/)).toBeVisible()
+    await expect(page.locator('[data-result]')).toContainText('Converted 1 page to PNG')
+  })
+
+  test('pdf-to-text extracts text from a synthesized PDF', async ({ page }) => {
+    await page.goto('/pdf-to-text')
+    await page.locator('input[type="file"]').setInputFiles({ name: 'doc.pdf', mimeType: 'application/pdf', buffer: await makePdfWithText() })
+    await page.getByRole('button', { name: 'Extract text' }).click()
+    await expect(page.getByLabel('Extracted text')).toContainText('Hello wave eight')
+    await expect(page.locator('[data-result]')).toContainText('1 page extracted')
+  })
+
+  test('qr-scan idles with local-decoding copy', async ({ page }) => {
+    await page.goto('/qr-scan')
+    await expect(page.locator('[data-result]')).toContainText(/images never leave your device|does not support QR scanning yet/)
+  })
+
+  test('image-to-ascii turns a pixel into text art', async ({ page }) => {
+    await page.goto('/image-to-ascii')
+    await page.locator('input[type="file"]').setInputFiles({ name: 'photo.png', mimeType: 'image/png', buffer: Buffer.from(PIXEL_PNG_BASE64, 'base64') })
+    await page.getByRole('button', { name: 'Generate' }).click()
+    await expect(page.getByRole('textbox', { name: 'ASCII art' })).not.toHaveValue('')
+    await expect(page.locator('[data-result]')).toContainText('character grid')
+  })
+
+  test('image-split slices a grid of tiles', async ({ page }) => {
+    await page.goto('/image-split')
+    await page.locator('input[type="file"]').setInputFiles({ name: 'photo.png', mimeType: 'image/png', buffer: Buffer.from(PIXEL_PNG_BASE64, 'base64') })
+    await page.getByRole('button', { name: 'Split image' }).click()
+    await expect(page.getByRole('button', { name: 'Download image-split-r1-c1.png' })).toBeVisible()
+    await expect(page.locator('[data-result]')).toContainText('→ 9 tiles of')
+  })
+
+  test('placeholder-generator previews and downloads', async ({ page }) => {
+    await page.goto('/placeholder-generator')
+    await expect(page.getByAltText('Placeholder preview')).toBeVisible()
+    await page.getByRole('button', { name: 'Download placeholder' }).click()
+    await expect(page.locator('[data-result]')).toContainText('Saved — placeholder-600x400.png')
+  })
+
+  test('image-watermark stamps text on a photo', async ({ page }) => {
+    await page.goto('/image-watermark')
+    await page.locator('input[type="file"]').setInputFiles({ name: 'photo.png', mimeType: 'image/png', buffer: Buffer.from(PIXEL_PNG_BASE64, 'base64') })
+    await page.getByLabel('Watermark text').fill('CONFIDENTIAL')
+    await expect(page.getByLabel('Watermark preview')).toBeVisible()
+    await page.getByRole('button', { name: 'Apply watermark' }).click()
+    await expect(page.locator('[data-result]')).toContainText('Saved — photo-watermarked.png')
+  })
+
+  test('pdf-page-size identifies A4 portrait', async ({ page }) => {
+    await page.goto('/pdf-page-size')
+    await page.locator('input[type="file"]').setInputFiles({ name: 'doc.pdf', mimeType: 'application/pdf', buffer: await makePdfWithText() })
+    await page.getByRole('button', { name: 'Analyze' }).click()
+    await expect(page.locator('[data-result]')).toContainText('Most common size: A4')
   })
 })
