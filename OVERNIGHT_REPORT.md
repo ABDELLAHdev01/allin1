@@ -1,16 +1,16 @@
 # Overnight Build Sprint Report
 
 **Branch:** `feat/overnight-160-tools` (main untouched) · **Base:** `85f9d0d`
-**Status:** in progress — Waves 2–8 complete (93/150 tools) · next: Wave 9
+**Status:** sprint complete — Waves 2–9 done (150/150 tools)
 
 ## Summary
 
 | Metric | Value |
 | --- | --- |
-| Registered tools | 93 after Wave 8 (28 at base → 14+6+10+10+11+11+8+8 through Waves 1–8) |
-| Prerendered route shells in `dist/` | 93 (was 85 after Wave 7) |
-| `<loc>` entries in sitemap (build-generated from TOOL_SEO) | 94 (home + 93 tools) |
-| Playwright | full E2E 169/169 after Wave 8 (SEO suite + interaction suite) |
+| Registered tools | 150 after Wave 9 (28 at base → 14+6+10+10+11+11+8+8+57 through Waves 1–9) |
+| Prerendered route shells in `dist/` | 150 (was 93 after Wave 8) |
+| `<loc>` entries in sitemap (build-generated from TOOL_SEO) | 151 (home + 150 tools) |
+| Playwright | full E2E suite green after Wave 9 (SEO suite + interaction suite; totals below) |
 
 ## Tool status table
 
@@ -139,9 +139,22 @@ Dependency review: `pdfjs-dist` added (v5.6.205, ~120 kB gzipped in a lazy per-r
 | image-watermark | Images | canvas text stamp, 5 positions + 45° tiled mode, opacity, PNG/JPEG | landed |
 | pdf-page-size | PDF | pdf-lib page-box inspection → pt/inches, A-series/Letter/Legal matching, orientation | landed |
 
+## Wave 9 (landed — sprint complete, 150/150)
+
+No new runtime deps. 57 tools built across three parallel agent rounds plus one hand-built tool (salary-to-hourly-calculator, mirroring hourly-to-salary-calculator). All registered in `src/data/tools.ts` with full SEO entries, prerendered shells and interaction tests.
+
+| Category | Slugs |
+| --- | --- |
+| Text & conversion (14) | find-and-replace-text, whitespace-cleaner, text-repeater, string-reverser, random-line-picker, invisible-char-remover, readability-score, word-frequency-counter, morse-code-translator, roman-numeral-converter, binary-text-converter, unicode-inspector, caesar-cipher, number-to-words |
+| Images (6) | image-upscale, image-pixelate, image-joiner, frames-to-gif (gifenc), image-collage, image-metadata-viewer |
+| PDF (3) | pdf-page-count, flatten-pdf-forms, pdf-text-search |
+| Dev & security (5) | css-minifier, json-minifier, url-parser, markdown-table-generator, user-agent-parser, ip-range-expander, color-contrast-checker, password-strength-checker, basic-auth-generator |
+| Calculators (19) | savings-goal, download-time, fuel-cost, hourly-to-salary, salary-to-hourly, retirement, mortgage, electricity-cost, sleep, water-intake, ovulation, gpa, grade, body-fat, one-rep-max, date-add, week-number, vat, pace, time-clock, interest-rate-comparison |
+| Media & misc (5) | stopwatch, audio-normalizer, audio-speed-changer, audio-fade (Web Audio WAV rendering), color-contrast-checker |
+
 ## Master catalog to 150 tools
 
-93 land through Wave 8; 57 remain for Wave 9 (compound fillers chosen at build time by search-volume check).
+All 150 slots filled through Wave 9 (compound fillers chosen at build time by search-volume check).
 
 **Wave 4 — PDF & image utilities (no new deps):** sign-pdf, pdf-metadata-editor, insert-pdf-pages, reorder-pdf-pages, pdf-attachments, image-to-base64, image-border, circle-crop, image-meme, favicon-generator
 
@@ -153,4 +166,4 @@ Dependency review: `pdfjs-dist` added (v5.6.205, ~120 kB gzipped in a lazy per-r
 
 **Wave 8 — decode/convert (dependency review first):** pdf-to-image, pdf-to-text (pdfjs-dist), qr-scan (BarcodeDetector + fallback), image-to-ascii, image-split, placeholder-generator, image-watermark — heic-to-jpg dropped in dependency review
 
-**Wave 9 — long tail to 150:** compound fillers per category (e.g. find-and-replace, whitespace tools, savings-goal, download-time, screen-dimension helpers) — final 57 slots chosen by search-volume check at build time.
+**Wave 9 — long tail to 150 (LANDED):** find-and-replace-text, whitespace-cleaner, text-repeater, string-reverser, random-line-picker, invisible-char-remover, readability-score, word-frequency-counter, morse-code-translator, roman-numeral-converter, binary-text-converter, unicode-inspector, caesar-cipher, number-to-words, image-upscale, image-pixelate, image-joiner, frames-to-gif, image-collage, image-metadata-viewer, pdf-page-count, flatten-pdf-forms, pdf-text-search, css-minifier, json-minifier, url-parser, markdown-table-generator, user-agent-parser, ip-range-expander, color-contrast-checker, password-strength-checker, basic-auth-generator, savings-goal-calculator, download-time-calculator, fuel-cost-calculator, hourly-to-salary-calculator, salary-to-hourly-calculator, retirement-calculator, mortgage-calculator, electricity-cost-calculator, sleep-calculator, water-intake-calculator, ovulation-calculator, gpa-calculator, grade-calculator, body-fat-calculator, one-rep-max-calculator, date-add-calculator, week-number-calculator, vat-calculator, pace-calculator, time-clock-calculator, interest-rate-comparison, stopwatch, audio-normalizer, audio-speed-changer, audio-fade

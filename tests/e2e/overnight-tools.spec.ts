@@ -27,6 +27,8 @@ interface CalcCheck {
   slug: string
   fields: Array<{ label: string; value: string }>
   expect: string
+  /** Use exact label matching — needed when the label is a substring of another field. */
+  exact?: boolean
 }
 
 interface TextCheck {
@@ -36,6 +38,8 @@ interface TextCheck {
   expect: string
   inputLabel?: string
   button?: string
+  /** Use exact label matching — needed when the label is a substring of another field. */
+  exact?: boolean
 }
 
 interface ButtonCheck {
@@ -73,6 +77,28 @@ const CHECKS: InteractionCheck[] = [
   { kind: 'calc', slug: 'compound-interest-calculator', fields: [{ label: 'Principal', value: '10000' }, { label: 'Monthly contribution', value: '100' }, { label: 'Annual rate (%)', value: '5' }, { label: 'Years', value: '10' }], expect: '$31,998.32' },
   { kind: 'calc', slug: 'due-date-calculator', fields: [{ label: 'First day of last period', value: '2025-06-01' }], expect: '2026-03-08' },
   { kind: 'calc', slug: 'aspect-ratio-calculator', fields: [{ label: 'Width', value: '1920' }, { label: 'Height', value: '1080' }], expect: '16:9' },
+  // Wave 9 — text & utilities
+  { kind: 'text', slug: 'morse-code-translator', input: 'sos', expect: '... --- ...' },
+  { kind: 'text', slug: 'caesar-cipher', input: 'Hello, World!', expect: 'Khoor, Zruog!' },
+  { kind: 'text', slug: 'roman-numeral-converter', inputLabel: 'Number', input: '2024', expect: 'MMXXIV' },
+  { kind: 'text', slug: 'binary-text-converter', input: 'Hi', expect: '01001000 01101001' },
+  { kind: 'text', slug: 'string-reverser', input: 'abcdef', expect: 'fedcba' },
+  { kind: 'calc', slug: 'unicode-inspector', fields: [{ label: 'Your text', value: 'A' }], expect: '1 code point' },
+  { kind: 'calc', slug: 'readability-score', fields: [{ label: 'Your text', value: 'Hi there friend. This is some text to read.' }], expect: 'Flesch reading ease' },
+  // Wave 9 — calculators
+  { kind: 'calc', slug: 'savings-goal-calculator', fields: [{ label: 'Goal amount', value: '25000' }, { label: 'Current savings', value: '5000' }, { label: 'Monthly contribution', value: '500' }, { label: 'Annual rate (%)', value: '4' }], expect: 'Time to goal:' },
+  { kind: 'calc', slug: 'download-time-calculator', fields: [{ label: 'File size', value: '800' }, { label: 'Connection speed', value: '100' }], expect: 'Exact: 64.00 seconds' },
+  { kind: 'calc', slug: 'mortgage-calculator', fields: [{ label: 'Home price', value: '400000' }, { label: 'Down payment', value: '80000' }, { label: 'Annual interest rate (%)', value: '6' }, { label: 'Term (years)', value: '30' }], expect: 'Monthly payment: $1,918.56' },
+  { kind: 'calc', slug: 'grade-calculator', fields: [{ label: 'Current grade (%)', value: '78' }, { label: 'Final-exam weight (%)', value: '40' }, { label: 'Desired overall grade (%)', value: '85' }], expect: 'Required final exam score: 95.5%' },
+  { kind: 'calc', slug: 'hourly-to-salary-calculator', fields: [{ label: 'Hourly rate', value: '25' }, { label: 'Hours per week', value: '40' }, { label: 'Weeks per year', value: '52' }], expect: '52,000' },
+  { kind: 'calc', slug: 'salary-to-hourly-calculator', fields: [{ label: 'Annual salary', value: '52000' }, { label: 'Hours per week', value: '40' }, { label: 'Weeks per year', value: '52' }], expect: '25.00' },
+  { kind: 'calc', slug: 'retirement-calculator', fields: [{ label: 'Current age', value: '30' }, { label: 'Retirement age', value: '65' }, { label: 'Current savings', value: '50000' }, { label: 'Monthly contribution', value: '500' }, { label: 'Expected annual return (%)', value: '6' }], expect: 'Projected pot at age 65:' },
+  { kind: 'calc', slug: 'electricity-cost-calculator', fields: [{ label: 'Device watts', value: '1500' }, { label: 'Hours per day', value: '3' }, { label: 'Days per month', value: '30' }, { label: 'Price per kWh', value: '0.20' }], expect: 'Monthly cost: $27.00' },
+  { kind: 'calc', slug: 'vat-calculator', fields: [{ label: 'Amount', value: '1000' }, { label: 'VAT rate (%)', value: '20' }], expect: '1,200.00' },
+  { kind: 'calc', slug: 'week-number-calculator', fields: [{ label: 'Date', value: '2026-01-01' }], expect: 'W 01' },
+  { kind: 'calc', slug: 'body-fat-calculator', fields: [{ label: 'Height (cm)', value: '180' }, { label: 'Neck (cm)', value: '38' }, { label: 'Waist (cm)', value: '85' }], expect: 'Body fat:' },
+  { kind: 'calc', slug: 'ovulation-calculator', fields: [{ label: 'First day of last period', value: '2026-01-01' }], expect: 'Next ovulation: about' },
+  { kind: 'calc', slug: 'water-intake-calculator', fields: [{ label: 'Weight (kg)', value: '70' }], expect: 'Recommended:' },
 ]
 
 function runCheck(check: InteractionCheck): void {
@@ -80,11 +106,11 @@ function runCheck(check: InteractionCheck): void {
     await page.goto(`/${check.slug}`)
     if (check.kind === 'calc') {
       for (const field of check.fields) {
-        await page.getByLabel(field.label).fill(field.value)
+        await page.getByLabel(field.label, { exact: check.exact === true }).fill(field.value)
       }
       await expect(page.locator('[data-result]')).toContainText(check.expect)
     } else if (check.kind === 'text') {
-      await page.getByLabel(check.inputLabel ?? 'Your text').fill(check.input)
+      await page.getByLabel(check.inputLabel ?? 'Your text', { exact: check.exact === true }).fill(check.input)
       if (check.button) await page.getByRole('button', { name: check.button }).click()
       await expect.poll(async () => page.locator('[data-text-output]').inputValue(), { timeout: 10_000 }).toContain(check.expect)
     } else {
@@ -101,6 +127,17 @@ test.describe('overnight interaction harness', () => {
     expect(Array.isArray(CHECKS)).toBe(true)
   })
 })
+
+/** Synthesized single-page PDF containing one AcroForm text field, for the wave-9 flatten tool. */
+async function makePdfWithFormField(): Promise<Buffer> {
+  const doc = await PDFDocument.create()
+  const page = doc.addPage([595.28, 841.89])
+  const form = doc.getForm()
+  const field = form.createTextField('customer')
+  field.setText('Ada Lovelace')
+  field.addToPage(page)
+  return Buffer.from(await doc.save())
+}
 
 test.describe('overnight bespoke interactions', () => {
   test('word-counter counts words and characters live', async ({ page }) => {
@@ -456,5 +493,228 @@ test.describe('overnight bespoke interactions', () => {
     await page.locator('input[type="file"]').setInputFiles({ name: 'doc.pdf', mimeType: 'application/pdf', buffer: await makePdfWithText() })
     await page.getByRole('button', { name: 'Analyze' }).click()
     await expect(page.locator('[data-result]')).toContainText('Most common size: A4')
+  })
+
+  // Wave 9 bespoke interactions
+  test('find-and-replace counts replacements', async ({ page }) => {
+    await page.goto('/find-and-replace-text')
+    await page.getByLabel('Your text').fill('one two one')
+    await page.getByLabel('Find').fill('one')
+    await page.getByLabel('Replace with').fill('six')
+    await expect(page.locator('[data-text-output]')).toHaveValue('six two six')
+    await expect(page.locator('[data-result]')).toContainText('Replaced 2 occurrences.')
+  })
+
+  test('text-repeater repeats with newlines', async ({ page }) => {
+    await page.goto('/text-repeater')
+    await page.getByLabel('Text to repeat').fill('go')
+    await page.getByLabel('Repeat count').fill('3')
+    await expect(page.locator('[data-text-output]')).toHaveValue('go\ngo\ngo')
+  })
+
+  test('random-line-picker draws without repeats', async ({ page }) => {
+    await page.goto('/random-line-picker')
+    await page.getByLabel('Your list').fill('alpha\nbeta\ngamma')
+    await page.getByLabel('How many lines to pick').fill('3')
+    await page.getByRole('button', { name: 'Pick lines' }).click()
+    await expect(page.locator('[data-text-output]')).toHaveValue(/alpha|beta|gamma/)
+  })
+
+  test('invisible-char-remover strips zero-width characters', async ({ page }) => {
+    await page.goto('/invisible-char-remover')
+    await page.getByLabel('Your text').fill('a\u200Bb c')
+    await expect(page.locator('[data-text-output]')).toHaveValue('ab c')
+  })
+
+  test('word-frequency-counter ranks repeated words', async ({ page }) => {
+    await page.goto('/word-frequency-counter')
+    await page.getByLabel('Your text').fill('apple banana apple cherry apple')
+    await expect(page.locator('[data-result]')).toContainText('3 unique')
+    await expect(page.locator('table')).toContainText('apple')
+  })
+
+  test('morse decoder reads dashes back to text', async ({ page }) => {
+    await page.goto('/morse-code-translator')
+    await page.getByLabel('Direction').getByRole('radio', { name: 'Morse to Text' }).click()
+    await page.getByLabel('Morse code input').fill('... --- ...')
+    await expect(page.locator('[data-text-output]')).toHaveValue('sos')
+  })
+
+  test('roman numeral decoder reads MMXXIV back to 2024', async ({ page }) => {
+    await page.goto('/roman-numeral-converter')
+    await page.getByLabel('Direction').getByRole('radio', { name: 'Roman to Number' }).click()
+    await page.getByLabel('Roman numeral').fill('MMXXIV')
+    await expect(page.locator('[data-text-output]')).toHaveValue('2024')
+  })
+
+  test('whitespace-cleaner collapses after toggling the option', async ({ page }) => {
+    await page.goto('/whitespace-cleaner')
+    await page.getByLabel('Your text').fill('a   b\t\tc')
+    await page.getByLabel('Collapse spaces and tabs').check()
+    await expect(page.locator('[data-text-output]')).toHaveValue('a b c')
+  })
+
+  test('password-strength-checker rates a weak password', async ({ page }) => {
+    await page.goto('/password-strength-checker')
+    await page.getByLabel('Password to check').fill('abc')
+    await expect(page.locator('[data-result]')).toContainText('Very weak')
+  })
+
+  test('color-contrast-checker shows a ratio with WCAG badges', async ({ page }) => {
+    await page.goto('/color-contrast-checker')
+    await expect(page.getByText('WCAG contrast ratio', { exact: true })).toBeVisible()
+    await expect(page.locator('[data-result]')).toContainText(':1')
+  })
+
+  test('gpa-calculator weights credits and grades', async ({ page }) => {
+    await page.goto('/gpa-calculator')
+    await page.getByRole('button', { name: 'Add course' }).click()
+    await page.getByLabel('Course 1 grade').selectOption({ label: 'A' })
+    await page.getByLabel('Course 1 credits').fill('3')
+    await page.getByLabel('Course 2 grade').selectOption({ label: 'B+' })
+    await page.getByLabel('Course 2 credits').fill('4')
+    await page.getByLabel('Course 3 grade').selectOption({ label: 'A-' })
+    await page.getByLabel('Course 3 credits').fill('3')
+    await expect(page.locator('[data-result]')).toContainText('GPA: 3.63')
+  })
+
+  test('one-rep-max-calculator estimates Epley and Brzycki', async ({ page }) => {
+    await page.goto('/one-rep-max-calculator')
+    await page.getByLabel('Weight lifted (kg)').fill('100')
+    await page.getByLabel('Reps performed').fill('5')
+    await expect(page.locator('[data-result]')).toContainText('(Epley)')
+  })
+
+  test('date-add-calculator clamps months onto the calendar', async ({ page }) => {
+    await page.goto('/date-add-calculator')
+    await page.getByLabel('Start date').fill('2026-01-15')
+    await page.getByLabel('Amount').fill('3')
+    await page.getByLabel('Unit').getByRole('radio', { name: 'Months' }).click()
+    await expect(page.locator('[data-result]')).toContainText('April 15, 2026')
+  })
+
+  test('time-clock-calculator totals a shift with a break', async ({ page }) => {
+    await page.goto('/time-clock-calculator')
+    await page.getByRole('button', { name: 'Remove row 2' }).click()
+    await page.getByLabel('Row 1 time in').fill('09:00')
+    await page.getByLabel('Row 1 time out').fill('17:00')
+    await page.getByLabel('Row 1 break minutes').fill('30')
+    await expect(page.locator('[data-result]')).toContainText('7.50 hours')
+  })
+
+  test('interest-rate-comparison highlights the cheaper offer', async ({ page }) => {
+    await page.goto('/interest-rate-comparison')
+    await page.getByLabel('Offer A amount').fill('200000')
+    await page.getByLabel('Offer A rate (%)').fill('5')
+    await page.getByLabel('Offer A term (years)').fill('30')
+    await page.getByLabel('Offer B amount').fill('200000')
+    await page.getByLabel('Offer B rate (%)').fill('5.4')
+    await page.getByLabel('Offer B term (years)').fill('30')
+    await expect(page.locator('[data-result]')).toContainText('Offer A is cheaper')
+  })
+
+  test('stopwatch runs, laps and resets', async ({ page }) => {
+    await page.goto('/stopwatch')
+    await page.getByRole('button', { name: 'Start' }).click()
+    await expect(page.getByRole('button', { name: 'Stop' })).toBeVisible()
+    await page.getByRole('button', { name: 'Lap' }).click()
+    await expect(page.getByText('Lap 1')).toBeVisible()
+    await page.getByRole('button', { name: 'Stop' }).click()
+    await page.getByRole('button', { name: 'Reset' }).click()
+  })
+
+  test('image-upscale enlarges and saves a 2x copy', async ({ page }) => {
+    await page.goto('/image-upscale')
+    await page.locator('input[type="file"]').setInputFiles({ name: 'photo.png', mimeType: 'image/png', buffer: Buffer.from(PIXEL_PNG_BASE64, 'base64') })
+    await page.getByRole('button', { name: 'Upscale image' }).click()
+    await expect(page.locator('[data-result]')).toContainText('Saved — photo-upscaled-2x.png')
+  })
+
+  test('image-pixelate mosaics and downloads a PNG', async ({ page }) => {
+    await page.goto('/image-pixelate')
+    await page.locator('input[type="file"]').setInputFiles({ name: 'photo.png', mimeType: 'image/png', buffer: Buffer.from(PIXEL_PNG_BASE64, 'base64') })
+    await page.getByRole('button', { name: 'Download PNG' }).click()
+    await expect(page.locator('[data-result]')).toContainText('Saved —')
+  })
+
+  test('image-joiner stitches two images horizontally', async ({ page }) => {
+    await page.goto('/image-joiner')
+    const file = { name: 'photo.png', mimeType: 'image/png', buffer: Buffer.from(PIXEL_PNG_BASE64, 'base64') }
+    await page.locator('input[type="file"]').setInputFiles([file, file])
+    await page.getByRole('button', { name: 'Join images' }).click()
+    await expect(page.locator('[data-result]')).toContainText('Saved —')
+  })
+
+  test('image-collage lays out a grid and saves', async ({ page }) => {
+    await page.goto('/image-collage')
+    const file = { name: 'photo.png', mimeType: 'image/png', buffer: Buffer.from(PIXEL_PNG_BASE64, 'base64') }
+    await page.locator('input[type="file"]').setInputFiles([file, file])
+    await page.getByRole('button', { name: 'Create collage' }).click()
+    await expect(page.locator('[data-result]')).toContainText('Saved —')
+  })
+
+  test('frames-to-gif encodes two frames into an animation', async ({ page }) => {
+    await page.goto('/frames-to-gif')
+    const file = { name: 'photo.png', mimeType: 'image/png', buffer: Buffer.from(PIXEL_PNG_BASE64, 'base64') }
+    await page.locator('input[type="file"]').setInputFiles([file, file])
+    await page.getByRole('button', { name: 'Create GIF' }).click()
+    await expect(page.locator('[data-result]')).toContainText('GIF ready — photo-animation.gif')
+  })
+
+  test('image-metadata-viewer reads PNG chunks', async ({ page }) => {
+    await page.goto('/image-metadata-viewer')
+    await page.locator('input[type="file"]').setInputFiles({ name: 'pixel.png', mimeType: 'image/png', buffer: Buffer.from(PIXEL_PNG_BASE64, 'base64') })
+    await page.getByRole('button', { name: 'Inspect' }).click()
+    await expect(page.getByText('PNG (IHDR')).toBeVisible()
+  })
+
+  test('pdf-page-count counts a one-page PDF', async ({ page }) => {
+    await page.goto('/pdf-page-count')
+    await page.locator('input[type="file"]').setInputFiles({ name: 'doc.pdf', mimeType: 'application/pdf', buffer: await makePdfWithText() })
+    await page.getByRole('button', { name: 'Count pages' }).click()
+    await expect(page.locator('[data-result]')).toContainText('1 page in doc.pdf')
+  })
+
+  test('flatten-pdf-forms bakes an AcroForm field', async ({ page }) => {
+    await page.goto('/flatten-pdf-forms')
+    await page.locator('input[type="file"]').setInputFiles({ name: 'form.pdf', mimeType: 'application/pdf', buffer: await makePdfWithFormField() })
+    await page.getByRole('button', { name: 'Flatten and download' }).click()
+    await expect(page.locator('[data-result]')).toContainText('Flattened 1 form field across 1 page')
+  })
+
+  test('pdf-text-search finds a term across pages', async ({ page }) => {
+    await page.goto('/pdf-text-search')
+    await page.locator('input[type="file"]').setInputFiles({ name: 'doc.pdf', mimeType: 'application/pdf', buffer: await makePdfWithText() })
+    await page.getByLabel('Search terms').fill('wave')
+    await page.getByRole('button', { name: 'Search PDF' }).click()
+    await expect(page.locator('[data-result]')).toContainText('1 match for')
+  })
+
+  test('number-to-words spells out integers and decimals', async ({ page }) => {
+    await page.goto('/number-to-words')
+    await page.getByPlaceholder('e.g. -1234 or 3.14').fill('42')
+    await expect(page.locator('[data-text-output]')).toHaveValue('forty-two')
+  })
+
+  test('pace-calculator derives pace from a 50-minute 10k', async ({ page }) => {
+    await page.goto('/pace-calculator')
+    await page.getByPlaceholder('10', { exact: true }).fill('10')
+    await page.getByPlaceholder('50', { exact: true }).fill('50')
+    await expect(page.locator('[data-result]')).toContainText('Pace per km: 5:00')
+  })
+
+  test('fuel-cost-calculator prices a 500 km trip', async ({ page }) => {
+    await page.goto('/fuel-cost-calculator')
+    await page.getByPlaceholder('500').fill('500')
+    await page.getByPlaceholder('7.5').fill('8')
+    await page.getByPlaceholder('1.75').fill('1.80')
+    await expect(page.locator('[data-result]')).toContainText('Fuel needed:')
+  })
+
+  test('audio tools show their idle privacy copy', async ({ page }) => {
+    for (const slug of ['audio-normalizer', 'audio-speed-changer', 'audio-fade']) {
+      await page.goto(`/${slug}`)
+      await expect(page.locator('[data-result]')).toContainText('never leaves your')
+    }
   })
 })

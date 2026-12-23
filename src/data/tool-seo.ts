@@ -1872,4 +1872,1087 @@ export const TOOL_SEO: Record<string, ToolSeoEntry> = {
       },
     ],
   },
+  'find-and-replace-text': {
+    title: 'Find and Replace Text Online — Case & Whole Word Options',
+    description: 'Find and replace text online with case-sensitivity and whole-word matching. See replacement counts instantly — everything runs in your browser.',
+    intro: 'Paste text, set what to find and replace with, and toggle case or whole-word matching — replacements are counted live, entirely in your browser.',
+    faqs: [
+      {
+        question: 'Is my text uploaded anywhere?',
+        answer: 'No — find and replace runs in your browser with JavaScript. Your text never leaves your device.',
+      },
+      {
+        question: 'Can I match whole words only?',
+        answer: 'Yes — toggle Whole words only so "cat" no longer matches inside "catalog", and optionally pin the search to exact letter case.',
+      },
+      {
+        question: 'How large can the text be?',
+        answer: 'Hundreds of thousands of characters are fine — the transformation is a single fast pass rendered live as you type.',
+      },
+    ],
+  },
+  'whitespace-cleaner': {
+    title: 'Whitespace Cleaner — Collapse Spaces, Tabs & Empty Lines',
+    description: 'Clean messy whitespace online: collapse double spaces, trim line ends, remove empty lines and normalize newlines. Private, in-browser text cleanup.',
+    intro: 'Paste text and strip the mess — collapse repeated spaces and tabs, trim line ends, drop empty lines and normalize newlines, all locally in your browser.',
+    faqs: [
+      {
+        question: 'What does each option do?',
+        answer: 'Collapse merges runs of spaces and tabs into one space, trim removes leading/trailing whitespace per line, remove empties deletes blank lines, and normalize converts line endings to one style.',
+      },
+      {
+        question: 'Does it change my words?',
+        answer: 'Never — only whitespace characters are touched; every visible character stays exactly as you pasted it.',
+      },
+      {
+        question: 'Is the cleanup done on a server?',
+        answer: 'No — it is plain string processing in your browser. The text never leaves your machine.',
+      },
+    ],
+  },
+  'text-repeater': {
+    title: 'Text Repeater — Repeat Words or Lines N Times',
+    description: 'Repeat any text a chosen number of times with newline, space or comma separators. Free online text repeater — runs entirely in your browser.',
+    intro: 'Type the text, set how many times to repeat it and pick a separator — the repeated output is generated live in your browser, nothing is uploaded.',
+    faqs: [
+      {
+        question: 'How many repetitions can I make?',
+        answer: 'Between 1 and 10,000 repeats with a whole-number count — enough for stress tests, formatting and filler content.',
+      },
+      {
+        question: 'Which separators can I choose?',
+        answer: 'Newline (one copy per line), space, or comma — handy for lists, test data and chat pranks.',
+      },
+      {
+        question: 'Does the text leave my device?',
+        answer: 'No — repetition is instant string work in your browser; nothing is sent to any server.',
+      },
+    ],
+  },
+  'string-reverser': {
+    title: 'String Reverser — Reverse Text, Words or Lines Online',
+    description: 'Reverse text online by characters, whole words or line order. Instant string reversal with copy support — runs fully in your browser.',
+    intro: 'Paste text and flip it — reverse the characters, the word order, or the line order. Output updates live and copies in one click.',
+    faqs: [
+      {
+        question: 'What is the difference between the modes?',
+        answer: 'Characters reverses letter by letter ("hello" → "olleh"), Words reverses word order ("hello world" → "world hello"), and Lines flips the order of the lines themselves.',
+      },
+      {
+        question: 'How are emoji handled?',
+        answer: 'Reversal works on JavaScript text units, so complex emoji made of surrogate pairs can render oddly — plain text reverses perfectly.',
+      },
+      {
+        question: 'Is anything uploaded?',
+        answer: 'No — reversal is instant local string processing; your text never leaves the browser.',
+      },
+    ],
+  },
+  'random-line-picker': {
+    title: 'Random Line Picker — Draw Winners From a List Online',
+    description: 'Pick random lines from any list with crypto-grade randomness and no repeats. Free online winner picker — nothing leaves your browser.',
+    intro: 'Paste your list, choose how many lines to draw and pick winners with crypto-random selection — no repeats, no bias, everything runs locally.',
+    faqs: [
+      {
+        question: 'How random is the pick?',
+        answer: 'It uses the Web Crypto API (the same source browsers use for keys) with a partial Fisher–Yates shuffle — far stronger than Math.random giveaways.',
+      },
+      {
+        question: 'Can the same line win twice?',
+        answer: 'No — picks are drawn without repetition, so you get exactly as many unique winners as requested.',
+      },
+      {
+        question: 'What if I ask for more lines than I have?',
+        answer: 'You get a clear alert telling you how many lines are available — nothing is guessed or duplicated.',
+      },
+    ],
+  },
+  'invisible-char-remover': {
+    title: 'Invisible Character Remover — Strip Zero-Width Characters',
+    description: 'Remove zero-width spaces, non-breaking spaces and hidden control characters from text online. See what was hiding — 100% in your browser.',
+    intro: 'Paste text and strip the characters you cannot see — zero-width spaces, BOMs, non-breaking spaces and control characters — with a per-type report of what was found.',
+    faqs: [
+      {
+        question: 'Which characters get removed?',
+        answer: 'Zero-width characters (U+200B, U+200C, U+200D), the BOM (U+FEFF), non-breaking spaces (U+00A0) and invisible control characters — tabs and line breaks survive.',
+      },
+      {
+        question: 'Why would my text contain hidden characters?',
+        answer: 'Copied web text, PDFs and chat apps often smuggle in zero-width or non-breaking characters that break searches, code and databases — this cleans them in one pass.',
+      },
+      {
+        question: 'Do you show what was found?',
+        answer: 'Yes — every removed character type is listed with its Unicode code point and count before cleaning.',
+      },
+    ],
+  },
+  'readability-score': {
+    title: 'Readability Score Checker — Flesch Reading Ease Online',
+    description: 'Check Flesch reading-ease and Flesch-Kincaid grade online with word, sentence and syllable counts. Free readability analysis in your browser.',
+    intro: 'Paste text to see its Flesch reading-ease score, grade level and word, sentence and syllable counts — pure math computed locally in your browser.',
+    faqs: [
+      {
+        question: 'What do the scores mean?',
+        answer: 'Flesch reading ease runs from 0 (very difficult) to 100 (very easy); the Flesch–Kincaid grade translates that into a US school-grade level.',
+      },
+      {
+        question: 'How are syllables counted?',
+        answer: 'By a standard heuristic syllable estimator — good enough for comparing drafts, not a linguistic survey.',
+      },
+      {
+        question: 'Is my text stored or uploaded?',
+        answer: 'No — scoring happens entirely in your browser and the text never leaves your device.',
+      },
+    ],
+  },
+  'word-frequency-counter': {
+    title: 'Word Frequency Counter — Top Words in Your Text Online',
+    description: 'Count word frequencies online with a stop-word filter and percentage shares. Find overused words instantly — analysis stays in your browser.',
+    intro: 'Paste text to rank words by count and share — optionally skip common stop words to surface what your writing really repeats, all locally.',
+    faqs: [
+      {
+        question: 'Which words count as stop words?',
+        answer: 'A built-in list of very common English words (the, and, of…) can be excluded with one toggle so meaningful words rise to the top.',
+      },
+      {
+        question: 'How are words tokenized?',
+        answer: 'Case-insensitive runs of letters and digits count as words; punctuation is dropped, so "bird." and "bird" tally together.',
+      },
+      {
+        question: 'How many words are shown?',
+        answer: 'The top 50 by count, each with its raw count and percentage share of the text.',
+      },
+    ],
+  },
+  'morse-code-translator': {
+    title: 'Morse Code Translator — Text ⇄ Morse Online',
+    description: 'Translate text to Morse code and Morse back to text online. Letters, digits and punctuation with live output — private, in-browser conversion.',
+    intro: 'Type text to get Morse, or paste Morse to decode — bidirectional, letter-accurate and computed entirely in your browser.',
+    faqs: [
+      {
+        question: 'What does the output look like?',
+        answer: 'Letters become dot-dash groups separated by spaces, words are separated by a slash — the standard readable Morse layout.',
+      },
+      {
+        question: 'Which characters are supported?',
+        answer: 'A-Z, 0-9 and common punctuation; unsupported characters are skipped with a clear count so you know nothing was silently mangled.',
+      },
+      {
+        question: 'Can it decode sloppy Morse?',
+        answer: 'Yes — extra spaces around separators are tolerated, and unknown sequences are reported rather than guessed.',
+      },
+    ],
+  },
+  'roman-numeral-converter': {
+    title: 'Roman Numeral Converter — Numbers ⇄ Roman Online',
+    description: 'Convert numbers to Roman numerals and Roman numerals to numbers online, 1–3999. Instant, private conversion in your browser.',
+    intro: 'Convert in both directions — type 2024 to get MMXXIV, or paste a numeral to get the number, with validation for the classical 1–3999 range.',
+    faqs: [
+      {
+        question: 'What range is supported?',
+        answer: 'Classical Roman numerals cover 1 to 3,999 — anything outside, including zero and negatives, gets a clear explanation instead of a fake result.',
+      },
+      {
+        question: 'Does it accept lowercase input?',
+        answer: 'Yes — Roman input is case-insensitive and tolerates spaces, so "mmxxiv" converts just like MMXXIV.',
+      },
+      {
+        question: 'Is the conversion done locally?',
+        answer: 'Yes — pure arithmetic in your browser; nothing is uploaded or logged.',
+      },
+    ],
+  },
+  'binary-text-converter': {
+    title: 'Text to Binary Converter — Binary ⇄ Text Online',
+    description: 'Convert text to 8-bit binary and binary back to text online. Instant, byte-accurate UTF-8 conversion — everything stays in your browser.',
+    intro: 'Type text to see its 8-bit binary bytes, or paste spaced binary to decode it back — bidirectional, validated and fully local.',
+    faqs: [
+      {
+        question: 'Which encoding is used?',
+        answer: 'UTF-8 — ASCII characters map to one byte, while emoji and accented letters use their proper multi-byte sequences decoded back losslessly.',
+      },
+      {
+        question: 'Can I paste binary without spaces?',
+        answer: 'Grouped bytes with spaces decode reliably; unpadded runs are rejected with a hint so partial bytes never produce garbage characters.',
+      },
+      {
+        question: 'Does anything leave my browser?',
+        answer: 'No — conversion is instant local string work, your text never touches a server.',
+      },
+    ],
+  },
+  'unicode-inspector': {
+    title: 'Unicode Inspector — Character & Code Point Table Online',
+    description: 'Inspect any text character by character: code points, categories and surrogate-pair notes. Free online Unicode tool — nothing is uploaded.',
+    intro: 'Paste text to see every character with its U+ code point and class — spot hidden characters, emoji surrogate pairs and odd symbols instantly.',
+    faqs: [
+      {
+        question: 'What information do I get?',
+        answer: 'A per-character table of code points (U+XXXX) and categories (letter, digit, space, punctuation, emoji), plus totals in code points versus UTF-16 units.',
+      },
+      {
+        question: 'Why do emoji show two code points?',
+        answer: 'Emoji and rare symbols use surrogate pairs in UTF-16 — the inspector flags them so counts make sense.',
+      },
+      {
+        question: 'How much text can I inspect?',
+        answer: 'Long pastes are analyzed fully but the table renders the first 2,000 code points with a visible note — enough to find the culprit character.',
+      },
+    ],
+  },
+  'caesar-cipher': {
+    title: 'Caesar Cipher Encoder & Decoder — Shift Text Online',
+    description: 'Encode and decode Caesar cipher shifts online with a brute-force view of all 25 rotations. Case-preserving, instant and fully in your browser.',
+    intro: 'Shift letters by 0–25 to encode or decode while case and punctuation stay put — plus a panel showing all 25 shifts at once for quick cracking.',
+    faqs: [
+      {
+        question: 'What is a Caesar cipher?',
+        answer: 'The classic rotation cipher: every letter moves N places down the alphabet and wraps around — shift 3 turns "hello" into "khoor".',
+      },
+      {
+        question: 'Can I decode without knowing the shift?',
+        answer: 'Yes — the show-all-shifts panel lists all 25 rotations so you can eyeball which one reads as English.',
+      },
+      {
+        question: 'Is it secure for secrets?',
+        answer: 'No — it is a 2,000-year-old puzzle cipher, great for learning and games, not for protecting anything real.',
+      },
+    ],
+  },
+  'number-to-words': {
+    title: 'Number to Words Converter — Spell Numbers in English',
+    description: 'Convert numbers to English words online, from minus ten quadrillion to decimals. Free number-to-words converter — computed locally, nothing uploaded.',
+    intro: 'Type a number and read it out in English words — short scale for big values, decimals spelled digit-group style, validated live in your browser.',
+    faqs: [
+      {
+        question: 'How large a number is supported?',
+        answer: 'Whole numbers from −10¹⁵ to 10¹⁵ (short scale — up to the quadrillions) plus decimal readings like 3.14 → "three point one four".',
+      },
+      {
+        question: 'Is the hyphenation correct?',
+        answer: 'Yes — compounds like "twenty-one" and "forty-two" hyphenate the way style guides expect, with "and"-free short-scale grouping.',
+      },
+      {
+        question: 'Where is this useful?',
+        answer: 'Cheques, invoices, legal amounts and teaching place value — anywhere a number must be written out unambiguously.',
+      },
+    ],
+  },
+  'image-upscale': {
+    title: 'Image Upscaler Online — Enlarge 2x, 3x & 4x Without Upload',
+    description: 'Upscale images 2x, 3x or 4x online with high-quality smoothing. Enlarge photos and screenshots for free — processed in your browser, never uploaded.',
+    intro: 'Drop an image, pick 2x–4x and download a bigger version — upscaling happens stepwise with high-quality smoothing right in your browser.',
+    faqs: [
+      {
+        question: 'How does the upscaling work?',
+        answer: 'The image is enlarged in doubling steps with high-quality canvas smoothing, which keeps edges cleaner than one naive jump to the target size.',
+      },
+      {
+        question: 'Will it add real detail?',
+        answer: 'No tool can invent true detail — this produces smooth, sharp enlargements ideal for prints and slideshows; AI-style inventing is out of scope by design.',
+      },
+      {
+        question: 'Is my image uploaded?',
+        answer: 'Never — resizing happens on a canvas in your browser and the result downloads straight from your device.',
+      },
+    ],
+  },
+  'image-pixelate': {
+    title: 'Image Pixelator — Pixelate Photos Online Free',
+    description: 'Pixelate any image online with 4–32px block sizes for retro or censor effects. Free canvas-based pixelation — your photo never leaves your device.',
+    intro: 'Drop a photo, choose a block size from 4 to 32 pixels and preview the mosaic live — download the pixelated PNG without uploading anything.',
+    faqs: [
+      {
+        question: 'How does pixelation work?',
+        answer: 'The image is drawn tiny and scaled back up with smoothing disabled, producing crisp square blocks — the classic 8-bit mosaic.',
+      },
+      {
+        question: 'Which block size should I pick?',
+        answer: '4px for subtle texture, 8–16px for the classic retro look, 32px for heavy censoring — the live preview shows the effect instantly.',
+      },
+      {
+        question: 'Is the image uploaded anywhere?',
+        answer: 'No — pixelation is pure canvas math in your browser; files never leave your device.',
+      },
+    ],
+  },
+  'image-joiner': {
+    title: 'Image Joiner — Combine Images Side by Side Online',
+    description: 'Join multiple images side by side or stacked vertically with gaps and a background color. Free online image combiner — 100% in your browser.',
+    intro: 'Drop two or more images, order them, choose horizontal or vertical with an optional gap and background color, then download the joined canvas.',
+    faqs: [
+      {
+        question: 'Can I reorder the images?',
+        answer: 'Yes — each row has move up/down and remove buttons, so the layout is exactly the order you arrange.',
+      },
+      {
+        question: 'How are different sizes handled?',
+        answer: 'Rows or columns align to the tallest or widest image, and the chosen background color fills the leftover space.',
+      },
+      {
+        question: 'Which formats can I save as?',
+        answer: 'PNG for lossless output or JPEG for smaller files — rendered locally on canvas, nothing is uploaded.',
+      },
+    ],
+  },
+  'frames-to-gif': {
+    title: 'Frames to GIF — Make an Animated GIF From Images',
+    description: 'Turn images into an animated GIF online with frame-rate control. Free GIF maker from frames — encoding happens in your browser, no upload.',
+    intro: 'Drop images as frames, set the frame rate or per-frame duration, and encode an animated GIF right in your browser — nothing is uploaded.',
+    faqs: [
+      {
+        question: 'How many frames can I use?',
+        answer: 'Up to 100 frames per GIF, encoded locally with a perceptual palette so colors stay faithful.',
+      },
+      {
+        question: 'How is timing controlled?',
+        answer: 'Choose 5, 10 or 15 fps, or set an exact per-frame duration in milliseconds for frame-by-frame control.',
+      },
+      {
+        question: 'Do my images get uploaded?',
+        answer: 'Never — the GIF is quantized and encoded in your browser with gifenc and downloads straight from your machine.',
+      },
+    ],
+  },
+  'image-collage': {
+    title: 'Image Collage Maker — Grid Photo Layouts Online',
+    description: 'Make a photo collage online with 2x1, 2x2 and 3x2 grid layouts. Cover-cropped tiles, instant preview, PNG download — no upload, fully in-browser.',
+    intro: 'Drop 2–8 images, pick a grid layout and download a cover-cropped collage — tiles are cut to a uniform square grid right in your browser.',
+    faqs: [
+      {
+        question: 'How do the layouts work?',
+        answer: 'Tiles are fixed-size squares (512px) arranged in 2×1, 2×2 or 3×2 grids; each photo is cover-cropped to fill its tile without distortion.',
+      },
+      {
+        question: 'How many images can I combine?',
+        answer: 'Between 2 and 8 — the page warns you before you exceed the grid capacity.',
+      },
+      {
+        question: 'Are my photos uploaded?',
+        answer: 'No — compositing happens on a canvas in your browser and the PNG downloads directly from your machine.',
+      },
+    ],
+  },
+  'image-metadata-viewer': {
+    title: 'Image Metadata Viewer — PNG & JPEG Inspector Online',
+    description: 'Inspect image metadata online: format, dimensions, PNG chunks and JPEG SOF markers. Byte-level file inspection — nothing is uploaded.',
+    intro: 'Drop a PNG or JPEG to see type, dimensions, size and byte-level markers — PNG chunks and JPEG SOF headers are parsed right in your browser.',
+    faqs: [
+      {
+        question: 'What does byte-level inspection show?',
+        answer: 'For PNG: width, height, bit depth and color type from IHDR plus the chunk walk. For JPEG: SOF dimensions, baseline vs progressive, and EXIF presence.',
+      },
+      {
+        question: 'Does it show EXIF like GPS?',
+        answer: 'It reports whether EXIF data exists; pair it with the repo\'s EXIF stripper to remove it before sharing.',
+      },
+      {
+        question: 'Which formats are supported?',
+        answer: 'PNG and JPEG are parsed byte-by-byte; other formats report a clear unsupported-format alert.',
+      },
+    ],
+  },
+  'pdf-page-count': {
+    title: 'PDF Page Counter — Count Pages & Page Sizes Online',
+    description: 'Count PDF pages online with per-page dimensions and size breakdown. Free PDF page counter — the file is read locally, never uploaded.',
+    intro: 'Drop a PDF and press Count — page totals and per-page point dimensions are read locally, with distinct-size chips for mixed documents.',
+    faqs: [
+      {
+        question: 'What does it report?',
+        answer: 'Total page count, per-page width × height in points, and a summary of distinct page sizes so mixed-format documents stand out.',
+      },
+      {
+        question: 'Does the PDF get uploaded?',
+        answer: 'No — the file is parsed with pdf-lib inside your browser; the bytes never leave your device.',
+      },
+      {
+        question: 'What about encrypted PDFs?',
+        answer: 'Password-protected or corrupt files get a clear alert instead of a misleading count.',
+      },
+    ],
+  },
+  'flatten-pdf-forms': {
+    title: 'Flatten PDF Forms Online — Bake Fillable Fields Into Pages',
+    description: 'Flatten PDF form fields online so values become permanent page content. Free AcroForm flattening — done locally, nothing is uploaded.',
+    intro: 'Drop a form-filled PDF and flatten it — field values are baked into the page so the file can no longer be edited, entirely in your browser.',
+    faqs: [
+      {
+        question: 'Why flatten a PDF form?',
+        answer: 'Flattening bakes field values into the page content, so recipients see your answers everywhere and cannot change the form — ideal before signing or archiving.',
+      },
+      {
+        question: 'What if my PDF has no form fields?',
+        answer: 'You get an explicit "no AcroForm" message rather than a silently unchanged file.',
+      },
+      {
+        question: 'Is the flattened file sent anywhere?',
+        answer: 'No — pdf-lib does the flattening locally and the result downloads directly from your browser.',
+      },
+    ],
+  },
+  'pdf-text-search': {
+    title: 'PDF Text Search — Find Words Across Pages Online',
+    description: 'Search text across PDF pages online with context snippets and case control. Free PDF full-text search — the file never leaves your device.',
+    intro: 'Drop a PDF, type comma-separated search terms and see per-page match counts with context snippets — the document is scanned locally, never uploaded.',
+    faqs: [
+      {
+        question: 'How are matches shown?',
+        answer: 'Per-page cards with match counts and ±1-word context snippets, plus a total across the document.',
+      },
+      {
+        question: 'Can I search several terms at once?',
+        answer: 'Yes — comma-separate terms and each gets its own match count across pages, with an optional case-sensitive mode.',
+      },
+      {
+        question: 'Is the PDF uploaded to a server?',
+        answer: 'No — text extraction uses the PDF engine in your browser; the file never leaves your device.',
+      },
+    ],
+  },
+  'css-minifier': {
+    title: 'CSS Minifier Online — Strip Comments & Whitespace Safely',
+    description: 'Minify CSS online: remove comments and whitespace safely while preserving url() and data: contents. See bytes saved — all local in your browser.',
+    intro: 'Paste CSS to strip comments and collapse whitespace safely — url() and data: contents survive intact, with original vs minified sizes and percent saved.',
+    faqs: [
+      {
+        question: 'Is it safe for my CSS?',
+        answer: 'It removes comments, redundant whitespace and trailing semicolons — the structural safe subset — and leaves url(), data URIs and calc() contents intact.',
+      },
+      {
+        question: 'How much smaller will it get?',
+        answer: 'Typically 15–40% depending on comment and whitespace density, shown precisely as bytes saved.',
+      },
+      {
+        question: 'Is my CSS uploaded?',
+        answer: 'No — minification is plain string processing in your browser; nothing leaves the page.',
+      },
+    ],
+  },
+  'json-minifier': {
+    title: 'JSON Minifier — Compress JSON to One Line Online',
+    description: 'Minify JSON online to a single compact line with size-saved stats and precise error positions. Free JSON compressor — runs entirely in your browser.',
+    intro: 'Paste JSON to strip all formatting into one compact line — with line-and-column error reporting when the JSON does not parse, all locally.',
+    faqs: [
+      {
+        question: 'How much smaller does JSON get?',
+        answer: 'Typically 20–60% depending on indentation — the minifier removes whitespace while preserving every value exactly.',
+      },
+      {
+        question: 'What if my JSON is invalid?',
+        answer: 'You get the parse error with line and column derived from the parser\'s own offset — no guessing.',
+      },
+      {
+        question: 'Does the JSON leave my browser?',
+        answer: 'Never — parse and stringify happen locally.',
+      },
+    ],
+  },
+  'url-parser': {
+    title: 'URL Parser — Break a URL Into Parts Online',
+    description: 'Parse any URL into protocol, host, port, path, decoded query parameters and hash. Free online URL analyzer — nothing is fetched or sent.',
+    intro: 'Paste a URL to see protocol, host, port, path, decoded query parameters and hash in a clean breakdown — parsed locally with the browser URL API.',
+    faqs: [
+      {
+        question: 'What gets parsed?',
+        answer: 'Protocol, host, explicit or default port, path, each query parameter decoded individually, and the fragment — all via the browser\'s URL API.',
+      },
+      {
+        question: 'Does it fetch the URL?',
+        answer: 'No — parsing is purely local string analysis; nothing is requested or uploaded.',
+      },
+      {
+        question: 'How are encoded characters handled?',
+        answer: 'Query parameters are shown both raw and percent-decoded, so %20 reads as a space in the table.',
+      },
+    ],
+  },
+  'markdown-table-generator': {
+    title: 'Markdown Table Generator — CSV to Markdown Table Online',
+    description: 'Generate Markdown tables from CSV or pasted rows with header support and escaped pipes. Free Markdown table generator — runs in your browser.',
+    intro: 'Paste comma, tab or pipe-separated rows to get a clean Markdown pipe table — header-row toggle, pipe escaping and copy support, all local.',
+    faqs: [
+      {
+        question: 'Which input formats work?',
+        answer: 'Comma, tab or pipe delimited rows — quoted fields with embedded delimiters are parsed correctly.',
+      },
+      {
+        question: 'What about pipes inside cells?',
+        answer: 'They are escaped as \\| so the generated table renders correctly in Markdown.',
+      },
+      {
+        question: 'Is the first row treated as a header?',
+        answer: 'By default yes, with the alignment separator emitted — and a toggle turns it off for header-less tables.',
+      },
+    ],
+  },
+  'user-agent-parser': {
+    title: 'User-Agent Parser — Browser, OS & Device From UA String',
+    description: 'Parse a User-Agent string online: browser, version, OS, device type and engine. Free UA analyzer — parsing happens locally, nothing is sent.',
+    intro: 'Paste a User-Agent string to see the browser, version, operating system, device type and engine parsed from it — with the raw string echoed below.',
+    faqs: [
+      {
+        question: 'How is the parsing done?',
+        answer: 'Ordered regex rules tuned against real-world user agents (Chrome, Edge, Firefox, Safari, mobile, bots) — no external service involved.',
+      },
+      {
+        question: 'Does my UA string get uploaded?',
+        answer: 'No — parsing is local regex work; the string never leaves your browser.',
+      },
+      {
+        question: 'What does it identify?',
+        answer: 'Browser and version, operating system, device type, and rendering engine with version — the six fields developers actually need.',
+      },
+    ],
+  },
+  'ip-range-expander': {
+    title: 'IP Range Expander — CIDR & Range to Host List Online',
+    description: 'Expand IPv4 CIDR blocks or start-end ranges into network, broadcast and usable host ranges. Free IP range calculator — instant, local, private.',
+    intro: 'Enter a CIDR block or an IP range to see network, broadcast, first and last usable hosts, total addresses and a preview of the first addresses.',
+    faqs: [
+      {
+        question: 'What inputs are accepted?',
+        answer: 'IPv4 CIDR notation (192.168.1.0/26) or dash-separated start-end ranges — octets are strictly validated, including rejection of leading zeros.',
+      },
+      {
+        question: 'How large a range can it show?',
+        answer: 'The math handles anything up to /0; the address list previews the first 20 with a clear cap note instead of freezing the page.',
+      },
+      {
+        question: 'Is the expansion done on a server?',
+        answer: 'No — all math runs locally with bit-shifting in your browser.',
+      },
+    ],
+  },
+  'color-contrast-checker': {
+    title: 'Color Contrast Checker — WCAG AA/AAA Ratio Online',
+    description: 'Check WCAG contrast ratio between two colors online with AA/AAA pass-fail badges. Free accessibility contrast checker — computed locally.',
+    intro: 'Pick text and background colors to see the WCAG contrast ratio with instant AA/AAA pass-fail badges for normal and large text.',
+    faqs: [
+      {
+        question: 'What ratio do I need?',
+        answer: 'WCAG AA needs 4.5:1 for normal text and 3:1 for large text; AAA needs 7:1 and 4.5:1 — badges show pass/fail for all four live.',
+      },
+      {
+        question: 'How is the ratio calculated?',
+        answer: 'Relative luminance per the WCAG formula with proper sRGB linearization — the same math auditors use.',
+      },
+      {
+        question: 'Are my colors sent anywhere?',
+        answer: 'No — the ratio is computed locally in your browser and nothing is sent or stored.',
+      },
+    ],
+  },
+  'password-strength-checker': {
+    title: 'Password Strength Checker — Entropy & Crack Time Estimate',
+    description: 'Check password strength online: entropy bits, charset variety and crack-time estimates. Typed locally, never sent — free password strength test.',
+    intro: 'Type a password to see its length, entropy bits, charset pool and a realistic crack-time estimate — all math runs locally and nothing is transmitted.',
+    faqs: [
+      {
+        question: 'Is my password safe here?',
+        answer: 'Yes — the password never leaves the page; all scoring is local math with no network calls.',
+      },
+      {
+        question: 'How is strength measured?',
+        answer: 'By entropy: length multiplied by charset variety gives bits, translated into an estimated offline crack time and a plain-language band.',
+      },
+      {
+        question: 'Should I trust the crack-time number?',
+        answer: 'It assumes a strong offline attacker at 10 billion guesses per second — sites using bcrypt/Argon2 make real attacks far slower than the estimate.',
+      },
+    ],
+  },
+  'basic-auth-generator': {
+    title: 'Basic Auth Generator — Build Authorization Headers Online',
+    description: 'Generate HTTP Basic Authorization headers online with UTF-8-safe Base64. Free Basic Auth generator — credentials never leave your browser.',
+    intro: 'Enter a username and password to build an Authorization: Basic header instantly — UTF-8-safe Base64, copied in one click, never sent anywhere.',
+    faqs: [
+      {
+        question: 'What is generated exactly?',
+        answer: 'The standard "Authorization: Basic <base64 of user:password>" header value, ready to paste into curl or an HTTP client.',
+      },
+      {
+        question: 'Are my credentials safe here?',
+        answer: 'The header is built in your browser with proper UTF-8 encoding and never leaves your device — nothing is transmitted or logged.',
+      },
+      {
+        question: 'Why do non-ASCII credentials work?',
+        answer: 'The tool encodes via TextEncoder before Base64, so non-ASCII usernames and passwords produce the correct RFC-compliant header.',
+      },
+    ],
+  },
+  'savings-goal-calculator': {
+    title: 'Savings Goal Calculator — When Do You Hit Your Target?',
+    description: 'Calculate when you will hit a savings goal with monthly contributions and compound interest. Free savings goal calculator — instant and private.',
+    intro: 'Set a goal, your current savings, monthly contributions and rate — see the months to goal, projected finish date and interest earned, computed instantly.',
+    faqs: [
+      {
+        question: 'How is the finish date calculated?',
+        answer: 'Contributions and balance compound monthly at your nominal rate, and the month your balance crosses the goal sets the finish date.',
+      },
+      {
+        question: 'What if the rate is 0%?',
+        answer: 'The math switches to a plain savings formula with no compounding — no divide-by-zero errors, just honest arithmetic.',
+      },
+      {
+        question: 'Is anything sent to a server?',
+        answer: 'No — the projection is computed instantly in your browser.',
+      },
+    ],
+  },
+  'download-time-calculator': {
+    title: 'Download Time Calculator — How Long Will a Download Take?',
+    description: 'Estimate download time online from file size (MB/GB) and connection speed in Mbps. Free and instant — calculated locally in your browser.',
+    intro: 'Enter a file size and connection speed to see the wait in seconds and human-readable minutes — Mbps-to-MB math done instantly in your browser.',
+    faqs: [
+      {
+        question: 'Why does 100 Mbps not download 100 MB per second?',
+        answer: 'Megabits and megabytes differ by 8 — the calculator converts properly, so 800 MB at 100 Mbps is 80 seconds, not 10.',
+      },
+      {
+        question: 'Does it account for real-world overhead?',
+        answer: 'It gives the theoretical time; protocol overhead and Wi-Fi loss mean real downloads run a bit slower.',
+      },
+      {
+        question: 'Is the calculation done online?',
+        answer: 'The math is instant and local — no file, size or speed is sent anywhere.',
+      },
+    ],
+  },
+  'fuel-cost-calculator': {
+    title: 'Fuel Cost Calculator — Trip Fuel & Total Cost (L/100km or MPG)',
+    description: 'Calculate trip fuel and cost online for km or miles with L/100km or MPG. Free fuel cost calculator — instant, private, in your browser.',
+    intro: 'Enter distance, efficiency and fuel price to see fuel needed and total trip cost — with km/L-per-100km and miles/MPG toggles, computed instantly.',
+    faqs: [
+      {
+        question: 'Does it support both metric and US units?',
+        answer: 'Yes — km with L/100km or miles with MPG, and the price field relabels per liter or per gallon automatically.',
+      },
+      {
+        question: 'How is the fuel need computed?',
+        answer: 'Distance times efficiency converted to liters or gallons at your entered price — straightforward math with no hidden assumptions.',
+      },
+      {
+        question: 'Is my data stored?',
+        answer: 'No — everything is calculated instantly in your browser and never leaves your device.',
+      },
+    ],
+  },
+  'hourly-to-salary-calculator': {
+    title: 'Hourly to Salary Calculator — Annual Pay From Hourly Rate',
+    description: 'Convert hourly pay to annual, monthly and weekly salary online. Enter rate, hours and weeks — instant local calculation, nothing stored.',
+    intro: 'Enter your hourly rate, weekly hours and weeks per year to see annual, monthly and weekly gross pay — computed instantly, locally in your browser.',
+    faqs: [
+      {
+        question: 'Does it account for unpaid time off?',
+        answer: 'Yes — set weeks per year below 52 (e.g. 47 with five unpaid weeks) and the annual figure adjusts.',
+      },
+      {
+        question: 'Is this gross pay?',
+        answer: 'Yes — results are gross pay before taxes and deductions.',
+      },
+      {
+        question: 'Is anything uploaded?',
+        answer: 'No — the conversion is instant local arithmetic.',
+      },
+    ],
+  },
+  'salary-to-hourly-calculator': {
+    title: 'Salary to Hourly Calculator — What Your Salary Is Per Hour',
+    description: 'Convert annual salary to hourly pay online with weekly and monthly breakdowns. Free salary-to-hourly converter — instant, private, in-browser.',
+    intro: 'Enter your annual salary and schedule to see the true hourly rate — weekly and monthly gross pay included, computed instantly in your browser.',
+    faqs: [
+      {
+        question: 'How is the hourly rate derived?',
+        answer: 'Annual salary divided by total hours (hours per week × weeks per year) — enter 40 hours and 52 weeks for the standard full-year rate.',
+      },
+      {
+        question: 'What about part-time schedules?',
+        answer: 'Set your real hours and weeks — 30 hours over 46 weeks gives an honest hourly figure for contract comparisons.',
+      },
+      {
+        question: 'Does anything leave my device?',
+        answer: 'No — it is pure local math; no numbers are uploaded anywhere.',
+      },
+    ],
+  },
+  'retirement-calculator': {
+    title: 'Retirement Calculator — Project Your Nest Egg & 4% Income',
+    description: 'Project retirement savings with monthly contributions and compound returns, plus 4% withdrawal income. Free retirement calculator, fully private.',
+    intro: 'Enter your ages, current savings, monthly contributions and expected return to project your retirement pot and sustainable monthly income.',
+    faqs: [
+      {
+        question: 'How is the projection computed?',
+        answer: 'Monthly compounding of your balance and contributions at your expected annual return, projected from current age to retirement age.',
+      },
+      {
+        question: 'What is the 4% withdrawal line?',
+        answer: 'The classic rule-of-thumb safe withdrawal rate — your projected pot divided by 25 gives an indicative monthly income.',
+      },
+      {
+        question: 'Is my data uploaded?',
+        answer: 'No — projections are pure math in your browser; nothing is sent or stored.',
+      },
+    ],
+  },
+  'mortgage-calculator': {
+    title: 'Mortgage Calculator — Monthly Payment & Total Interest Online',
+    description: 'Calculate monthly mortgage payments, total interest and total cost online. Free mortgage calculator with down payment — private and instant.',
+    intro: 'Enter home price, down payment, rate and term to see the monthly payment, total interest and total paid — amortized locally, nothing uploaded.',
+    faqs: [
+      {
+        question: 'What does the monthly payment include?',
+        answer: 'Principal and interest on the financed amount — taxes, insurance and HOA are property-specific and not included.',
+      },
+      {
+        question: 'How does the down payment factor in?',
+        answer: 'It reduces the financed principal; the monthly payment and totals are computed on the remainder.',
+      },
+      {
+        question: 'Does a 0% rate work?',
+        answer: 'Yes — the calculator handles rate-free deals with straight-line division instead of breaking.',
+      },
+    ],
+  },
+  'electricity-cost-calculator': {
+    title: 'Electricity Cost Calculator — Device Running Costs Online',
+    description: 'Calculate what your appliances cost to run: watts, hours per day and your kWh price. Monthly and yearly electricity costs, computed locally.',
+    intro: 'Enter a device\'s watts, daily hours and your kWh price to see monthly and yearly running cost — instant math, nothing leaves your browser.',
+    faqs: [
+      {
+        question: 'How is the cost computed?',
+        answer: 'Watts × hours × days converts to kWh, multiplied by your price per kWh — the same way your utility bills you.',
+      },
+      {
+        question: 'Does standby power count?',
+        answer: 'Only if you include it — many devices draw 1–5 W around the clock, which this calculator will happily price for you.',
+      },
+      {
+        question: 'Is my data sent anywhere?',
+        answer: 'No — the arithmetic runs in your browser and nothing is uploaded.',
+      },
+    ],
+  },
+  'sleep-calculator': {
+    title: 'Sleep Calculator — Best Bedtime by 90-Minute Cycles',
+    description: 'Find the best bedtime by 90-minute sleep cycles. Enter your wake-up time or log bedtime now — free sleep cycle calculator, runs locally.',
+    intro: 'Pick a wake-up time to see six bedtimes built on 90-minute sleep cycles, or tap going-to-bed-now for wake options — computed locally.',
+    faqs: [
+      {
+        question: 'Why 90-minute cycles?',
+        answer: 'Sleep runs in roughly 90-minute cycles; waking between cycles feels far better than mid-cycle, so the tool offers 6/5/4/3/2/1-cycle options with a 15-minute fall-asleep offset.',
+      },
+      {
+        question: 'How accurate is it?',
+        answer: 'It is a planning heuristic — individual cycle length varies, so treat it as a guide, not a medical device.',
+      },
+      {
+        question: 'Does anything leave my browser?',
+        answer: 'No — the schedule is computed locally from your input; nothing is uploaded.',
+      },
+    ],
+  },
+  'water-intake-calculator': {
+    title: 'Water Intake Calculator — Daily Hydration Target Online',
+    description: 'Calculate your daily water intake from weight, activity level and hot weather. Free hydration calculator — informational, computed locally.',
+    intro: 'Enter your weight and activity level for a daily water target in liters and cups — a rough 30–35 ml/kg guideline computed locally in your browser.',
+    faqs: [
+      {
+        question: 'How is the target calculated?',
+        answer: 'Roughly 30–35 ml per kilogram of body weight, with adjustments for activity level and hot weather — a common-sense guideline, not a medical prescription.',
+      },
+      {
+        question: 'Does it work in pounds?',
+        answer: 'Yes — switch between kg and lb and the math converts internally.',
+      },
+      {
+        question: 'Is this medical advice?',
+        answer: 'No — it is an informational estimate; your doctor or dietitian should guide medical hydration needs.',
+      },
+    ],
+  },
+  'ovulation-calculator': {
+    title: 'Ovulation Calculator — Fertile Window & Next Period Estimate',
+    description: 'Estimate your next ovulation, fertile window and period from your last cycle start. Free ovulation calendar — estimates only, computed locally.',
+    intro: 'Enter the first day of your last period and cycle length to see estimated ovulation, your fertile window and next period — all computed locally.',
+    faqs: [
+      {
+        question: 'How is ovulation estimated?',
+        answer: 'By the standard luteal-phase rule: ovulation lands about 14 days before your next period, giving a fertile window roughly two days before to one day after.',
+      },
+      {
+        question: 'How accurate is it?',
+        answer: 'It assumes a regular cycle — irregular cycles shift everything, so treat results as estimates only, not medical advice or contraception.',
+      },
+      {
+        question: 'Is my data uploaded?',
+        answer: 'No — dates are pure local calendar math; nothing is sent or stored.',
+      },
+    ],
+  },
+  'gpa-calculator': {
+    title: 'GPA Calculator — Weighted 4.0 Scale With Plus/Minus',
+    description: 'Calculate your weighted GPA on a 4.0 scale with course credits and letter grades. Free GPA calculator — instant local math, nothing uploaded.',
+    intro: 'Enter course grades and credits to get your GPA on the 4.0 scale — plus/minus steps of 0.3, quality points and totals computed instantly.',
+    faqs: [
+      {
+        question: 'How are plus and minus grades scored?',
+        answer: 'A+ caps at 4.0, every other plus adds 0.3 and minus grades subtract 0.3, down to F at 0 — the standard 4.0 college scale.',
+      },
+      {
+        question: 'How is the GPA weighted?',
+        answer: 'Each course contributes grade points times its credits, divided by total credits — exactly the quality-point method registrars use.',
+      },
+      {
+        question: 'Is anything uploaded?',
+        answer: 'No — the math is instant and local; your grades never leave the page.',
+      },
+    ],
+  },
+  'grade-calculator': {
+    title: 'Final Grade Calculator — Score Needed on the Final Exam',
+    description: 'Find the final-exam score you need for a target grade. Enter current grade, exam weight and goal — instant local calculation.',
+    intro: 'Enter your current grade, the final\'s weight and your target overall grade — see the exact exam score required, including impossible-target warnings.',
+    faqs: [
+      {
+        question: 'How is the required score computed?',
+        answer: 'Required = (target − current × (1 − weight)) ÷ weight — the standard weighted-formula answer, shown with honest range checks.',
+      },
+      {
+        question: 'What if the required score is over 100%?',
+        answer: 'The tool tells you plainly that the target is not achievable, and likewise flags when you are already on track.',
+      },
+      {
+        question: 'Does anything get saved?',
+        answer: 'No — the calculation is pure local math; nothing is uploaded or persisted.',
+      },
+    ],
+  },
+  'body-fat-calculator': {
+    title: 'Body Fat Calculator — US Navy Method Online',
+    description: 'Estimate body fat percentage with the US Navy method: waist, neck and height for men, plus hip for women. Free and computed locally in your browser.',
+    intro: 'Enter your measurements to get a Navy-method body-fat estimate with category banding — informational only, calculated entirely on your device.',
+    faqs: [
+      {
+        question: 'How accurate is the Navy method?',
+        answer: 'It is a validated circumference formula — typically within a few percent of lab methods, and best used for tracking change over time.',
+      },
+      {
+        question: 'What measurements are needed?',
+        answer: 'Height, neck and waist for men; height, neck, waist and hip for women — the waist must exceed the neck for the formula to be valid.',
+      },
+      {
+        question: 'Is this medical advice?',
+        answer: 'No — it is a population-level estimate for tracking trends, not a diagnosis.',
+      },
+    ],
+  },
+  'one-rep-max-calculator': {
+    title: 'One Rep Max Calculator — Epley & Brzycki 1RM Estimates',
+    description: 'Estimate your one-rep max from weight and reps with Epley and Brzycki formulas plus a %1RM training table. Free, instant, fully in-browser.',
+    intro: 'Enter the weight you lifted and your reps to see estimated 1RM from two proven formulas plus a percentage-based training table.',
+    faqs: [
+      {
+        question: 'Which formula is used?',
+        answer: 'Both Epley and Brzycki estimates are shown — they agree closely at low reps and diverge slightly at higher rep counts.',
+      },
+      {
+        question: 'How many reps is this valid for?',
+        answer: 'One to twelve reps; beyond that the estimates lose accuracy, so the input is capped there.',
+      },
+      {
+        question: 'Is the training table useful?',
+        answer: 'The 60–95% of 1RM rows map directly to common strength and hypertrophy training zones.',
+      },
+    ],
+  },
+  'date-add-calculator': {
+    title: 'Date Add Calculator — Add or Subtract Days From a Date',
+    description: 'Add or subtract days, weeks, months or years from any date online. DST-safe calendar math with weekday output — nothing leaves your browser.',
+    intro: 'Pick a start date, choose add or subtract and a unit, and get the resulting date with its weekday — calendar-exact, never a raw millisecond guess.',
+    faqs: [
+      {
+        question: 'Why not just add milliseconds?',
+        answer: 'Millisecond math breaks across DST changes; this tool uses calendar-aware date arithmetic so adding a month lands on the same day-of-month.',
+      },
+      {
+        question: 'Does month addition stay valid?',
+        answer: 'Yes — it clamps end-of-month cases correctly (Jan 31 + 1 month lands on Feb 28/29, not March 3rd).',
+      },
+      {
+        question: 'Is my date sent anywhere?',
+        answer: 'No — the calculation runs entirely in your browser.',
+      },
+    ],
+  },
+  'week-number-calculator': {
+    title: 'Week Number Calculator — ISO-8601 Week Numbers Online',
+    description: 'Get the ISO-8601 week number for any date, or convert a week number back to its Monday. Free week-number calculator — instant and private.',
+    intro: 'Turn any date into its ISO-8601 week number, or go the other way: year plus week number gives you the Monday of that week.',
+    faqs: [
+      {
+        question: 'What is an ISO week number?',
+        answer: 'The ISO-8601 definition: weeks start Monday, and week 1 is the week containing the year\'s first Thursday — so year boundaries are handled correctly.',
+      },
+      {
+        question: 'Which year does January 1st belong to?',
+        answer: 'Week 1 is the week with the year\'s first Thursday, so early January can belong to the previous ISO year — the tool resolves this correctly.',
+      },
+      {
+        question: 'Can I go from week number back to a date?',
+        answer: 'Yes — enter a year and week number to get the Monday of that ISO week.',
+      },
+    ],
+  },
+  'vat-calculator': {
+    title: 'VAT Calculator — Add, Remove or Extract VAT Online',
+    description: 'Add or remove VAT online: net, VAT amount and gross from any rate. Free VAT calculator with add/remove/extract modes — instant local math.',
+    intro: 'Enter an amount and rate to add VAT, remove it, or extract the VAT portion from a gross price — net, VAT and gross all at once, computed locally.',
+    faqs: [
+      {
+        question: 'What is the difference between the modes?',
+        answer: 'Add VAT builds up from net, Remove VAT strips it from a gross figure, and Extract shows the VAT portion inside a gross amount.',
+      },
+      {
+        question: 'Does it work for any rate?',
+        answer: 'Yes — enter any percentage, standard or reduced; the math is rate-agnostic.',
+      },
+      {
+        question: 'Is my amount sent anywhere?',
+        answer: 'No — the split is computed instantly in your browser with no uploads.',
+      },
+    ],
+  },
+  'pace-calculator': {
+    title: 'Pace Calculator — Running Pace, Speed & Finish Time',
+    description: 'Calculate running pace per km and mile, speed, or finish times from target pace. Free pace calculator for runners — instant, local math.',
+    intro: 'Enter distance and finish time to see pace per km and per mile plus speed — or flip it around: distance and target pace give your finish time.',
+    faqs: [
+      {
+        question: 'What can I calculate?',
+        answer: 'Pace per km and per mile plus speed from a distance and finish time — or the finish time for a distance at a target pace.',
+      },
+      {
+        question: 'Does it handle both km and miles?',
+        answer: 'Yes — distances switch between km and miles, and both pace outputs are shown regardless of the unit you pick.',
+      },
+      {
+        question: 'Is anything uploaded?',
+        answer: 'No — it is pure local arithmetic; nothing is sent anywhere.',
+      },
+    ],
+  },
+  'time-clock-calculator': {
+    title: 'Time Clock Calculator — Work Hours From Time In/Out',
+    description: 'Add up worked hours from clock-in and clock-out times with breaks. Free time card calculator with multiple rows — instant and local.',
+    intro: 'Enter time-in and time-out rows with break minutes to total your worked hours in decimal and hh:mm — overnight shifts handled automatically.',
+    faqs: [
+      {
+        question: 'How are overnight shifts handled?',
+        answer: 'If the time-out is earlier than the time-in, the row is treated as crossing midnight automatically.',
+      },
+      {
+        question: 'Can I add multiple entries?',
+        answer: 'Yes — add as many rows as you need; each row has its own break, and the total shows in both decimal hours and hh:mm.',
+      },
+      {
+        question: 'Where is the data processed?',
+        answer: 'Entirely in your browser — the timesheet never leaves your device.',
+      },
+    ],
+  },
+  'interest-rate-comparison': {
+    title: 'Interest Rate Comparison — Compare Two Loan Offers Online',
+    description: 'Compare two loan offers side by side: monthly payments, total cost and the cheaper option highlighted. Free and instant in your browser.',
+    intro: 'Enter two loan offers — amount, rate and term — and see monthly payments plus lifetime totals side by side, with the cheaper offer highlighted.',
+    faqs: [
+      {
+        question: 'What does it compare?',
+        answer: 'Monthly payment, total interest and total paid for both offers, with the cheaper option flagged and the lifetime savings stated.',
+      },
+      {
+        question: 'Can the offers have different terms?',
+        answer: 'Yes — each offer has its own rate and term, so you can weigh a shorter loan against a cheaper rate.',
+      },
+      {
+        question: 'Are results uploaded anywhere?',
+        answer: 'No — the comparison is instant local math; nothing leaves your device.',
+      },
+    ],
+  },
+  'stopwatch': {
+    title: 'Online Stopwatch with Laps — Split Times & Milliseconds',
+    description: 'Free online stopwatch with lap splits, precise milliseconds and a clean lap list. Runs locally with high-resolution timing — no install.',
+    intro: 'Start, stop and lap with millisecond display — splits and running totals are listed per lap, all timed locally with high-resolution clocking.',
+    faqs: [
+      {
+        question: 'How accurate is it?',
+        answer: 'It uses the browser\'s high-resolution performance clock, giving millisecond-precision splits independent of the display refresh.',
+      },
+      {
+        question: 'Can I record laps?',
+        answer: 'Yes — press Lap while running to log a split; the list shows each lap\'s time and running total.',
+      },
+      {
+        question: 'Does anything leave my browser?',
+        answer: 'No — timing is purely local; close the tab and nothing remains anywhere.',
+      },
+    ],
+  },
+  'audio-normalizer': {
+    title: 'Audio Normalizer Online — Boost MP3 & WAV Loudness',
+    description: 'Normalize audio loudness online for MP3, WAV and more with peak detection and gain. Free audio normalizer — processed locally, never uploaded.',
+    intro: 'Drop an audio file to see its peak level and apply uniform gain toward your target — normalization runs locally, nothing is uploaded.',
+    faqs: [
+      {
+        question: 'How does normalization work?',
+        answer: 'The tool measures the file\'s true peak sample and applies a uniform gain so the loudest point hits your target — no dynamic compression involved.',
+      },
+      {
+        question: 'Which formats are supported?',
+        answer: 'Whatever your browser can decode (MP3, WAV, M4A, OGG, FLAC…) — output is written as WAV locally.',
+      },
+      {
+        question: 'Is my audio uploaded?',
+        answer: 'Never — decoding and encoding happen entirely in your browser.',
+      },
+    ],
+  },
+  'audio-speed-changer': {
+    title: 'Audio Speed Changer — Speed Up or Slow Down Audio Online',
+    description: 'Change audio playback speed online from 0.25x to 4x with pitch preserved. Free audio speed changer — processed in your browser, no upload.',
+    intro: 'Drop an audio file, pick a speed from 0.25x to 4x and export — resampling happens locally in your browser with no upload.',
+    faqs: [
+      {
+        question: 'What speeds are supported?',
+        answer: 'Any factor from 0.25x (quarter speed) to 4x, applied by resampling the decoded audio locally.',
+      },
+      {
+        question: 'Does the pitch change with speed?',
+        answer: 'Resampling shifts pitch along with speed — the classic tape effect; true time-stretching that preserves pitch is out of scope for a local tool.',
+      },
+      {
+        question: 'What is the output format?',
+        answer: 'A WAV file rendered locally from the resampled audio — your source file never leaves your device.',
+      },
+    ],
+  },
+  'audio-fade': {
+    title: 'Audio Fade In/Out Online — Add Fades to Any Audio File',
+    description: 'Add fade-in and fade-out to MP3, WAV and more, online. Set fade durations in seconds and download — everything runs in your browser.',
+    intro: 'Drop audio, set fade-in and fade-out seconds and render the faded WAV locally — a linear fade curve applied sample by sample in your browser.',
+    faqs: [
+      {
+        question: 'How do the fades work?',
+        answer: 'Gain ramps linearly from silence to full level over your fade-in seconds, and back down over the fade-out at the end of the file.',
+      },
+      {
+        question: 'Which formats can I fade?',
+        answer: 'Anything your browser decodes — MP3, WAV, M4A, OGG, FLAC — and the output is a standard WAV rendered locally.',
+      },
+      {
+        question: 'Is my audio uploaded anywhere?',
+        answer: 'No — the whole render happens in your browser via the Web Audio API.',
+      },
+    ],
+  },
 }
