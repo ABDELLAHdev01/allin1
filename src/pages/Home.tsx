@@ -101,11 +101,8 @@ export default function Home() {
 
   useEffect(() => {
     const shortcut = (event: KeyboardEvent) => {
-      if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') {
-        event.preventDefault()
-        search.current?.focus()
-        return
-      }
+      // Ctrl+K / ⌘K is owned by the global <CommandPalette /> in the navbar;
+      // the homepage keeps the "/" directory-search shortcut.
       if (event.key !== '/') return
       const target = event.target as HTMLElement | null
       const inField = target?.tagName === 'INPUT' || target?.tagName === 'TEXTAREA' || target?.isContentEditable === true
@@ -155,7 +152,7 @@ export default function Home() {
               placeholder="Search tools..."
             />
             <kbd className="hidden shrink-0 rounded-md border border-line bg-soft px-2 py-1 font-sans text-xs font-semibold text-muted sm:block">
-              Ctrl K
+              /
             </kbd>
           </div>
         </div>

@@ -29,9 +29,14 @@ test.describe('homepage', () => {
     await expect(page.getByText('155 tools')).toBeVisible()
   })
 
-  test('Ctrl+K focuses the search field', async ({ page }) => {
+  test('Ctrl+K opens the command palette; "/" focuses the search field', async ({ page }) => {
     await page.goto('/')
     await page.keyboard.press('Control+k')
+    const palette = page.getByRole('dialog', { name: 'Command palette' })
+    await expect(palette).toBeVisible()
+    await page.keyboard.press('Escape')
+    await expect(palette).toBeHidden()
+    await page.keyboard.press('/')
     await expect(page.getByLabel('Search tools')).toBeFocused()
   })
 
