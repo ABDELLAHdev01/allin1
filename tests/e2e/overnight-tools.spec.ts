@@ -173,7 +173,7 @@ test.describe('overnight bespoke interactions', () => {
 
   test('split-pdf reports a message when run without a file', async ({ page }) => {
     await page.goto('/split-pdf')
-    await page.getByRole('button', { name: 'Split PDF' }).click()
+    await page.getByRole('button', { name: 'Split PDF', exact: true }).click()
     await expect(page.locator('[data-result]')).toBeVisible()
   })
 
@@ -192,7 +192,7 @@ test.describe('overnight bespoke interactions', () => {
 
   test('compress-pdf explains it needs a file when run empty', async ({ page }) => {
     await page.goto('/compress-pdf')
-    await page.getByRole('button', { name: 'Compress PDF' }).click()
+    await page.getByRole('button', { name: 'Compress PDF', exact: true }).click()
     await expect(page.locator('[data-result]')).toContainText('Nothing to compress')
   })
 
@@ -204,7 +204,7 @@ test.describe('overnight bespoke interactions', () => {
 
   test('pdf-page-numbers explains it needs a file when run empty', async ({ page }) => {
     await page.goto('/pdf-page-numbers')
-    await page.getByRole('button', { name: 'Add page numbers' }).click()
+    await page.getByRole('button', { name: 'Add page numbers', exact: true }).click()
     await expect(page.locator('[data-result]')).toContainText('Nothing to number')
   })
 
@@ -499,7 +499,7 @@ test.describe('overnight bespoke interactions', () => {
   test('find-and-replace counts replacements', async ({ page }) => {
     await page.goto('/find-and-replace-text')
     await page.getByLabel('Your text').fill('one two one')
-    await page.getByLabel('Find').fill('one')
+    await page.getByRole('textbox', { name: 'Find', exact: true }).fill('one')
     await page.getByLabel('Replace with').fill('six')
     await expect(page.locator('[data-text-output]')).toHaveValue('six two six')
     await expect(page.locator('[data-result]')).toContainText('Replaced 2 occurrences.')
@@ -543,7 +543,7 @@ test.describe('overnight bespoke interactions', () => {
   test('roman numeral decoder reads MMXXIV back to 2024', async ({ page }) => {
     await page.goto('/roman-numeral-converter')
     await page.getByLabel('Direction').getByRole('radio', { name: 'Roman to Number' }).click()
-    await page.getByLabel('Roman numeral').fill('MMXXIV')
+    await page.getByRole('textbox', { name: 'Roman numeral' }).fill('MMXXIV')
     await expect(page.locator('[data-text-output]')).toHaveValue('2024')
   })
 
@@ -616,10 +616,10 @@ test.describe('overnight bespoke interactions', () => {
   test('stopwatch runs, laps and resets', async ({ page }) => {
     await page.goto('/stopwatch')
     await page.getByRole('button', { name: 'Start' }).click()
-    await expect(page.getByRole('button', { name: 'Stop' })).toBeVisible()
+    await expect(page.getByRole('button', { name: 'Stop', exact: true })).toBeVisible()
     await page.getByRole('button', { name: 'Lap' }).click()
     await expect(page.getByText('Lap 1')).toBeVisible()
-    await page.getByRole('button', { name: 'Stop' }).click()
+    await page.getByRole('button', { name: 'Stop', exact: true }).click()
     await page.getByRole('button', { name: 'Reset' }).click()
   })
 
