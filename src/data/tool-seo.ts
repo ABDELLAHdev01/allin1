@@ -2955,4 +2955,120 @@ export const TOOL_SEO: Record<string, ToolSeoEntry> = {
       },
     ],
   },
+  'random-movie-picker': {
+    title: 'Random Movie Picker — Decide What to Watch Tonight, No Repeats',
+    description:
+      'Pick a random movie from a curated 104-film pool with genre filters, no repeats and shareable links. Runs entirely in your browser — nothing is uploaded.',
+    intro:
+      'Endless scrolling through watchlists? Roll the shuffle bag instead: a curated pool of 104 essential films across 12 genres, genre chips to narrow the mood, and a no-repeat guarantee — every film appears once before anything repeats.',
+    faqs: [
+      {
+        question: 'Can I filter by genre?',
+        answer:
+          'Yes — tap any genre chips (Action, Comedy, Sci-Fi, Horror and more) to narrow the pool. With no chips selected the picker draws from all 104 films.',
+      },
+      {
+        question: 'Will I see the same movie twice?',
+        answer:
+          'Not until you have seen the whole pool. The picker uses a crypto-random shuffle bag: each film is drawn once, then the bag reshuffles cleanly. Reset the seen history any time to start over.',
+      },
+      {
+        question: 'Do the movie lookups upload anything or need an account?',
+        answer:
+          'No. The film pool ships with the page and picking runs entirely in your browser with zero network calls — no upload, no account, no tracking.',
+      },
+      {
+        question: 'How do I share a pick?',
+        answer:
+          'Use Copy share link to copy a ?pick=<id> URL. Opening that link shows the exact same movie instantly — handy for group decisions in chats.',
+      },
+    ],
+  },
+  'random-series-picker': {
+    title: 'Random Series Picker — What TV Show to Binge Next, No Repeats',
+    description:
+      'Pick a random TV series from a curated 104-show pool with genre filters, no repeats and shareable links. Runs locally in your browser.',
+    intro:
+      'Stuck choosing the next binge? Let the shuffle bag decide: 104 curated shows across 11 genres, optional genre chips, and a no-repeat cycle — you will see every show once before any repeats.',
+    faqs: [
+      {
+        question: 'How does the picker choose shows?',
+        answer:
+          'A crypto-random Fisher-Yates shuffle bag draws from the curated pool, filtered by any genre chips you select. Each show appears exactly once per cycle, then the bag reshuffles.',
+      },
+      {
+        question: 'Does it need the network?',
+        answer:
+          'No. Picking works fully offline. Optional live poster art is fetched from TVMaze when you pick, and the page falls back to a themed cover automatically if that fails.',
+      },
+      {
+        question: 'Is anything uploaded or tracked?',
+        answer:
+          'No. The series pool is bundled with the page and your seen history stays in your browser localStorage — no accounts, no uploads, no analytics.',
+      },
+      {
+        question: 'Can I share a specific pick?',
+        answer:
+          'Yes — Copy share link produces a ?pick=<id> URL that opens directly on that series, so group decisions are one paste away.',
+      },
+    ],
+  },
+  'random-anime-picker': {
+    title: 'Random Anime Picker — Pick Your Next Anime, No Repeats',
+    description:
+      'Pick a random anime from a curated 108-title pool spanning series and films, with genre filters, no repeats and share links. 100% in-browser.',
+    intro:
+      'Can never settle on the next anime? Spin the shuffle bag: 108 curated titles — classics, films and modern hits — across 12 genres, with optional genre chips and a no-repeat guarantee per cycle.',
+    faqs: [
+      {
+        question: 'Which titles are in the pool?',
+        answer:
+          'A curated mix of landmark series and films — from Ghibli classics and Shonen staples to modern favourites — tagged with genres like Mecha, Slice of Life, Sports and Mystery.',
+      },
+      {
+        question: 'Will it repeat suggestions?',
+        answer:
+          'No back-to-back repeats, and nothing repeats until the whole pool (or your genre filter) has been seen. Reset the seen history whenever you want a fresh cycle.',
+      },
+      {
+        question: 'Where does the poster art come from?',
+        answer:
+          'Optional live art is looked up on Jikan (MyAnimeList) when you pick. If it is slow, rate-limited or blocked, a themed offline cover is shown instead — the picker itself never needs the network.',
+      },
+      {
+        question: 'Is my data sent anywhere?',
+        answer:
+          'No. The dataset ships with the page, picking is local, and seen history lives only in your browser localStorage.',
+      },
+    ],
+  },
+  'random-song-picker': {
+    title: 'Random Song Picker — Pick a Random Song, No Repeats',
+    description:
+      'Pick a random song from a curated 116-track pool across 12 genres, with genre filters, no repeats and shareable links. Runs entirely in your browser.',
+    intro:
+      'Decision fatigue at the aux? Roll the shuffle bag: 116 essential tracks across Pop, Rock, Hip-Hop, Electronic and more — multi-select genre chips, no repeats per cycle, and a share link for every pick.',
+    faqs: [
+      {
+        question: 'How are songs picked?',
+        answer:
+          'A crypto-random shuffle bag draws one track at a time from the curated pool, respecting any genre chips you select. Every track appears once before anything can repeat.',
+      },
+      {
+        question: 'Does it play the songs?',
+        answer:
+          'No — it is a decider, not a player. Each pick shows the track, artist, year and a note, plus optional cover art from the iTunes Search API when available.',
+      },
+      {
+        question: 'Is anything uploaded?',
+        answer:
+          'No. The song pool is bundled with the page and picking runs locally; your seen history stays in your browser localStorage.',
+      },
+      {
+        question: 'Can I share a pick with friends?',
+        answer:
+          'Yes — Copy share link copies a ?pick=<id> URL that opens directly on that song. The native share sheet is used automatically on mobile.',
+      },
+    ],
+  },
 }

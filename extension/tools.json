@@ -2011,5 +2011,60 @@
       "wav",
       "ramp"
     ]
+  },
+  {
+    "slug": "random-movie-picker",
+    "name": "Random Movie Picker",
+    "category": "Video & Audio",
+    "keywords": [
+      "movie",
+      "random",
+      "picker",
+      "film",
+      "what to watch",
+      "roulette",
+      "decider"
+    ]
+  },
+  {
+    "slug": "random-series-picker",
+    "name": "Random Series Picker",
+    "category": "Video & Audio",
+    "keywords": [
+      "series",
+      "tv",
+      "show",
+      "random",
+      "picker",
+      "binge",
+      "what to watch"
+    ]
+  },
+  {
+    "slug": "random-anime-picker",
+    "name": "Random Anime Picker",
+    "category": "Video & Audio",
+    "keywords": [
+      "anime",
+      "random",
+      "picker",
+      "manga",
+      "watchlist",
+      "roulette"
+    ]
+  },
+  {
+    "slug": "random-song-picker",
+    "name": "Random Song Picker",
+    "category": "Video & Audio",
+    "keywords": [
+      "song",
+      "music",
+      "random",
+      "picker",
+      "shuffle",
+      "playlist",
+      "roulette"
+    ]
   }
 ]

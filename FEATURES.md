@@ -73,7 +73,7 @@ Living feature catalog for [allin1place.app](https://allin1place.app) — a 100%
 | 24 | Image Collage Maker | `/image-collage` | Build grid collages from images. |
 | 25 | Image Metadata Viewer | `/image-metadata-viewer` | Inspect image type, size and markers. |
 
-### Video & Audio (11)
+### Video & Audio (15)
 
 | # | Tool | Route | Description |
 | --- | --- | --- | --- |
@@ -88,6 +88,10 @@ Living feature catalog for [allin1place.app](https://allin1place.app) — a 100%
 | 9 | Audio Normalizer | `/audio-normalizer` | Peak-normalize audio to a target level. |
 | 10 | Audio Speed Changer | `/audio-speed-changer` | Speed audio up or slow it down. |
 | 11 | Audio Fade In / Out | `/audio-fade` | Add fade-in and fade-out to audio. |
+| 12 | Random Movie Picker | `/random-movie-picker` | Pick a random movie when you cannot decide. |
+| 13 | Random Series Picker | `/random-series-picker` | Pick a random TV series to binge next. |
+| 14 | Random Anime Picker | `/random-anime-picker` | Pick a random anime series or film. |
+| 15 | Random Song Picker | `/random-song-picker` | Pick a random song from a curated hit pool. |
 
 ### Network (7)
 
@@ -211,4 +215,4 @@ Living feature catalog for [allin1place.app](https://allin1place.app) — a 100%
 
 ---
 
-**Total tools:** 150 · **Last updated:** 2026-12-24 · Registry of record: [`src/data/tools.ts`](src/data/tools.ts) · Browser-extension catalog: [`extension/tools.json`](extension/tools.json) (regenerate with `node extension/sync-tools.mjs`).
+**Total tools:** 154 · **Last updated:** 2026-12-24 · Registry of record: [`src/data/tools.ts`](src/data/tools.ts) · Browser-extension catalog: [`extension/tools.json`](extension/tools.json) (regenerate with `node extension/sync-tools.mjs`).
