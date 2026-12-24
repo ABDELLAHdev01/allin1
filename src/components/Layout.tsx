@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import type { ReactNode } from 'react'
 import { Moon, Sun } from 'lucide-react'
 import { Link } from '../lib/router'
+import CommandPalette from './CommandPalette'
 
 export const shell = 'mx-auto w-full max-w-[1144px] px-5 sm:px-8'
 
@@ -51,20 +52,23 @@ export default function Layout({ children }: { children: ReactNode }) {
             <span className="size-1.5 rounded-full bg-accent" aria-hidden="true" />
             100% Free <span aria-hidden="true">·</span> No Login
           </span>
-          <button
-            type="button"
-            onClick={() => setDark((value) => !value)}
-            aria-pressed={dark}
-            aria-label="Toggle dark mode"
-            className="flex min-h-11 items-center gap-1.5 rounded-full border border-line bg-soft px-2 text-muted hover:border-accent"
-          >
-            <span className={`grid size-7 place-items-center rounded-full ${dark ? '' : 'bg-surface text-accent shadow-sm ring-1 ring-line'}`}>
-              <Sun size={15} aria-hidden="true" />
-            </span>
-            <span className={`grid size-7 place-items-center rounded-full ${dark ? 'bg-surface text-accent shadow-sm ring-1 ring-line' : ''}`}>
-              <Moon size={15} aria-hidden="true" />
-            </span>
-          </button>
+          <div className="flex items-center gap-2">
+            <CommandPalette />
+            <button
+              type="button"
+              onClick={() => setDark((value) => !value)}
+              aria-pressed={dark}
+              aria-label="Toggle dark mode"
+              className="flex min-h-11 items-center gap-1.5 rounded-full border border-line bg-soft px-2 text-muted hover:border-accent"
+            >
+              <span className={`grid size-7 place-items-center rounded-full ${dark ? '' : 'bg-surface text-accent shadow-sm ring-1 ring-line'}`}>
+                <Sun size={15} aria-hidden="true" />
+              </span>
+              <span className={`grid size-7 place-items-center rounded-full ${dark ? 'bg-surface text-accent shadow-sm ring-1 ring-line' : ''}`}>
+                <Moon size={15} aria-hidden="true" />
+              </span>
+            </button>
+          </div>
         </div>
       </header>
       {children}
