@@ -8,7 +8,7 @@ function thumb(color: string): string {
 
 function wallpaperItems(page: number, count: number) {
   return Array.from({ length: count }, (_, index) => {
-    const n = (page - 1) * 6 + index + 1
+    const n = (page - 1) * 16 + index + 1
     return {
       id: `wp-${n}`,
       pageUrl: `https://wallhaven.cc/w/wp-${n}`,
@@ -31,8 +31,8 @@ function stubWallpapers(page: Page, requests: URL[]): void {
       status: 200,
       contentType: 'application/json',
       body: JSON.stringify({
-        wallpapers: wallpaperItems(page, page === 1 ? 6 : 3),
-        meta: { page, perPage: 6, total: 9 },
+        wallpapers: wallpaperItems(page, page === 1 ? 16 : 8),
+        meta: { page, perPage: 16, total: 24 },
       }),
     })
   })
@@ -55,7 +55,7 @@ test.describe('wallpapers gallery', () => {
     await page.goto('/wallpapers')
     await expect(page.getByRole('heading', { name: 'Wallpapers', exact: true })).toBeVisible()
     await expect(page.getByRole('radio', { name: 'PC (Widescreen)' })).toBeChecked()
-    await expect(page.getByTestId('wallpaper-tile')).toHaveCount(6)
+    await expect(page.getByTestId('wallpaper-tile')).toHaveCount(16)
     await expect(page.locator('[data-testid="wallpaper-tile"] span').first()).toHaveText('1920x1080')
     expect(requests[0]?.searchParams.get('ratios')).toBe('16x9,16x10,21x9')
     expect(requests[0]?.searchParams.get('atleast')).toBe('1920x1080')
@@ -128,10 +128,10 @@ test.describe('wallpapers gallery', () => {
     const requests: URL[] = []
     stubWallpapers(page, requests)
     await page.goto('/wallpapers')
-    await expect(page.getByTestId('wallpaper-tile')).toHaveCount(6)
+    await expect(page.getByTestId('wallpaper-tile')).toHaveCount(16)
 
     await page.getByTestId('load-more').click()
-    await expect(page.getByTestId('wallpaper-tile')).toHaveCount(9)
+    await expect(page.getByTestId('wallpaper-tile')).toHaveCount(24)
     await expect(page.getByTestId('load-more')).toBeHidden()
     expect(requests.at(-1)?.searchParams.get('page')).toBe('2')
   })
@@ -141,7 +141,7 @@ test.describe('wallpapers gallery', () => {
     const ok200 = (route) => route.fulfill({
       status: 200,
       contentType: 'application/json',
-      body: JSON.stringify({ wallpapers: wallpaperItems(1, 6), meta: { page: 1, perPage: 6, total: 9 } }),
+      body: JSON.stringify({ wallpapers: wallpaperItems(1, 16), meta: { page: 1, perPage: 16, total: 16 } }),
     })
     // StrictMode double-mounts in dev: both initial fetches may hit the route.
     let handled = 0
@@ -157,6 +157,6 @@ test.describe('wallpapers gallery', () => {
     await page.unroute('**/api/wallpapers**')
     await page.route('**/api/wallpapers**', (route) => ok200(route))
     await page.getByRole('button', { name: 'Retry' }).click()
-    await expect(page.getByTestId('wallpaper-tile')).toHaveCount(6)
+    await expect(page.getByTestId('wallpaper-tile')).toHaveCount(16)
   })
 })

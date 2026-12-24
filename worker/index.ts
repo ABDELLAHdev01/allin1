@@ -605,7 +605,7 @@ async function usernameCheck(url: URL, origin: string): Promise<Response> {
 const WALLPAPER_CACHE = 'public, max-age=300'
 const WALLPAPER_UPSTREAM = 'https://wallhaven.cc/api/v1/search'
 const WALLPAPER_RATIOS = new Set(['16x9', '16x10', '21x9', '9x16', '9x19.5', '10x16'])
-const WALLPAPER_SORTS = new Set(['popularity', 'toplist', 'date_added', 'random'])
+const WALLPAPER_SORTS = new Set(['views', 'favorites', 'toplist', 'date_added', 'random'])
 const WALLPAPER_CATEGORIES = new Set(['100', '010', '110', '111'])
 
 interface WallpaperImage {
@@ -637,7 +637,7 @@ function wallpaperSearch(url: URL, origin: string): Promise<Response> {
     return Promise.resolve(fail(origin, 400, 'Unsupported categories filter.'))
   }
 
-  const sorting = url.searchParams.get('sorting') ?? 'popularity'
+  const sorting = url.searchParams.get('sorting') ?? 'views'
   if (!WALLPAPER_SORTS.has(sorting)) {
     return Promise.resolve(fail(origin, 400, `sorting must be one of ${[...WALLPAPER_SORTS].join(', ')}.`))
   }

@@ -5,7 +5,7 @@ import { primaryButton } from './Layout'
 import { toolPanel } from './ToolLayout'
 
 type Device = 'pc' | 'phone'
-type SortId = 'popularity' | 'toplist' | 'date_added' | 'random'
+type SortId = 'views' | 'toplist' | 'date_added' | 'random'
 type Status = 'loading' | 'ready' | 'error' | 'rate-limit' | 'empty'
 
 const DEVICES = {
@@ -14,7 +14,7 @@ const DEVICES = {
 } as const
 
 const SORTS: { id: SortId; label: string }[] = [
-  { id: 'popularity', label: 'Popular' },
+  { id: 'views', label: 'Popular' },
   { id: 'toplist', label: 'Top' },
   { id: 'date_added', label: 'Newest' },
   { id: 'random', label: 'Random' },
@@ -23,12 +23,20 @@ const SORTS: { id: SortId; label: string }[] = [
 const CHIPS: { id: string; label: string; categories: string; q?: string }[] = [
   { id: 'all', label: 'All', categories: '111' },
   { id: 'anime', label: 'Anime', categories: '010' },
-  { id: 'football', label: 'Football', categories: '100', q: 'football' },
-  { id: 'cars', label: 'Cars', categories: '100', q: 'car' },
-  { id: 'cartoon', label: 'Cartoon', categories: '100', q: 'cartoon' },
-  { id: 'gaming', label: 'Gaming', categories: '100', q: 'gaming' },
-  { id: 'dark-minimal', label: 'Dark/Minimal', categories: '100', q: 'minimal' },
   { id: 'nature', label: 'Nature', categories: '100', q: 'nature' },
+  { id: 'space', label: 'Space', categories: '100', q: 'space' },
+  { id: 'animals', label: 'Animals', categories: '100', q: 'animals' },
+  { id: 'abstract', label: 'Abstract', categories: '100', q: 'abstract' },
+  { id: 'architecture', label: 'Architecture', categories: '100', q: 'architecture' },
+  { id: 'cars', label: 'Cars', categories: '100', q: 'car' },
+  { id: 'motorcycles', label: 'Motorcycles', categories: '100', q: 'motorcycle' },
+  { id: 'football', label: 'Football', categories: '100', q: 'football' },
+  { id: 'gaming', label: 'Gaming', categories: '100', q: 'gaming' },
+  { id: 'movies', label: 'Movies', categories: '100', q: 'movie' },
+  { id: 'music', label: 'Music', categories: '100', q: 'music' },
+  { id: 'technology', label: 'Technology', categories: '100', q: 'technology' },
+  { id: 'cartoon', label: 'Cartoon', categories: '100', q: 'cartoon' },
+  { id: 'dark-minimal', label: 'Dark/Minimal', categories: '100', q: 'minimal' },
 ]
 
 interface WallpaperImage {
@@ -47,7 +55,7 @@ const QUERY_DEBOUNCE_MS = 400
 export default function WallpaperGallery() {
   const [device, setDevice] = useState<Device>('pc')
   const [chipId, setChipId] = useState('all')
-  const [sort, setSort] = useState<SortId>('popularity')
+  const [sort, setSort] = useState<SortId>('views')
   const [queryDraft, setQueryDraft] = useState('')
   const [query, setQuery] = useState('')
   const [items, setItems] = useState<WallpaperImage[]>([])
@@ -97,16 +105,39 @@ export default function WallpaperGallery() {
         const payload: unknown = await response.json()
         const wallpapers = parseWallpapers(payload)
         const meta = parseMeta(payload)
+        let endPage = targetPage
+        let endMore = targetPage * meta.perPage < meta.total
         if (mode === 'replace') {
-          setItems(wallpapers)
+          // Fill at least a 4x4 first screen: filtered queries can legitimately
+          // come back short, so append follow-up pages (bounded) until 16 tiles.
+          let merged = wallpapers
+          let nextPage = targetPage + 1
+          let guard = 0
+          while (merged.length < 16 && endMore && guard < 3) {
+            const nextParams = new URLSearchParams(params)
+            nextParams.set('page', String(nextPage))
+            const nextRes = await fetch(`/api/wallpapers?${nextParams.toString()}`, { signal: controller.signal })
+            if (nextRes.status === 429 || !nextRes.ok) break
+            const nextPayload: unknown = await nextRes.json()
+            const nextItems = parseWallpapers(nextPayload)
+            if (nextItems.length === 0) break
+            const nextMeta = parseMeta(nextPayload)
+            const seen = new Set(merged.map((item) => item.id))
+            merged = [...merged, ...nextItems.filter((item) => !seen.has(item.id))]
+            endMore = nextPage * nextMeta.perPage < nextMeta.total
+            endPage = nextPage
+            nextPage += 1
+            guard += 1
+          }
+          setItems(merged)
         } else {
           setItems((current) => {
             const seen = new Set(current.map((item) => item.id))
             return [...current, ...wallpapers.filter((item) => !seen.has(item.id))]
           })
         }
-        setPage(targetPage)
-        setHasMore(targetPage * meta.perPage < meta.total)
+        setPage(endPage)
+        setHasMore(endMore)
         setStatus(wallpapers.length === 0 && mode === 'replace' ? 'empty' : 'ready')
       } catch (error) {
         if (controller.signal.aborted) return
@@ -205,7 +236,7 @@ export default function WallpaperGallery() {
       <div className="mt-5" aria-live="polite">
         {status === 'loading' ? (
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
-            {Array.from({ length: 8 }, (_, index) => (
+            {Array.from({ length: 16 }, (_, index) => (
               <div key={index} className="animate-pulse rounded-[10px] bg-soft" style={{ aspectRatio: '16 / 9' }} />
             ))}
           </div>
