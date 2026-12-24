@@ -616,7 +616,7 @@
   {
     "slug": "wheel-spinner",
     "name": "Wheel Spinner",
-    "category": "Calculators",
+    "category": "Entertainment",
     "keywords": [
       "wheel",
       "spinner",
@@ -997,7 +997,7 @@
   {
     "slug": "coin-flip",
     "name": "Coin Flip",
-    "category": "Calculators",
+    "category": "Entertainment",
     "keywords": [
       "coin",
       "flip",
@@ -1011,7 +1011,7 @@
   {
     "slug": "dice-roller",
     "name": "Dice Roller",
-    "category": "Calculators",
+    "category": "Entertainment",
     "keywords": [
       "dice",
       "d6",
@@ -2015,7 +2015,7 @@
   {
     "slug": "random-movie-picker",
     "name": "Random Movie Picker",
-    "category": "Video & Audio",
+    "category": "Entertainment",
     "keywords": [
       "movie",
       "random",
@@ -2029,7 +2029,7 @@
   {
     "slug": "random-series-picker",
     "name": "Random Series Picker",
-    "category": "Video & Audio",
+    "category": "Entertainment",
     "keywords": [
       "series",
       "tv",
@@ -2043,7 +2043,7 @@
   {
     "slug": "random-anime-picker",
     "name": "Random Anime Picker",
-    "category": "Video & Audio",
+    "category": "Entertainment",
     "keywords": [
       "anime",
       "random",
@@ -2056,7 +2056,7 @@
   {
     "slug": "random-song-picker",
     "name": "Random Song Picker",
-    "category": "Video & Audio",
+    "category": "Entertainment",
     "keywords": [
       "song",
       "music",
@@ -2070,7 +2070,7 @@
   {
     "slug": "wallpapers",
     "name": "Wallpapers",
-    "category": "Images",
+    "category": "Entertainment",
     "keywords": [
       "wallpaper",
       "background",

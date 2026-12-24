@@ -15,6 +15,8 @@ interface MediaPickerProps {
   provider: ArtworkProvider
   shape: 'poster' | 'square'
   icon: LucideIcon
+  /** Genre filter pre-applied on load (SEO spokes) — exact dataset genre strings. */
+  initialGenres?: string[]
 }
 
 function chipClass(active: boolean): string {
@@ -29,8 +31,8 @@ function chipClass(active: boolean): string {
  * history, optional live cover art with a guaranteed offline fallback,
  * and ?pick=<id> share deep links. No uploads, no accounts, no tracking.
  */
-export default function MediaPicker({ slug, dataset, provider, shape, icon }: MediaPickerProps) {
-  const [selectedGenres, setSelectedGenres] = useState<string[]>([])
+export default function MediaPicker({ slug, dataset, provider, shape, icon, initialGenres = [] }: MediaPickerProps) {
+  const [selectedGenres, setSelectedGenres] = useState<string[]>(initialGenres)
   const [current, setCurrent] = useState<MediaPick | null>(null)
   const [art, setArt] = useState<ArtworkState>(IDLE_ART)
   const [unseen, setUnseen] = useState(dataset.length)
