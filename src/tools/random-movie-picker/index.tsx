@@ -3,11 +3,11 @@ import MediaPicker from '../../components/MediaPicker'
 import ToolLayout from '../../components/ToolLayout'
 import { MOVIE_PICKS } from './dataset'
 
-/** Movies have no reliable keyless CORS artwork source, so we go straight to the offline cover. */
+/** Live posters come from Wikipedia's page-image API; failures fall back to the themed cover. */
 export default function RandomMoviePicker() {
   return (
     <ToolLayout slug="random-movie-picker">
-      <MediaPicker slug="random-movie-picker" dataset={MOVIE_PICKS} provider="none" shape="poster" icon={Clapperboard} />
+      <MediaPicker slug="random-movie-picker" dataset={MOVIE_PICKS} provider="wikipedia" shape="poster" icon={Clapperboard} />
     </ToolLayout>
   )
 }

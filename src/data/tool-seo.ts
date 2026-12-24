@@ -2975,7 +2975,7 @@ export const TOOL_SEO: Record<string, ToolSeoEntry> = {
       {
         question: 'Do the movie lookups upload anything or need an account?',
         answer:
-          'No. The film pool ships with the page and picking runs entirely in your browser with zero network calls — no upload, no account, no tracking.',
+          'No. The film pool ships with the page and picking runs entirely in your browser. Optional poster art is looked up on Wikipedia when you pick — if that is slow or blocked, a themed offline cover is shown instead.',
       },
       {
         question: 'How do I share a pick?',

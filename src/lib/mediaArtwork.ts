@@ -9,7 +9,7 @@
  */
 import type { MediaPick } from './mediaTypes'
 
-export type ArtworkProvider = 'anilist' | 'tvmaze' | 'itunes' | 'none'
+export type ArtworkProvider = 'anilist' | 'tvmaze' | 'itunes' | 'wikipedia' | 'none'
 
 const TIMEOUT_MS = 2500
 
@@ -54,6 +54,31 @@ async function tvmazeArtwork(title: string, signal: AbortSignal): Promise<string
   return httpsUrl(data.image.original)
 }
 
+async function wikipediaArtwork(pick: MediaPick, signal: AbortSignal): Promise<string | null> {
+  const params = new URLSearchParams({
+    action: 'query',
+    format: 'json',
+    formatversion: '2',
+    origin: '*',
+    generator: 'search',
+    gsrsearch: `${pick.title} ${pick.year} film`,
+    gsrlimit: '1',
+    prop: 'pageimages',
+    piprop: 'thumbnail',
+    pithumbsize: '600',
+    // Film posters are non-free fair-use images — excluded by default.
+    pilicense: 'any',
+  })
+  const res = await fetch(`https://en.wikipedia.org/w/api.php?${params.toString()}`, { signal })
+  if (!res.ok) return null
+  const data: unknown = await res.json()
+  if (!isRecord(data) || !isRecord(data.query) || !Array.isArray(data.query.pages)) return null
+  const first = data.query.pages[0]
+  if (!isRecord(first) || !isRecord(first.thumbnail)) return null
+  const url = httpsUrl(first.thumbnail.source)
+  return url === null ? null : url.split('?')[0]
+}
+
 async function itunesArtwork(pick: MediaPick, signal: AbortSignal): Promise<string | null> {
   const term = encodeURIComponent(`${pick.creator} ${pick.title}`)
   const res = await fetch(`https://itunes.apple.com/search?term=${term}&entity=song&limit=1`, { signal })
@@ -88,6 +113,7 @@ export async function fetchArtwork(
     let url: string | null = null
     if (provider === 'anilist') url = await anilistArtwork(pick.title, controller.signal)
     else if (provider === 'tvmaze') url = await tvmazeArtwork(pick.title, controller.signal)
+    else if (provider === 'wikipedia') url = await wikipediaArtwork(pick, controller.signal)
     else url = await itunesArtwork(pick, controller.signal)
     if (controller.signal.aborted) return null
     cache.set(key, url)
