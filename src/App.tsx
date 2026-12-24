@@ -2,11 +2,13 @@ import { lazy, Suspense, useEffect } from 'react'
 import type { ComponentType, LazyExoticComponent } from 'react'
 import Layout from './components/Layout'
 import { findTool, tools } from './data/tools'
+import { findSpoke } from './data/seo-spokes'
 import { recordVisit } from './lib/favorites'
 import { usePath } from './lib/router'
 import { useDocumentMeta } from './lib/seo'
 import Home from './pages/Home'
 import NotFound from './pages/NotFound'
+import SpokePage from './pages/Spoke'
 
 // Built once at module scope so each tool's lazy component stays stable across renders.
 const lazyPages = new Map<string, LazyExoticComponent<ComponentType>>(
@@ -26,16 +28,32 @@ export default function App() {
   useDocumentMeta(path)
 
   // Track recently used tools as soon as a tool route opens (shell-level routing
-  // state — the tool components themselves stay unaware of it).
+  // state — the tool components themselves stay unaware of it). Spoke landing
+  // pages credit their hub tool.
   useEffect(() => {
-    const tool = findTool(path.slice(1))
-    if (tool) recordVisit(tool.slug)
+    const slug = path.slice(1)
+    const tool = findTool(slug)
+    if (tool) {
+      recordVisit(tool.slug)
+      return
+    }
+    const spoke = findSpoke(slug)
+    if (spoke) recordVisit(spoke.hubSlug)
   }, [path])
 
   if (path === '/') {
     return (
       <Layout>
         <Home />
+      </Layout>
+    )
+  }
+
+  const spoke = findSpoke(path.slice(1))
+  if (spoke) {
+    return (
+      <Layout>
+        <SpokePage spoke={spoke} />
       </Layout>
     )
   }

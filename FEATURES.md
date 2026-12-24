@@ -16,9 +16,10 @@ Living feature catalog for [allin1place.app](https://allin1place.app) — a 100%
 | Breadcrumbs + `BreadcrumbList` JSON-LD | `src/components/Breadcrumbs.tsx` | Every tool page renders a visible `Home › Category › Tool` trail; prerendered shells inline valid `BreadcrumbList` schema (`https://allin1place.app` URLs, zero query strings) and category pills carry matching `#category-*` anchors on the homepage. |
 | Related Tools crawl graph | `src/components/RelatedTools.tsx` | 4–6 internal-link cards under every tool page — curated cross-category pairings (e.g. `/wallpapers` ↔ image/anime tools) plus same-category siblings, never linking to the current tool. |
 | `WebApplication` JSON-LD | `vite.config.ts` (`seoPrerender`) | Each prerendered tool shell inlines compact `WebApplication` schema (name, clean URL, `applicationCategory`, `offers` $0 USD, `operatingSystem: Any`) for rich results without client-bundle cost. |
+| SEO spoke landing pages | `src/data/seo-spokes.ts`, `src/pages/Spoke.tsx` | 10 prerendered programmatic landing pages (155 tools + 10 spokes) that pre-filter an existing hub tool — 4 wallpaper categories + phone portrait under `/wallpapers/*`, and horror / sci-fi / comedy + shonen / slice-of-life under the random pickers. Unique titles, descriptions, h1s and self-canonicals with hub breadcrumbs, sibling-spoke links and `FAQPage` JSON-LD — zero backend duplication. |
 | Branding | `public/logo.png`, `index.html`, `src/components/Layout.tsx` | Site logo in the navbar, favicon and apple-touch-icon. |
-| Prerendered SEO shells | `vite.config.ts` (`seoPrerender`) | Build writes 155 crawler-ready route shells with unique `<title>`, meta description, self-canonical + OG tags and visible-matching `FAQPage` JSON-LD. |
-| Sitemap & robots generator | `vite.config.ts` | Build-time generation of `dist/sitemap.xml` (home + 155 tools) and `dist/robots.txt` from the registry. |
+| Prerendered SEO shells | `vite.config.ts` (`seoPrerender`) | Build writes 155 crawler-ready tool route shells plus 10 spoke shells, each with a unique `<title>`, meta description, self-canonical + OG tags and visible-matching `FAQPage` JSON-LD. |
+| Sitemap & robots generator | `vite.config.ts` | Build-time generation of `dist/sitemap.xml` (home + 155 tools + 10 spokes) and `dist/robots.txt` from the registry. |
 | Browser extension | `extension/` | Manifest V3 quick-tools extension (popup + background); catalog synced from the registry with `node extension/sync-tools.mjs`, base URL in `extension/config.js`. |
 
 ## Tool Catalog (155 tools)
@@ -218,6 +219,25 @@ Living feature catalog for [allin1place.app](https://allin1place.app) — a 100%
 | 40 | Interest Rate Comparison | `/interest-rate-comparison` | Compare two loan offers side by side. |
 | 41 | Stopwatch | `/stopwatch` | Lap stopwatch with split times. |
 
+## SEO Spoke Landing Pages (10)
+
+Programmatic landing pages defined in [`src/data/seo-spokes.ts`](src/data/seo-spokes.ts). They are **not** tools: each one reuses its hub tool's lazy client with a pre-applied filter, so the registry (and `extension/tools.json`) stays at 155 while search engines get a focused page per intent.
+
+| # | Route | Hub tool | Pre-applied filter |
+| --- | --- | --- | --- |
+| 1 | `/wallpapers/anime` | Wallpapers | Anime category, PC widescreen |
+| 2 | `/wallpapers/cars` | Wallpapers | Cars category, PC widescreen |
+| 3 | `/wallpapers/football` | Wallpapers | Football category, PC widescreen |
+| 4 | `/wallpapers/dark-minimal` | Wallpapers | Dark/Minimal category, PC widescreen |
+| 5 | `/wallpapers/phone` | Wallpapers | Phone (portrait 9x16, 9x19.5, 10x16) |
+| 6 | `/random-movie-picker/horror` | Random Movie Picker | Horror genre filter |
+| 7 | `/random-movie-picker/sci-fi` | Random Movie Picker | Sci-Fi genre filter |
+| 8 | `/random-movie-picker/comedy` | Random Movie Picker | Comedy genre filter |
+| 9 | `/random-anime-picker/shonen` | Random Anime Picker | Shonen genre filter |
+| 10 | `/random-anime-picker/slice-of-life` | Random Anime Picker | Slice of Life genre filter |
+
+Every spoke carries a unique `<title>` / meta description / `<h1>` / canonical, `Home › Hub › Spoke` breadcrumbs with `BreadcrumbList` JSON-LD, `FAQPage` JSON-LD, internal links to its hub and sibling spokes via the shared Related Tools grid, and is listed in `sitemap.xml`.
+
 ---
 
-**Total tools:** 155 · **Last updated:** 2026-12-24 · Registry of record: [`src/data/tools.ts`](src/data/tools.ts) · Browser-extension catalog: [`extension/tools.json`](extension/tools.json) (regenerate with `node extension/sync-tools.mjs`).
+**Total tools:** 155 (+ 10 SEO spoke landing pages) · **Last updated:** 2026-12-24 · Registry of record: [`src/data/tools.ts`](src/data/tools.ts) · Spoke registry: [`src/data/seo-spokes.ts`](src/data/seo-spokes.ts) · Browser-extension catalog: [`extension/tools.json`](extension/tools.json) (regenerate with `node extension/sync-tools.mjs`).

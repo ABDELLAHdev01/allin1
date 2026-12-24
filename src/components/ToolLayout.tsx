@@ -10,31 +10,48 @@ import { TOOL_SEO } from '../data/tool-seo'
 import { useBookmarkHint } from '../lib/favorites'
 import { Link } from '../lib/router'
 
+export interface ToolSpokeContext {
+  /** Spoke path without leading/trailing slash, e.g. "wallpapers/anime". */
+  path: string
+  /** Unique spoke h1 — replaces the hub tool's name as the page heading. */
+  h1: string
+  /** Unique intro copy — replaces the hub tool's SEO intro. */
+  intro: string
+  /** Spoke-specific FAQs — replace the hub tool's FAQ block. */
+  faqs: { question: string; answer: string }[]
+}
+
 export interface ToolLayoutProps {
   slug: string
   children: ReactNode
   /** Optional right rail; rendered sticky on lg screens (e.g. sidebar ad). */
   sidebar?: ReactNode
+  /** Present on SEO spoke landing pages: swaps h1/intro/FAQ + breadcrumb trail. */
+  spoke?: ToolSpokeContext
 }
 
 /** Shared workspace card that every tool renders its controls and output in. */
 export const toolPanel = 'mt-6 rounded-[14px] border border-line bg-surface p-5 shadow-[0_1px_2px_#171b3310] sm:p-6'
 
-export default function ToolLayout({ slug, children, sidebar }: ToolLayoutProps) {
+export default function ToolLayout({ slug, children, sidebar, spoke }: ToolLayoutProps) {
   const tool = findTool(slug)
   if (!tool) throw new Error(`ToolLayout: no tool registered for slug "${slug}"`)
   const seoEntry = TOOL_SEO[slug]
+  const faqs = spoke ? spoke.faqs : seoEntry?.faqs
+  const faqHeadingId = spoke ? `${slug}-${spoke.path.replace(/\//g, '-')}-faq` : `${slug}-faq-heading`
   const hint = useBookmarkHint()
   return (
     <main className={`${shell} pb-12 pt-5`}>
-      <Breadcrumbs tool={tool} />
+      <Breadcrumbs tool={tool} spoke={spoke ? { path: spoke.path, label: spoke.h1 } : undefined} />
       <Link href="/" className="inline-flex min-h-11 items-center gap-2 rounded-md text-sm font-semibold text-muted hover:text-accent">
         <ArrowLeft size={17} strokeWidth={1.7} aria-hidden="true" /> Back to tools
       </Link>
       <div className={sidebar ? 'mt-4 grid items-start gap-6 lg:grid-cols-[minmax(0,3fr)_minmax(230px,1fr)]' : 'mt-4'}>
         <div>
           <div className="flex flex-wrap items-center gap-x-3">
-            <h1 className="text-[clamp(2.25rem,5vw,3.25rem)] font-extrabold leading-tight tracking-[-0.065em]">{tool.name}</h1>
+            <h1 className="text-[clamp(2.25rem,5vw,3.25rem)] font-extrabold leading-tight tracking-[-0.065em]">
+              {spoke ? spoke.h1 : tool.name}
+            </h1>
             <FavoriteStar slug={slug} />
           </div>
           <p className="mb-3 mt-2 text-base text-muted">{tool.shortDescription}</p>
@@ -47,15 +64,19 @@ export default function ToolLayout({ slug, children, sidebar }: ToolLayoutProps)
               <Zap size={13} aria-hidden="true" /> Runs on Cloudflare edge
             </Badge>
           )}
-          {seoEntry?.intro ? <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted">{seoEntry.intro}</p> : null}
+          {spoke ? (
+            <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted">{spoke.intro}</p>
+          ) : (
+            seoEntry?.intro || null
+          )}
           {children}
-          {seoEntry && seoEntry.faqs.length > 0 ? (
-            <section aria-labelledby={`${slug}-faq-heading`} className="mt-10">
-              <h2 id={`${slug}-faq-heading`} className="text-lg font-bold text-ink">
+          {faqs && faqs.length > 0 ? (
+            <section aria-labelledby={faqHeadingId} className="mt-10">
+              <h2 id={faqHeadingId} className="text-lg font-bold text-ink">
                 Frequently asked questions
               </h2>
               <div className="mt-3 space-y-4">
-                {seoEntry.faqs.map((faq) => (
+                {faqs.map((faq) => (
                   <div key={faq.question}>
                     <h3 className="text-sm font-semibold text-ink">{faq.question}</h3>
                     <p className="mt-1 text-sm leading-relaxed text-muted">{faq.answer}</p>

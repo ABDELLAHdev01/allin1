@@ -4,6 +4,7 @@ import { defineConfig, type Plugin } from 'vite'
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 import { TOOL_SEO } from './src/data/tool-seo'
+import { SEO_SPOKES } from './src/data/seo-spokes'
 
 function escapeHtml(value: string): string {
   return value.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
@@ -52,6 +53,7 @@ function seoPrerender(): Plugin {
       }
       const titles = new Set<string>()
       const meta = toolMeta()
+      const spokesWritten: string[] = []
       for (const [slug, seo] of Object.entries(TOOL_SEO)) {
         if (titles.has(seo.title)) throw new Error(`seo-prerender: duplicate title "${seo.title}"`)
         titles.add(seo.title)
@@ -108,10 +110,69 @@ function seoPrerender(): Plugin {
         writeFileSync(join(routeDir, 'index.html'), html)
       }
 
+      // Programmatic spoke landing pages — unique metadata over pre-filtered
+      // hub tools (Breadcrumbs point back at the hub instead of a category).
+      for (const spoke of SEO_SPOKES) {
+        if (titles.has(spoke.title)) throw new Error(`seo-prerender: duplicate title "${spoke.title}"`)
+        titles.add(spoke.title)
+        const hub = meta.get(spoke.hubSlug)
+        const spokeBreadcrumbLd = {
+          '@context': 'https://schema.org',
+          '@type': 'BreadcrumbList',
+          itemListElement: [
+            { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://allin1place.app/' },
+            {
+              '@type': 'ListItem',
+              position: 2,
+              name: hub?.name ?? spoke.hubSlug,
+              item: `https://allin1place.app/${spoke.hubSlug}`,
+            },
+            { '@type': 'ListItem', position: 3, name: spoke.h1, item: `https://allin1place.app/${spoke.path}` },
+          ],
+        }
+        const spokeWebAppLd = {
+          '@context': 'https://schema.org',
+          '@type': 'WebApplication',
+          name: spoke.h1,
+          url: `https://allin1place.app/${spoke.path}`,
+          applicationCategory: APPLICATION_CATEGORY[hub?.category ?? 'Images'] ?? 'UtilitiesApplication',
+          operatingSystem: 'Any',
+          offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+        }
+        const spokeFaqLd = {
+          '@context': 'https://schema.org',
+          '@type': 'FAQPage',
+          mainEntity: spoke.faqs.map((faq) => ({
+            '@type': 'Question',
+            name: faq.question,
+            acceptedAnswer: { '@type': 'Answer', text: faq.answer },
+          })),
+        }
+        const spokeUrl = `https://allin1place.app/${spoke.path}`
+        let html = template
+          .replace(/<title>.*<\/title>/, () => `<title>${escapeHtml(spoke.title)}</title>`)
+          .replace(/<meta name="description" content="[^"]*"/, () => `<meta name="description" content="${escapeHtml(spoke.description)}"`)
+          .replace(/<link rel="canonical" href="[^"]*"/, () => `<link rel="canonical" href="${spokeUrl}"`)
+          .replace(/<meta property="og:title" content="[^"]*"/, () => `<meta property="og:title" content="${escapeHtml(spoke.title)}"`)
+          .replace(/<meta property="og:description" content="[^"]*"/, () => `<meta property="og:description" content="${escapeHtml(spoke.description)}"`)
+          .replace(/<meta property="og:url" content="[^"]*"/, () => `<meta property="og:url" content="${spokeUrl}"`)
+        html = html.replace(
+          '</head>',
+          () =>
+            `  <script type="application/ld+json" id="ld-breadcrumbs">${JSON.stringify(spokeBreadcrumbLd)}</script>\n` +
+            `  <script type="application/ld+json" id="ld-webapp">${JSON.stringify(spokeWebAppLd)}</script>\n` +
+            `  <script type="application/ld+json">${JSON.stringify(spokeFaqLd)}</script>\n  </head>`,
+        )
+        const routeDir = join(distDir, spoke.path)
+        mkdirSync(routeDir, { recursive: true })
+        writeFileSync(join(routeDir, 'index.html'), html)
+        spokesWritten.push(spoke.path)
+      }
+
       // Single-source-of-truth sitemap + robots generated from the same registry
       // so new tools can never drift from the crawlable route list.
       const slugs = Object.keys(TOOL_SEO)
-      const urls = ['/', ...slugs.map((entry) => `/${entry}`)]
+      const urls = ['/', ...slugs.map((entry) => `/${entry}`), ...spokesWritten.map((entry) => `/${entry}`)]
       const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls
         .map((path) => `  <url><loc>https://allin1place.app${path === '/' ? '/' : path}</loc></url>`)
         .join('\n')}\n</urlset>\n`
@@ -120,7 +181,7 @@ function seoPrerender(): Plugin {
         join(distDir, 'robots.txt'),
         `User-agent: *\nAllow: /\n\nSitemap: https://allin1place.app/sitemap.xml\n`,
       )
-      console.log(`[seo-prerender] wrote ${slugs.length} route shells with unique metadata`)
+      console.log(`[seo-prerender] wrote ${slugs.length} route shells + ${spokesWritten.length} spoke shells with unique metadata`)
     },
   }
 }

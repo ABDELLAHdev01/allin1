@@ -1,6 +1,7 @@
 import { useEffect } from 'react'
 import { findTool } from '../data/tools'
 import { TOOL_SEO } from '../data/tool-seo'
+import { findSpoke } from '../data/seo-spokes'
 
 export const SITE_URL = 'https://allin1place.app'
 export const SITE_NAME = 'allin1place.app'
@@ -37,6 +38,7 @@ function toolTitleSuffix(tool: NonNullable<ReturnType<typeof findTool>>): string
 export function useDocumentMeta(path: string): void {
   useEffect(() => {
     const slug = path === '/' ? undefined : path.slice(1)
+    const spoke = slug === undefined ? undefined : findSpoke(slug)
     const tool = slug === undefined ? undefined : findTool(slug)
     const seo = slug === undefined ? undefined : TOOL_SEO[slug]
     const fallbackTitle = tool === undefined ? (path === '/' ? HOME_TITLE : NOT_FOUND_TITLE) : `${tool.name} — ${tool.shortDescription}`
@@ -44,8 +46,8 @@ export function useDocumentMeta(path: string): void {
       tool === undefined
         ? HOME_DESCRIPTION
         : `${tool.shortDescription} ${toolTitleSuffix(tool)}`
-    const title = seo?.title ?? fallbackTitle
-    const description = seo?.description ?? fallbackDescription
+    const title = spoke?.title ?? seo?.title ?? fallbackTitle
+    const description = spoke?.description ?? seo?.description ?? fallbackDescription
     const url = `${SITE_URL}${path}`
 
     document.title = title

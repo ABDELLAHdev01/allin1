@@ -51,10 +51,17 @@ interface WallpaperImage {
 
 const QUERY_DEBOUNCE_MS = 400
 
+export interface WallpaperGalleryProps {
+  /** Pre-applied device orientation (SEO spokes default to PC). */
+  initialDevice?: 'pc' | 'phone'
+  /** Pre-applied category chip id (SEO spokes) — must match a CHIPS entry. */
+  initialChipId?: string
+}
+
 /** Searchable SFW wallpaper gallery backed by the same-origin /api/wallpapers edge proxy. */
-export default function WallpaperGallery() {
-  const [device, setDevice] = useState<Device>('pc')
-  const [chipId, setChipId] = useState('all')
+export default function WallpaperGallery({ initialDevice = 'pc', initialChipId = 'all' }: WallpaperGalleryProps = {}) {
+  const [device, setDevice] = useState<Device>(initialDevice)
+  const [chipId, setChipId] = useState(() => (CHIPS.some((entry) => entry.id === initialChipId) ? initialChipId : 'all'))
   const [sort, setSort] = useState<SortId>('views')
   const [queryDraft, setQueryDraft] = useState('')
   const [query, setQuery] = useState('')
