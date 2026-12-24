@@ -1,6 +1,6 @@
 import type { ComponentType } from 'react'
 import type { LucideIcon } from 'lucide-react'
-import { Activity, AlignLeft, AppWindow, ArrowDownUp, ArrowLeftRight, Baby, Banknote, Binary, Braces, Cake, Calendar, CalendarClock, CalendarHeart, CaseSensitive, CircleDot, Clock3, CodeXml, Coins, CopyPlus, Crop, Dices, Eraser, FileCog, FileDiff, FileDown, FileX, Fingerprint, FileImage, Flame, Frame, Gauge, Ghost, GitCompare, AudioLines, Globe, Hash, HeartPulse, Image as ImageIcon, KeyRound, Layers, Link, ListOrdered, Lock, Network, Orbit, Palette, Paperclip, PenLine, Percent, Pipette, QrCode, Ratio, Receipt, Regex, Repeat, RotateCcwSquare, RotateCw, Ruler, Scaling, Scissors, Shrink, ShieldCheck, Sigma, SlidersHorizontal, Stamp, Table, Tag, TextQuote, Timer, TrendingUp, User, Users, Volume2, VolumeX, Waypoints, Film, FileText, Wand, Grid2x2, LayoutTemplate, ReplaceAll, BookOpenCheck, ChartBar, AudioWaveform, Landmark, Languages, SpellCheck, EyeOff, ZoomIn, Combine, LayoutGrid, Info, FileStack, FileCheck, FileSearch, Minimize2, Monitor, Contrast, PiggyBank, Download, Fuel, Armchair, House, Zap, Moon, Droplets, Flower2, GraduationCap, Dumbbell, CalendarPlus, CalendarCheck2, Footprints, Hourglass, Scale, FastForward, Volume1 } from 'lucide-react'
+import { Activity, AlignLeft, AppWindow, ArrowDownUp, ArrowLeftRight, Baby, Banknote, Binary, Braces, Cake, Calendar, CalendarClock, CalendarHeart, CaseSensitive, CircleDot, Clock3, CodeXml, Coins, CopyPlus, Crop, Dices, Eraser, FileCog, FileDiff, FileDown, FileX, Fingerprint, FileImage, Flame, Frame, Gauge, Ghost, GitCompare, AudioLines, Globe, Hash, HeartPulse, Image as ImageIcon, KeyRound, Layers, Link, ListOrdered, Lock, Network, Orbit, Palette, Paperclip, PenLine, Percent, Pipette, QrCode, Ratio, Receipt, Regex, Repeat, RotateCcwSquare, RotateCw, Ruler, Scaling, Scissors, Shrink, ShieldCheck, Sigma, SlidersHorizontal, Stamp, Table, Tag, TextQuote, Timer, TrendingUp, User, Users, Volume2, VolumeX, Waypoints, Film, FileText, Wand, Grid2x2, LayoutTemplate, ReplaceAll, BookOpenCheck, ChartBar, AudioWaveform, Landmark, Languages, SpellCheck, EyeOff, ZoomIn, Combine, LayoutGrid, Info, FileStack, FileCheck, FileSearch, Minimize2, Monitor, Contrast, PiggyBank, Download, Fuel, Armchair, House, Zap, Moon, Droplets, Flower2, GraduationCap, Dumbbell, CalendarPlus, CalendarCheck2, Footprints, Hourglass, Scale, FastForward, Volume1, Clapperboard, Tv, Sparkles, Music } from 'lucide-react'
 
 export const categories = ['All', 'PDF', 'Images', 'Video & Audio', 'Network', 'Text', 'Security', 'Dev', 'Calculators'] as const
 export type Category = (typeof categories)[number]
@@ -1523,6 +1523,46 @@ export const tools: Tool[] = [
     icon: Volume1,
     mode: 'client',
     component: () => import('../tools/audio-fade'),
+  },
+  {
+    slug: 'random-movie-picker',
+    name: 'Random Movie Picker',
+    shortDescription: 'Pick a random movie when you cannot decide.',
+    category: 'Video & Audio',
+    keywords: ['movie', 'random', 'picker', 'film', 'what to watch', 'roulette', 'decider'],
+    icon: Clapperboard,
+    mode: 'client',
+    component: () => import('../tools/random-movie-picker'),
+  },
+  {
+    slug: 'random-series-picker',
+    name: 'Random Series Picker',
+    shortDescription: 'Pick a random TV series to binge next.',
+    category: 'Video & Audio',
+    keywords: ['series', 'tv', 'show', 'random', 'picker', 'binge', 'what to watch'],
+    icon: Tv,
+    mode: 'client',
+    component: () => import('../tools/random-series-picker'),
+  },
+  {
+    slug: 'random-anime-picker',
+    name: 'Random Anime Picker',
+    shortDescription: 'Pick a random anime series or film.',
+    category: 'Video & Audio',
+    keywords: ['anime', 'random', 'picker', 'manga', 'watchlist', 'roulette'],
+    icon: Sparkles,
+    mode: 'client',
+    component: () => import('../tools/random-anime-picker'),
+  },
+  {
+    slug: 'random-song-picker',
+    name: 'Random Song Picker',
+    shortDescription: 'Pick a random song from a curated hit pool.',
+    category: 'Video & Audio',
+    keywords: ['song', 'music', 'random', 'picker', 'shuffle', 'playlist', 'roulette'],
+    icon: Music,
+    mode: 'client',
+    component: () => import('../tools/random-song-picker'),
   },
 ]
 
