@@ -3071,4 +3071,33 @@ export const TOOL_SEO: Record<string, ToolSeoEntry> = {
       },
     ],
   },
+  'wallpapers': {
+    title: 'Wallpapers — Free SFW Wallpapers for PC & Phone, Filtered by Resolution',
+    description:
+      'Search and download thousands of free SFW wallpapers for PC and phone — anime, cars, gaming, nature and more, filtered by aspect ratio and resolution. No sign-up, nothing uploaded.',
+    intro:
+      'Need a new desktop background or phone lock screen? Browse safe-for-work wallpapers from a 200,000+ image catalog with PC (16x9, 16x10, 21x9) and Phone (9x16, 9x19.5, 10x16) orientation presets, quick categories like Anime, Cars, Gaming and Nature, popular/top/newest sorting, full-size previews with tags and one-click download.',
+    faqs: [
+      {
+        question: 'Are the wallpapers safe for work?',
+        answer:
+          'Yes — every search is hard-filtered to purity 100 (safe for work) on the server side before results reach your browser, so the gallery stays office- and family-friendly.',
+      },
+      {
+        question: 'Which sizes and devices are supported?',
+        answer:
+          'PC mode defaults to widescreen 16x9, 16x10 and 21x9 wallpapers at 1920x1080 or larger. Phone mode switches to portrait 9x16, 9x19.5 and 10x16 at 1080x1920 or larger.',
+      },
+      {
+        question: 'Where do the wallpapers come from?',
+        answer:
+          'Results come from the Wallhaven community catalog through a small cached edge proxy that only forwards safe-for-work searches. Thumbnails and full images load straight from Wallhaven.',
+      },
+      {
+        question: 'Do I need an account or pay for downloads?',
+        answer:
+          'No — browsing and downloading is free and anonymous. Every wallpaper has a Download button and an Open original link that goes to its full-resolution file.',
+      },
+    ],
+  },
 }

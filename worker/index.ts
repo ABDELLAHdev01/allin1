@@ -9,6 +9,7 @@
  *   GET  /api/rdap         — domain registration lookup via RDAP (rdap.org)
  *   GET  /api/http-status  — safe status check with redirect chain summary
  *   GET  /api/username     — handle availability on public profile endpoints
+ *   GET  /api/wallpapers   — SFW wallpaper search via Wallhaven API v1 (purity=100)
  *
  * All /api/speed/* responses carry `Cache-Control: no-store`. The worker is
  * stateless: nothing is logged, persisted or analysed.
@@ -110,6 +111,8 @@ export default {
           return methodGuard(request, origin) ?? httpStatusLookup(url, origin)
         case '/api/username':
           return methodGuard(request, origin) ?? usernameCheck(url, origin)
+        case '/api/wallpapers':
+          return methodGuard(request, origin) ?? wallpaperSearch(url, origin)
         default:
           return fail(origin, 404, 'Not found — this worker only serves /api/* routes.')
       }
@@ -590,3 +593,108 @@ async function usernameCheck(url: URL, origin: string): Promise<Response> {
   const results = await Promise.all(USERNAME_PLATFORMS.map((platform) => checkPlatform(platform, raw)))
   return json({ username: raw, results }, origin, 200, NO_STORE)
 }
+
+// ---------------------------------------------------------------------------
+// /api/wallpapers — SFW wallpaper search proxy for Wallhaven API v1.
+// The upstream API sends no CORS headers, so browsers reach it through this
+// same-origin edge proxy. Only allow-listed query parameters are forwarded,
+// `purity=100` (SFW) is always forced, and responses cache for 5 minutes to
+// stay well inside the upstream's per-IP rate limit.
+// ---------------------------------------------------------------------------
+
+const WALLPAPER_CACHE = 'public, max-age=300'
+const WALLPAPER_UPSTREAM = 'https://wallhaven.cc/api/v1/search'
+const WALLPAPER_RATIOS = new Set(['16x9', '16x10', '21x9', '9x16', '9x19.5', '10x16'])
+const WALLPAPER_SORTS = new Set(['views', 'favorites', 'toplist', 'date_added', 'random'])
+const WALLPAPER_CATEGORIES = new Set(['100', '010', '110', '111'])
+
+interface WallpaperImage {
+  id: string
+  pageUrl: string
+  path: string
+  thumb: string
+  resolution: string
+  ratio: string
+  tags: string[]
+}
+
+function wallpaperSearch(url: URL, origin: string): Promise<Response> {
+  const ratios = (url.searchParams.get('ratios') ?? '')
+    .split(',')
+    .map((entry) => entry.trim())
+    .filter((entry) => entry !== '')
+  if (ratios.length === 0 || ratios.some((entry) => !WALLPAPER_RATIOS.has(entry))) {
+    return Promise.resolve(fail(origin, 400, `ratios must be a comma-separated list of ${[...WALLPAPER_RATIOS].join(', ')}.`))
+  }
+
+  const atleast = url.searchParams.get('atleast') ?? ''
+  if (!/^\d{3,4}x\d{3,4}$/.test(atleast)) {
+    return Promise.resolve(fail(origin, 400, 'atleast must look like 1920x1080.'))
+  }
+
+  const categories = url.searchParams.get('categories') ?? '111'
+  if (!WALLPAPER_CATEGORIES.has(categories)) {
+    return Promise.resolve(fail(origin, 400, 'Unsupported categories filter.'))
+  }
+
+  const sorting = url.searchParams.get('sorting') ?? 'views'
+  if (!WALLPAPER_SORTS.has(sorting)) {
+    return Promise.resolve(fail(origin, 400, `sorting must be one of ${[...WALLPAPER_SORTS].join(', ')}.`))
+  }
+
+  const q = (url.searchParams.get('q') ?? '').trim()
+  if (q.length > 100) return Promise.resolve(fail(origin, 400, 'Search query is too long.'))
+
+  const pageRaw = Number(url.searchParams.get('page') ?? '1')
+  const page = Number.isFinite(pageRaw) ? Math.min(Math.max(Math.floor(pageRaw), 1), 250) : 1
+
+  const upstream = new URL(WALLPAPER_UPSTREAM)
+  upstream.searchParams.set('purity', '100')
+  upstream.searchParams.set('ratios', ratios.join(','))
+  upstream.searchParams.set('atleast', atleast)
+  upstream.searchParams.set('categories', categories)
+  upstream.searchParams.set('sorting', sorting)
+  upstream.searchParams.set('page', String(page))
+  if (q !== '') upstream.searchParams.set('q', q)
+
+  return fetch(upstream, {
+    headers: { 'User-Agent': USER_AGENT },
+    signal: AbortSignal.timeout(UPSTREAM_TIMEOUT),
+  })
+    .then(async (response) => {
+      if (response.status === 429) return fail(origin, 429, 'Wallpaper search is rate-limited right now — try again in a minute.')
+      if (!response.ok) return fail(origin, 502, 'The wallpaper service could not be reached — try again shortly.')
+      const payload: unknown = await response.json()
+      return json({ wallpapers: extractWallpapers(payload), meta: wallpaperMeta(payload) }, origin, 200, WALLPAPER_CACHE)
+    })
+    .catch(() => fail(origin, 502, 'The wallpaper service could not be reached — try again shortly.'))
+}
+
+function extractWallpapers(payload: unknown): WallpaperImage[] {
+  const data = isRecord(payload) && Array.isArray(payload['data']) ? payload['data'].filter(isRecord) : []
+  const wallpapers: WallpaperImage[] = []
+  for (const entry of data) {
+    const id = typeof entry['id'] === 'string' ? entry['id'] : ''
+    const path = typeof entry['path'] === 'string' ? entry['path'] : ''
+    const pageUrl = typeof entry['url'] === 'string' ? entry['url'] : ''
+    const thumbs = isRecord(entry['thumbs']) ? entry['thumbs'] : {}
+    const thumb = typeof thumbs['large'] === 'string' ? thumbs['large'] : ''
+    const resolution = typeof entry['resolution'] === 'string' ? entry['resolution'] : ''
+    const ratio = typeof entry['ratio'] === 'string' ? entry['ratio'] : ''
+    if (id === '' || path === '' || thumb === '') continue
+    const tags = Array.isArray(entry['tags'])
+      ? entry['tags'].filter(isRecord).map((tag) => (typeof tag['name'] === 'string' ? tag['name'] : '')).filter((name) => name !== '')
+      : []
+    wallpapers.push({ id, pageUrl, path, thumb, resolution, ratio, tags })
+  }
+  return wallpapers
+}
+
+function wallpaperMeta(payload: unknown): { page: number; perPage: number; total: number } {
+  const meta = isRecord(payload) && isRecord(payload['meta']) ? payload['meta'] : {}
+  const page = typeof meta['current_page'] === 'number' ? meta['current_page'] : 1
+  const perPage = typeof meta['per_page'] === 'number' ? meta['per_page'] : 24
+  const total = typeof meta['total'] === 'number' ? meta['total'] : 0
+  return { page, perPage, total }
+}
+

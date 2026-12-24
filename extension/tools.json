@@ -2066,5 +2066,23 @@
       "playlist",
       "roulette"
     ]
+  },
+  {
+    "slug": "wallpapers",
+    "name": "Wallpapers",
+    "category": "Images",
+    "keywords": [
+      "wallpaper",
+      "background",
+      "desktop",
+      "phone",
+      "anime",
+      "cars",
+      "gaming",
+      "nature",
+      "minimal",
+      "4k",
+      "hd"
+    ]
   }
 ]
