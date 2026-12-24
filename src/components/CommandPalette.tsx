@@ -4,7 +4,7 @@ import { History, Pin, Search } from 'lucide-react'
 import { findTool, tools } from '../data/tools'
 import type { Tool } from '../data/tools'
 import { useFavorites, useRecentTools } from '../lib/favorites'
-import { navigate } from '../lib/router'
+import { navigate, usePath } from '../lib/router'
 
 /**
  * App-wide quick tool switcher (Ctrl+K / Cmd+K). One instance lives in the
@@ -39,6 +39,10 @@ export default function CommandPalette() {
   const inputRef = useRef<HTMLInputElement>(null)
   const favorites = useFavorites()
   const recentTools = useRecentTools()
+  // On the homepage the hero already owns a big search field above the fold —
+  // soften the navbar trigger to an icon-only button there to avoid two
+  // competing search affordances. Ctrl+K keeps working everywhere.
+  const onHome = usePath() === '/'
 
   const needle = query.trim().toLowerCase()
   const rows = useMemo<Row[]>(() => {
@@ -138,8 +142,8 @@ export default function CommandPalette() {
         className="inline-flex min-h-11 items-center gap-1.5 rounded-full border border-line bg-soft px-3 text-sm font-medium text-muted transition-colors hover:border-accent hover:text-accent"
       >
         <Search size={15} aria-hidden="true" />
-        <span className="hidden lg:inline">Search tools…</span>
-        <kbd className="hidden shrink-0 rounded-md border border-line bg-surface px-1.5 py-0.5 font-sans text-[11px] font-semibold text-muted lg:block">
+        <span className={onHome ? 'hidden' : 'hidden lg:inline'}>Search tools…</span>
+        <kbd className={`shrink-0 rounded-md border border-line bg-surface px-1.5 py-0.5 font-sans text-[11px] font-semibold text-muted ${onHome ? 'hidden' : 'hidden lg:block'}`}>
           Ctrl K
         </kbd>
       </button>

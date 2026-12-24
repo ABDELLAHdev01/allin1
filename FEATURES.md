@@ -17,6 +17,7 @@ Living feature catalog for [allin1place.app](https://allin1place.app) — a 100%
 | Related Tools crawl graph | `src/components/RelatedTools.tsx` | 4–6 internal-link cards under every tool page — curated cross-category pairings (e.g. `/wallpapers` ↔ image/anime tools) plus same-category siblings, never linking to the current tool. |
 | `WebApplication` JSON-LD | `vite.config.ts` (`seoPrerender`) | Each prerendered tool shell inlines compact `WebApplication` schema (name, clean URL, `applicationCategory`, `offers` $0 USD, `operatingSystem: Any`) for rich results without client-bundle cost. |
 | SEO spoke landing pages | `src/data/seo-spokes.ts`, `src/pages/Spoke.tsx` | 10 prerendered programmatic landing pages (155 tools + 10 spokes) that pre-filter an existing hub tool — 4 wallpaper categories + phone portrait under `/wallpapers/*`, and horror / sci-fi / comedy + shonen / slice-of-life under the random pickers. Unique titles, descriptions, h1s and self-canonicals with hub breadcrumbs, sibling-spoke links and `FAQPage` JSON-LD — zero backend duplication. |
+| Homepage directory polish | `src/pages/Home.tsx`, `src/components/ToolCard`-layout, `src/components/AdSlot.tsx`, `src/components/CommandPalette.tsx` | Uniform card heights with an `items-start justify-between` header (pin/arrow icons never overlap the title), the `Browser`/`Edge` badge on its own row, 2-line clamped descriptions, an `xl:grid-cols-4` grid, an `Entertainment` category chip (8 tools: Wallpapers, the 4 random pickers, Wheel Spinner, Coin Flip, Dice Roller), the ad placeholder hidden until a real ad unit is configured, and an icon-only navbar search trigger on the homepage while the hero search is visible. |
 | Branding | `public/logo.png`, `index.html`, `src/components/Layout.tsx` | Site logo in the navbar, favicon and apple-touch-icon. |
 | Prerendered SEO shells | `vite.config.ts` (`seoPrerender`) | Build writes 155 crawler-ready tool route shells plus 10 spoke shells, each with a unique `<title>`, meta description, self-canonical + OG tags and visible-matching `FAQPage` JSON-LD. |
 | Sitemap & robots generator | `vite.config.ts` | Build-time generation of `dist/sitemap.xml` (home + 155 tools + 10 spokes) and `dist/robots.txt` from the registry. |
@@ -48,7 +49,7 @@ Living feature catalog for [allin1place.app](https://allin1place.app) — a 100%
 | 18 | Flatten PDF Forms | `/flatten-pdf-forms` | Flatten fillable PDF form fields. |
 | 19 | PDF Text Search | `/pdf-text-search` | Search text across PDF pages. |
 
-### Images (26)
+### Images (25)
 
 | # | Tool | Route | Description |
 | --- | --- | --- | --- |
@@ -77,9 +78,8 @@ Living feature catalog for [allin1place.app](https://allin1place.app) — a 100%
 | 23 | Frames to GIF | `/frames-to-gif` | Turn images into an animated GIF. |
 | 24 | Image Collage Maker | `/image-collage` | Build grid collages from images. |
 | 25 | Image Metadata Viewer | `/image-metadata-viewer` | Inspect image type, size and markers. |
-| 26 | Wallpapers | `/wallpapers` | Browse and download SFW wallpapers for PC and phone. |
 
-### Video & Audio (15)
+### Video & Audio (11)
 
 | # | Tool | Route | Description |
 | --- | --- | --- | --- |
@@ -94,10 +94,19 @@ Living feature catalog for [allin1place.app](https://allin1place.app) — a 100%
 | 9 | Audio Normalizer | `/audio-normalizer` | Peak-normalize audio to a target level. |
 | 10 | Audio Speed Changer | `/audio-speed-changer` | Speed audio up or slow it down. |
 | 11 | Audio Fade In / Out | `/audio-fade` | Add fade-in and fade-out to audio. |
-| 12 | Random Movie Picker | `/random-movie-picker` | Pick a random movie when you cannot decide. |
-| 13 | Random Series Picker | `/random-series-picker` | Pick a random TV series to binge next. |
-| 14 | Random Anime Picker | `/random-anime-picker` | Pick a random anime series or film. |
-| 15 | Random Song Picker | `/random-song-picker` | Pick a random song from a curated hit pool. |
+
+### Entertainment (8)
+
+| # | Tool | Route | Description |
+| --- | --- | --- | --- |
+| 1 | Wallpapers | `/wallpapers` | Browse and download SFW wallpapers for PC and phone. |
+| 2 | Random Movie Picker | `/random-movie-picker` | Pick a random movie when you cannot decide. |
+| 3 | Random Series Picker | `/random-series-picker` | Pick a random TV series to binge next. |
+| 4 | Random Anime Picker | `/random-anime-picker` | Pick a random anime series or film. |
+| 5 | Random Song Picker | `/random-song-picker` | Pick a random song from a curated hit pool. |
+| 6 | Wheel Spinner | `/wheel-spinner` | Spin a wheel to pick a random name. |
+| 7 | Coin Flip | `/coin-flip` | Flip one or many fair coins. |
+| 8 | Dice Roller | `/dice-roller` | Roll any number of dice online. |
 
 ### Network (7)
 
@@ -173,7 +182,7 @@ Living feature catalog for [allin1place.app](https://allin1place.app) — a 100%
 | 18 | User-Agent Parser | `/user-agent-parser` | Parse a User-Agent into browser and OS. |
 | 19 | Color Contrast Checker | `/color-contrast-checker` | Check WCAG contrast between colors. |
 
-### Calculators (41)
+### Calculators (38)
 
 | # | Tool | Route | Description |
 | --- | --- | --- | --- |
@@ -185,39 +194,36 @@ Living feature catalog for [allin1place.app](https://allin1place.app) — a 100%
 | 6 | Discount Calculator | `/discount-calculator` | Sale price, savings and tax. |
 | 7 | Date Difference | `/date-difference-calculator` | Days, weeks and working days between dates. |
 | 8 | Random Number Generator | `/random-number-generator` | Cryptographically random numbers in a range. |
-| 9 | Wheel Spinner | `/wheel-spinner` | Spin a wheel to pick a random name. |
-| 10 | Countdown Timer | `/countdown-timer` | Set a timer with presets and alerts. |
-| 11 | BMI Calculator | `/bmi-calculator` | Check body mass index with categories. |
-| 12 | Calorie Calculator | `/calorie-calculator` | Work out BMR and daily calorie needs. |
-| 13 | Coin Flip | `/coin-flip` | Flip one or many fair coins. |
-| 14 | Dice Roller | `/dice-roller` | Roll any number of dice online. |
-| 15 | Team Splitter | `/team-splitter` | Split names into balanced teams. |
-| 16 | Due Date Calculator | `/due-date-calculator` | Estimate a pregnancy due date. |
-| 17 | Time Zone Converter | `/time-zone-converter` | Convert times across world time zones. |
-| 18 | Compound Interest Calculator | `/compound-interest-calculator` | Project savings growth with compound interest. |
-| 19 | Aspect Ratio Calculator | `/aspect-ratio-calculator` | Simplify screen and image ratios. |
-| 20 | Savings Goal Calculator | `/savings-goal-calculator` | See when you hit your savings goal. |
-| 21 | Download Time Calculator | `/download-time-calculator` | Estimate download time for a file size. |
-| 22 | Fuel Cost Calculator | `/fuel-cost-calculator` | Trip fuel needed and total cost. |
-| 23 | Hourly to Salary Calculator | `/hourly-to-salary-calculator` | Convert hourly pay to annual salary. |
-| 24 | Salary to Hourly Calculator | `/salary-to-hourly-calculator` | Convert annual salary to hourly pay. |
-| 25 | Retirement Calculator | `/retirement-calculator` | Project your retirement nest egg. |
-| 26 | Mortgage Calculator | `/mortgage-calculator` | Monthly payment and total interest. |
-| 27 | Electricity Cost Calculator | `/electricity-cost-calculator` | What your devices cost to run. |
-| 28 | Sleep Calculator | `/sleep-calculator` | Bedtimes by 90-minute sleep cycles. |
-| 29 | Water Intake Calculator | `/water-intake-calculator` | Your daily water target. |
-| 30 | Ovulation Calculator | `/ovulation-calculator` | Estimate ovulation and fertile days. |
-| 31 | GPA Calculator | `/gpa-calculator` | Weighted GPA on a 4.0 scale. |
-| 32 | Final Grade Calculator | `/grade-calculator` | Score needed on the final exam. |
-| 33 | Body Fat Calculator | `/body-fat-calculator` | Navy-method body fat estimate. |
-| 34 | One Rep Max Calculator | `/one-rep-max-calculator` | Estimate your 1RM from reps. |
-| 35 | Date Add Calculator | `/date-add-calculator` | Add or subtract time from a date. |
-| 36 | Week Number Calculator | `/week-number-calculator` | ISO week numbers, both directions. |
-| 37 | VAT Calculator | `/vat-calculator` | Add, remove or extract VAT. |
-| 38 | Pace Calculator | `/pace-calculator` | Running pace, speed and finish times. |
-| 39 | Time Clock Calculator | `/time-clock-calculator` | Total worked hours from time entries. |
-| 40 | Interest Rate Comparison | `/interest-rate-comparison` | Compare two loan offers side by side. |
-| 41 | Stopwatch | `/stopwatch` | Lap stopwatch with split times. |
+| 9 | Countdown Timer | `/countdown-timer` | Set a timer with presets and alerts. |
+| 10 | BMI Calculator | `/bmi-calculator` | Check body mass index with categories. |
+| 11 | Calorie Calculator | `/calorie-calculator` | Work out BMR and daily calorie needs. |
+| 12 | Team Splitter | `/team-splitter` | Split names into balanced teams. |
+| 13 | Due Date Calculator | `/due-date-calculator` | Estimate a pregnancy due date. |
+| 14 | Time Zone Converter | `/time-zone-converter` | Convert times across world time zones. |
+| 15 | Compound Interest Calculator | `/compound-interest-calculator` | Project savings growth with compound interest. |
+| 16 | Aspect Ratio Calculator | `/aspect-ratio-calculator` | Simplify screen and image ratios. |
+| 17 | Savings Goal Calculator | `/savings-goal-calculator` | See when you hit your savings goal. |
+| 18 | Download Time Calculator | `/download-time-calculator` | Estimate download time for a file size. |
+| 19 | Fuel Cost Calculator | `/fuel-cost-calculator` | Trip fuel needed and total cost. |
+| 20 | Hourly to Salary Calculator | `/hourly-to-salary-calculator` | Convert hourly pay to annual salary. |
+| 21 | Salary to Hourly Calculator | `/salary-to-hourly-calculator` | Convert annual salary to hourly pay. |
+| 22 | Retirement Calculator | `/retirement-calculator` | Project your retirement nest egg. |
+| 23 | Mortgage Calculator | `/mortgage-calculator` | Monthly payment and total interest. |
+| 24 | Electricity Cost Calculator | `/electricity-cost-calculator` | What your devices cost to run. |
+| 25 | Sleep Calculator | `/sleep-calculator` | Bedtimes by 90-minute sleep cycles. |
+| 26 | Water Intake Calculator | `/water-intake-calculator` | Your daily water target. |
+| 27 | Ovulation Calculator | `/ovulation-calculator` | Estimate ovulation and fertile days. |
+| 28 | GPA Calculator | `/gpa-calculator` | Weighted GPA on a 4.0 scale. |
+| 29 | Final Grade Calculator | `/grade-calculator` | Score needed on the final exam. |
+| 30 | Body Fat Calculator | `/body-fat-calculator` | Navy-method body fat estimate. |
+| 31 | One Rep Max Calculator | `/one-rep-max-calculator` | Estimate your 1RM from reps. |
+| 32 | Date Add Calculator | `/date-add-calculator` | Add or subtract time from a date. |
+| 33 | Week Number Calculator | `/week-number-calculator` | ISO week numbers, both directions. |
+| 34 | VAT Calculator | `/vat-calculator` | Add, remove or extract VAT. |
+| 35 | Pace Calculator | `/pace-calculator` | Running pace, speed and finish times. |
+| 36 | Time Clock Calculator | `/time-clock-calculator` | Total worked hours from time entries. |
+| 37 | Interest Rate Comparison | `/interest-rate-comparison` | Compare two loan offers side by side. |
+| 38 | Stopwatch | `/stopwatch` | Lap stopwatch with split times. |
 
 ## SEO Spoke Landing Pages (10)
 
@@ -225,16 +231,16 @@ Programmatic landing pages defined in [`src/data/seo-spokes.ts`](src/data/seo-sp
 
 | # | Route | Hub tool | Pre-applied filter |
 | --- | --- | --- | --- |
-| 1 | `/wallpapers/anime` | Wallpapers | Anime category, PC widescreen |
-| 2 | `/wallpapers/cars` | Wallpapers | Cars category, PC widescreen |
-| 3 | `/wallpapers/football` | Wallpapers | Football category, PC widescreen |
-| 4 | `/wallpapers/dark-minimal` | Wallpapers | Dark/Minimal category, PC widescreen |
-| 5 | `/wallpapers/phone` | Wallpapers | Phone (portrait 9x16, 9x19.5, 10x16) |
-| 6 | `/random-movie-picker/horror` | Random Movie Picker | Horror genre filter |
-| 7 | `/random-movie-picker/sci-fi` | Random Movie Picker | Sci-Fi genre filter |
-| 8 | `/random-movie-picker/comedy` | Random Movie Picker | Comedy genre filter |
-| 9 | `/random-anime-picker/shonen` | Random Anime Picker | Shonen genre filter |
-| 10 | `/random-anime-picker/slice-of-life` | Random Anime Picker | Slice of Life genre filter |
+| 39 | `/wallpapers/anime` | Wallpapers | Anime category, PC widescreen |
+| 40 | `/wallpapers/cars` | Wallpapers | Cars category, PC widescreen |
+| 41 | `/wallpapers/football` | Wallpapers | Football category, PC widescreen |
+| 42 | `/wallpapers/dark-minimal` | Wallpapers | Dark/Minimal category, PC widescreen |
+| 43 | `/wallpapers/phone` | Wallpapers | Phone (portrait 9x16, 9x19.5, 10x16) |
+| 44 | `/random-movie-picker/horror` | Random Movie Picker | Horror genre filter |
+| 45 | `/random-movie-picker/sci-fi` | Random Movie Picker | Sci-Fi genre filter |
+| 46 | `/random-movie-picker/comedy` | Random Movie Picker | Comedy genre filter |
+| 47 | `/random-anime-picker/shonen` | Random Anime Picker | Shonen genre filter |
+| 48 | `/random-anime-picker/slice-of-life` | Random Anime Picker | Slice of Life genre filter |
 
 Every spoke carries a unique `<title>` / meta description / `<h1>` / canonical, `Home › Hub › Spoke` breadcrumbs with `BreadcrumbList` JSON-LD, `FAQPage` JSON-LD, internal links to its hub and sibling spokes via the shared Related Tools grid, and is listed in `sitemap.xml`.
 

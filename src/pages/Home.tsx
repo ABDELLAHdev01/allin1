@@ -11,7 +11,7 @@ import { useFavorites, useRecentTools } from '../lib/favorites'
 import { Link } from '../lib/router'
 
 const cardClasses =
-  'group relative flex min-h-[92px] w-full items-center gap-3.5 rounded-[14px] border border-line bg-surface p-4 text-left shadow-[0_1px_2px_#171b3310] transition hover:border-accent/55 hover:bg-soft'
+  'group relative flex min-h-[92px] w-full items-start gap-3.5 rounded-[14px] border border-line bg-surface p-4 pr-12 text-left shadow-[0_1px_2px_#171b3310] transition hover:border-accent/55 hover:bg-soft'
 
 function ToolCard({ tool }: { tool: Tool }) {
   const Icon = tool.icon
@@ -22,19 +22,21 @@ function ToolCard({ tool }: { tool: Tool }) {
           <Icon size={20} strokeWidth={1.7} aria-hidden="true" />
         </span>
         <span className="min-w-0 flex-1">
-          <span className="flex flex-wrap items-center gap-x-2 gap-y-1 pr-5">
-            <span className="text-[15px] font-bold tracking-[-0.025em]">{tool.name}</span>
+          <span className="flex items-start justify-between gap-2">
+            <span className="line-clamp-1 text-[15px] font-bold tracking-[-0.025em]">{tool.name}</span>
+            <span className="shrink-0 text-muted transition-colors group-hover:text-accent" aria-hidden="true">
+              <ArrowForward />
+            </span>
+          </span>
+          <span className="mt-1 flex">
             <Badge tone={tool.mode === 'edge' ? 'accent' : 'neutral'}>{tool.mode === 'edge' ? 'Edge' : 'Browser'}</Badge>
           </span>
-          <span title={tool.shortDescription} className="mt-1 block truncate text-sm leading-[1.45] text-muted">
+          <span title={tool.shortDescription} className="mt-1.5 line-clamp-2 block text-sm leading-[1.45] text-muted">
             {tool.shortDescription}
           </span>
         </span>
-        <span className="absolute right-4 top-[18px] text-muted transition-colors group-hover:text-accent" aria-hidden="true">
-          <ArrowForward />
-        </span>
       </Link>
-      <FavoriteStar slug={tool.slug} className="absolute right-[40px] top-[7px] z-10" />
+      <FavoriteStar slug={tool.slug} className="absolute right-2 top-1/2 z-10 -translate-y-1/2" />
     </div>
   )
 }
@@ -189,7 +191,7 @@ export default function Home() {
           </p>
         </div>
         {visible.length ? (
-          <div className="grid auto-rows-fr grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid auto-rows-fr grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
             {visible.map((tool) => (
               <ToolCard key={tool.slug} tool={tool} />
             ))}

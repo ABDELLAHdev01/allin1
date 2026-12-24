@@ -2,7 +2,7 @@ import type { ComponentType } from 'react'
 import type { LucideIcon } from 'lucide-react'
 import { Activity, AlignLeft, AppWindow, ArrowDownUp, ArrowLeftRight, Baby, Banknote, Binary, Braces, Cake, Calendar, CalendarClock, CalendarHeart, CaseSensitive, CircleDot, Clock3, CodeXml, Coins, CopyPlus, Crop, Dices, Eraser, FileCog, FileDiff, FileDown, FileX, Fingerprint, FileImage, Flame, Frame, Gauge, Ghost, GitCompare, AudioLines, Globe, Hash, HeartPulse, Image as ImageIcon, KeyRound, Layers, Link, ListOrdered, Lock, Network, Orbit, Palette, Paperclip, PenLine, Percent, Pipette, QrCode, Ratio, Receipt, Regex, Repeat, RotateCcwSquare, RotateCw, Ruler, Scaling, Scissors, Shrink, ShieldCheck, Sigma, SlidersHorizontal, Stamp, Table, Tag, TextQuote, Timer, TrendingUp, User, Users, Volume2, VolumeX, Waypoints, Film, FileText, Wand, Grid2x2, LayoutTemplate, ReplaceAll, BookOpenCheck, ChartBar, AudioWaveform, Landmark, Languages, SpellCheck, EyeOff, ZoomIn, Combine, LayoutGrid, Info, FileStack, FileCheck, FileSearch, Minimize2, Monitor, Contrast, PiggyBank, Download, Fuel, Armchair, House, Zap, Moon, Droplets, Flower2, GraduationCap, Dumbbell, CalendarPlus, CalendarCheck2, Footprints, Hourglass, Scale, FastForward, Volume1, Clapperboard, Tv, Sparkles, Music, Wallpaper } from 'lucide-react'
 
-export const categories = ['All', 'PDF', 'Images', 'Video & Audio', 'Network', 'Text', 'Security', 'Dev', 'Calculators'] as const
+export const categories = ['All', 'PDF', 'Images', 'Video & Audio', 'Entertainment', 'Calculators', 'Text', 'Dev', 'Network', 'Security'] as const
 export type Category = (typeof categories)[number]
 
 export type ToolMode = 'client' | 'edge'
@@ -454,7 +454,7 @@ export const tools: Tool[] = [
     slug: 'wheel-spinner',
     name: 'Wheel Spinner',
     shortDescription: 'Spin a wheel to pick a random name.',
-    category: 'Calculators',
+    category: 'Entertainment',
     keywords: ['wheel', 'spinner', 'random', 'picker', 'name', 'raffle', 'giveaway', 'spin'],
     icon: Orbit,
     mode: 'client',
@@ -727,7 +727,7 @@ export const tools: Tool[] = [
     slug: 'coin-flip',
     name: 'Coin Flip',
     shortDescription: 'Flip one or many fair coins.',
-    category: 'Calculators',
+    category: 'Entertainment',
     keywords: ['coin', 'flip', 'heads', 'tails', 'random', 'toss', 'decision'],
     icon: Coins,
     mode: 'client',
@@ -737,7 +737,7 @@ export const tools: Tool[] = [
     slug: 'dice-roller',
     name: 'Dice Roller',
     shortDescription: 'Roll any number of dice online.',
-    category: 'Calculators',
+    category: 'Entertainment',
     keywords: ['dice', 'd6', 'd20', 'roll', 'rng', 'board game', 'rpg', 'random'],
     icon: Dices,
     mode: 'client',
@@ -1528,7 +1528,7 @@ export const tools: Tool[] = [
     slug: 'random-movie-picker',
     name: 'Random Movie Picker',
     shortDescription: 'Pick a random movie when you cannot decide.',
-    category: 'Video & Audio',
+    category: 'Entertainment',
     keywords: ['movie', 'random', 'picker', 'film', 'what to watch', 'roulette', 'decider'],
     icon: Clapperboard,
     mode: 'client',
@@ -1538,7 +1538,7 @@ export const tools: Tool[] = [
     slug: 'random-series-picker',
     name: 'Random Series Picker',
     shortDescription: 'Pick a random TV series to binge next.',
-    category: 'Video & Audio',
+    category: 'Entertainment',
     keywords: ['series', 'tv', 'show', 'random', 'picker', 'binge', 'what to watch'],
     icon: Tv,
     mode: 'client',
@@ -1548,7 +1548,7 @@ export const tools: Tool[] = [
     slug: 'random-anime-picker',
     name: 'Random Anime Picker',
     shortDescription: 'Pick a random anime series or film.',
-    category: 'Video & Audio',
+    category: 'Entertainment',
     keywords: ['anime', 'random', 'picker', 'manga', 'watchlist', 'roulette'],
     icon: Sparkles,
     mode: 'client',
@@ -1558,7 +1558,7 @@ export const tools: Tool[] = [
     slug: 'random-song-picker',
     name: 'Random Song Picker',
     shortDescription: 'Pick a random song from a curated hit pool.',
-    category: 'Video & Audio',
+    category: 'Entertainment',
     keywords: ['song', 'music', 'random', 'picker', 'shuffle', 'playlist', 'roulette'],
     icon: Music,
     mode: 'client',
@@ -1568,7 +1568,7 @@ export const tools: Tool[] = [
     slug: 'wallpapers',
     name: 'Wallpapers',
     shortDescription: 'Browse and download SFW wallpapers for any screen.',
-    category: 'Images',
+    category: 'Entertainment',
     keywords: ['wallpaper', 'background', 'desktop', 'phone', 'anime', 'cars', 'gaming', 'nature', 'minimal', '4k', 'hd'],
     icon: Wallpaper,
     mode: 'edge',

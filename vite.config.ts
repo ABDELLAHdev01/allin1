@@ -33,6 +33,7 @@ const APPLICATION_CATEGORY: Record<string, string> = {
   Dev: 'DeveloperApplication',
   PDF: 'ProductivityApplication',
   'Video & Audio': 'MultimediaApplication',
+  Entertainment: 'MultimediaApplication',
   Security: 'SecurityApplication',
   Network: 'UtilitiesApplication',
 }
