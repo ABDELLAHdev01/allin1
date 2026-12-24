@@ -17,6 +17,11 @@ Non-negotiable rules for every agent (human or AI) working in this repository. F
 - **Never** import a tool directly into `App.tsx` or the homepage, and never put tool logic in `App.tsx` — `App.tsx` is shell/routing only.
 - **Shared components first**: file inputs use `<Dropzone />`; every tool page renders inside `<ToolLayout />`. Do not duplicate layout, theming, or drag-and-drop logic per tool.
 
+## Living Catalog (mandatory)
+
+- Whenever adding, removing, or renaming a tool or platform feature, you **MUST** update [`FEATURES.md`](FEATURES.md) (and keep `extension/tools.json` + total counts in sync) in the same commit. Note: the sitemap and robots.txt are build-generated into `dist/` from the registry — never hand-edit prerendered shells or generated SEO artifacts.
+- The browser-extension catalog lives in `extension/tools.json`; regenerate it from the registry with `node extension/sync-tools.mjs` whenever the registry changes.
+
 ## New Tool SEO Checklist (mandatory)
 
 Every tool route is a landing page. When adding or touching a tool, ship **all** of the following — `tests/e2e/seo.spec.ts` fails the repo when they drift:

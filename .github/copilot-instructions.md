@@ -8,6 +8,7 @@ Before writing any code in this repository, load and follow these two files:
 ## Quick reminders
 
 - One tool per folder: `src/tools/<slug>/index.tsx`, lazy-loaded via `src/data/tools.ts`. Never put tool logic in `App.tsx`.
+- Living catalog: whenever adding, removing, or renaming a tool or platform feature, you MUST update `FEATURES.md` (and keep `extension/tools.json` + total counts in sync) in the same commit.
 - Reuse the shared `<ToolLayout />` and `<Dropzone />` components for all tool pages and file inputs.
 - Client-side execution by default — user files never leave the browser.
 - Cloudflare Worker routes live under `worker/` and are used only for network/lookup tools, with `Cache-Control: no-store` on `/api/speed/{ping,down,up}`.
