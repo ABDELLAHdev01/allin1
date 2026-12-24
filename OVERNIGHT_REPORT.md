@@ -152,7 +152,65 @@ No new runtime deps. 57 tools built across three parallel agent rounds plus one 
 | Calculators (19) | savings-goal, download-time, fuel-cost, hourly-to-salary, salary-to-hourly, retirement, mortgage, electricity-cost, sleep, water-intake, ovulation, gpa, grade, body-fat, one-rep-max, date-add, week-number, vat, pace, time-clock, interest-rate-comparison |
 | Media & misc (5) | stopwatch, audio-normalizer, audio-speed-changer, audio-fade (Web Audio WAV rendering), color-contrast-checker |
 
-## Master catalog to 150 tools
+**Wave 9 — long tail to 150 (LANDED):** find-and-replace-text, whitespace-cleaner, text-repeater, string-reverser, random-line-picker, invisible-char-remover, readability-score, word-frequency-counter, morse-code-translator, roman-numeral-converter, binary-text-converter, unicode-inspector, caesar-cipher, number-to-words, image-upscale, image-pixelate, image-joiner, frames-to-gif, image-collage, image-metadata-viewer, pdf-page-count, flatten-pdf-forms, pdf-text-search, css-minifier, json-minifier, url-parser, markdown-table-generator, user-agent-parser, ip-range-expander, color-contrast-checker, password-strength-checker, basic-auth-generator, savings-goal-calculator, download-time-calculator, fuel-cost-calculator, hourly-to-salary-calculator, salary-to-hourly-calculator, retirement-calculator, mortgage-calculator, electricity-cost-calculator, sleep-calculator, water-intake-calculator, ovulation-calculator, gpa-calculator, grade-calculator, body-fat-calculator, one-rep-max-calculator, date-add-calculator, week-number-calculator, vat-calculator, pace-calculator, time-clock-calculator, interest-rate-comparison, stopwatch, audio-normalizer, audio-speed-changer, audio-fade
+
+## Pre-Merge Audit
+
+**Scope:** pre-merge verification of `feat/overnight-160-tools` at `5f15c27`, per the pre-merge checklist. `main` untouched; `npm run deploy:pages` NOT run. Working tree after audit: clean except untracked `public/logo.jpeg` (see below).
+
+### 1. Sitemap, prerendered shells & route hygiene — PASS
+
+| Check | Result |
+| --- | --- |
+| Registry slugs (`src/data/tools.ts`) | 150 |
+| Prerendered shell dirs in `dist/` | 151 = 150 tool routes + `assets` (assets correctly not a sitemap URL) |
+| `<loc>` entries in `dist/sitemap.xml` | 151, **0 duplicates**; the 151st entry is the homepage `https://allin1place.app/` |
+| Orphan tools / missing routes | 0 — every sitemap `<loc>` ↔ 1:1 ↔ a `dist/<slug>/` shell; every registry slug in both |
+| `/extension` | intentionally absent from registry, `dist/`, and sitemap (feature not shipped) |
+| Canonical URL conformance | all `<loc>` = exact `https://allin1place.app/<slug>`, home = `https://allin1place.app/` (trailing slash, absolute, no hash/query) |
+| `noindex` / `X-Robots-Tag` | 0 matches across `dist/**.html`, `public/_headers`, robots.txt, and index.html |
+| robots.txt | **build-generated** into `dist/robots.txt` (`User-agent: * / Allow: / / Sitemap: https://allin1place.app/sitemap.xml`) by `vite.config.ts`; there is intentionally no `public/robots.txt` source file |
+| Duplicate `<loc>` audit | `151` locs vs `151` unique — zero dupes; 0 orphan slugs vs registry |
+| `/api/*` | excluded from SPA fallback via `public/_redirects` (`/api/*` → Worker, then `/* /index.html 200`) |
+
+### 2. `public/logo.jpeg` audit — keep untracked
+
+- **References found: 0.** Searched all `src/`, `tests/`, `worker/`, `scripts/` (none), `index.html`, prerender templates, `public/_headers`, `_redirects`, docs/README, and the full git-tracked tree: no code, script, test, template, header or doc references `logo.jpeg` as an asset (the only "logo" hits are prose copy inside `src/data/tool-seo.ts` and `src/data/tools.ts`).
+- **`public/logo.png` does NOT exist.** The audit found no raster logo asset anywhere: the site favicon is an **inline SVG data URI** in `index.html` (`data:image/svg+xml,…`), so there is no active raster logo to reconcile against.
+- `public/logo.jpeg` = 407,970 B, **untracked foreign file** (never committed; excluded from `5f15c27`). Vite copies everything in `public/` verbatim, so it lands as dead weight in a *local* `dist/` (408 KB extra); from a clean CI checkout it would not exist and cannot ship. No reference to it anywhere means removing it is safe whenever you want — left in place and untracked per repo policy, **no fix required for merge**.
+- Fix candidates noted (non-blockers): (a) optionally delete `public/logo.jpeg` locally, (b) nothing references `logo.png` either — no action needed.
+
+### 3. Bundle size, typecheck & CSP audit — PASS
+
+**`npm run typecheck:worker`:** exit 0 (worker/ tsc strict clean). **`npm run build`:** green — `tsc --noEmit` + vite build, 2,919 modules, 150 prerendered shells, sitemap.xml + robots.txt regenerated into `dist/`.
+
+Chunk audit (Vite/Rollup, lazy-loading verified): the 470 kB entry is shell + registry + shared UI — **all PDF/media heavy libs are in lazy per-route or vendor chunks**, never the initial bundle:
+
+| Chunk | Size | Nature |
+| --- | --- | --- |
+| `index-*.js` (entry) | 470.26 kB (147.16 kB gz) | shell/routing/shared UI, loaded once |
+| `index-*.css` | 36 kB | global styles |
+| `es-*.js` | 507.67 kB | **pdf-lib vendor chunk (lazy)** — the only >500 kB Rollup warning; loads only when a PDF tool runs |
+| `pdf-*.js` (pdf.js core) | 402.81 kB | lazy, Wave-8 PDF decode tools |
+| `pdf.worker.min-*.mjs` | 1,244 kB | pdf.js worker, lazy (`worker-src 'self' blob:` compliant) |
+| `encode-*.js` (lamejs) | 163.81 kB | lazy MP3 encoder (mp4-to-mp3 / audio-converter) |
+| `html2canvas-*.js` | 198.81 kB | lazy (image-to-ascii / pdf-to-image export paths) |
+| `purify.es-*.js` | 32 kB | DOMPurify, lazy |
+| `gifenc-*.js` | 8.88 kB | lazy GIF encoder |
+| 57 Wave-9 tool chunks | 0.15–8.28 kB each | one lazy chunk per tool route |
+
+No Waves 1–9 tool logic leaked into the entry chunk; per-tool chunks stay ≤ 8.3 kB.
+
+**E2E / Playwright (`--retries=1`, 312 tests):** first full run 309 passed + 3 SEO "crawler-facing static output" tests that failed once and passed on retry. Root-caused as **environmental** (port `4173` was still bound by a stale `vite preview` process from before the audit, so the `webServer.reuseExistingServer` fixture reused a server serving the previous build's `dist/` shell outputs; no app-code defect). After clearing the stale process and re-running clean: full suite **312/312 passed (10.4m, 0 retries)**, and the previously-failing spec file also re-ran green standalone (`155/155`) plus a 3× repeat of the three affected tests (`12/12`).
+**CSP console sweep** (vite preview + real Chromium, injecting the exact `public/_headers` CSP including the pinned `script-src` hash onto every response): visited `/`, `/speed-test`, `/dns-lookup`, `/pdf-to-text`, `/pdf-to-image`, `/image-compress`, `/video-to-gif`, `/morse-code-translator`, `/qr-scan`, `/pdf-to-image`, `/image-metadata-viewer` and more. Captured `console.error`, `pageerror`, `requestfailed`, and any HTTP ≥ 400 responses across all routes: **zero violations, zero blocked assets, zero page errors** for `img-src`/`script-src`/`style-src`/`connect-src`/`worker-src`/`blob:`/`data:`. `public/_headers` contains **no `noindex`** and no `X-Robots-Tag`. External-resource grep over `src/`, `worker/`, `index.html`: the only cross-origin URLs are `fonts.googleapis.com`/`fonts.gstatic.com` (both allow-listed in CSP) — no unapproved third-party loads. `X-Frame-Options: DENY` intact. Worker typecheck green; `/api/speed/*` `no-store` header rule confirmed present and untouched in `public/_headers`.
+
+### Route/SEO audit fixes applied during audit
+
+- None required. All metadata entries (`src/data/tool-seo.ts`), sitemap `<loc>` set, prerendered shells and robots.txt are in 1:1 agreement; no duplicate, missing, or orphan routes.
+
+### Verdict: **GO**
+
+All four audit gates green: registry/sitemap/shell counts reconcile exactly at 150/150 + home, no noindex anywhere, no CSP violations, bundle split healthy (heavy libs lazy, entry chunk stable), worker typecheck green, 312/312 E2E green. `public/logo.jpeg` remains untracked and must never be committed; it can be deleted locally at your convenience (no code references it). `main` was not modified and no deploy was run.
 
 All 150 slots filled through Wave 9 (compound fillers chosen at build time by search-volume check).
 
