@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { Search, Sparkles } from 'lucide-react'
 import AdSlot from '../components/AdSlot'
 import Badge from '../components/Badge'
+import { categoryAnchor } from '../components/Breadcrumbs'
 import FavoriteStar from '../components/FavoriteStar'
 import { shell } from '../components/Layout'
 import { categories, findTool, tools } from '../data/tools'
@@ -168,6 +169,7 @@ export default function Home() {
             <button
               key={item}
               type="button"
+              id={item === 'All' ? undefined : categoryAnchor(item)}
               aria-pressed={category === item}
               onClick={() => setCategory(item)}
               className={`min-h-11 shrink-0 whitespace-nowrap rounded-full border px-[15px] text-sm font-semibold transition-colors ${

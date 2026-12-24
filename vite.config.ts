@@ -9,6 +9,33 @@ function escapeHtml(value: string): string {
   return value.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
 }
 
+/**
+ * slug -> { name, category } parsed straight from the registry source. Importing
+ * `src/data/tools` here would pull the entire lazy tool graph into the node
+ * config bundle (and breaks on CJS deps), so the well-formed registry file is
+ * read as the single source of truth instead.
+ */
+function toolMeta(): Map<string, { name: string; category: string }> {
+  const source = readFileSync(join(process.cwd(), 'src', 'data', 'tools.ts'), 'utf8')
+  const meta = new Map<string, { name: string; category: string }>()
+  for (const match of source.matchAll(/slug:\s*'([^']+)'[\s\S]*?name:\s*'([^']+)'[\s\S]*?category:\s*'([^']+)'/g)) {
+    meta.set(match[1], { name: match[2], category: match[3] })
+  }
+  return meta
+}
+
+/** schema.org applicationCategory per registry category. */
+const APPLICATION_CATEGORY: Record<string, string> = {
+  Calculators: 'UtilitiesApplication',
+  Images: 'MultimediaApplication',
+  Text: 'UtilitiesApplication',
+  Dev: 'DeveloperApplication',
+  PDF: 'ProductivityApplication',
+  'Video & Audio': 'MultimediaApplication',
+  Security: 'SecurityApplication',
+  Network: 'UtilitiesApplication',
+}
+
 /** Writes a static per-route shell so crawlers see unique title/description/canonical/FAQ JSON-LD without JS. */
 function seoPrerender(): Plugin {
   return {
@@ -24,6 +51,7 @@ function seoPrerender(): Plugin {
         return
       }
       const titles = new Set<string>()
+      const meta = toolMeta()
       for (const [slug, seo] of Object.entries(TOOL_SEO)) {
         if (titles.has(seo.title)) throw new Error(`seo-prerender: duplicate title "${seo.title}"`)
         titles.add(seo.title)
@@ -36,6 +64,31 @@ function seoPrerender(): Plugin {
             acceptedAnswer: { '@type': 'Answer', text: faq.answer },
           })),
         }
+        const tool = meta.get(slug)
+        const category = tool?.category ?? 'Calculators'
+        const breadcrumbLd = {
+          '@context': 'https://schema.org',
+          '@type': 'BreadcrumbList',
+          itemListElement: [
+            { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://allin1place.app/' },
+            {
+              '@type': 'ListItem',
+              position: 2,
+              name: category,
+              item: `https://allin1place.app/#category-${category.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`,
+            },
+            { '@type': 'ListItem', position: 3, name: tool?.name ?? seo.title, item: `https://allin1place.app/${slug}` },
+          ],
+        }
+        const webAppLd = {
+          '@context': 'https://schema.org',
+          '@type': 'WebApplication',
+          name: tool?.name ?? seo.title,
+          url: `https://allin1place.app/${slug}`,
+          applicationCategory: APPLICATION_CATEGORY[category] ?? 'UtilitiesApplication',
+          operatingSystem: 'Any',
+          offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+        }
         let html = template
           .replace(/<title>.*<\/title>/, () => `<title>${escapeHtml(seo.title)}</title>`)
           .replace(/<meta name="description" content="[^"]*"/, () => `<meta name="description" content="${escapeHtml(seo.description)}"`)
@@ -43,7 +96,13 @@ function seoPrerender(): Plugin {
           .replace(/<meta property="og:title" content="[^"]*"/, () => `<meta property="og:title" content="${escapeHtml(seo.title)}"`)
           .replace(/<meta property="og:description" content="[^"]*"/, () => `<meta property="og:description" content="${escapeHtml(seo.description)}"`)
           .replace(/<meta property="og:url" content="[^"]*"/, () => `<meta property="og:url" content="https://allin1place.app/${slug}"`)
-        html = html.replace('</head>', () => `  <script type="application/ld+json">${JSON.stringify(jsonLd)}</script>\n  </head>`)
+        html = html.replace(
+          '</head>',
+          () =>
+            `  <script type="application/ld+json" id="ld-breadcrumbs">${JSON.stringify(breadcrumbLd)}</script>\n` +
+            `  <script type="application/ld+json" id="ld-webapp">${JSON.stringify(webAppLd)}</script>\n` +
+            `  <script type="application/ld+json">${JSON.stringify(jsonLd)}</script>\n  </head>`,
+        )
         const routeDir = join(distDir, slug)
         mkdirSync(routeDir, { recursive: true })
         writeFileSync(join(routeDir, 'index.html'), html)

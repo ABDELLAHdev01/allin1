@@ -1,20 +1,14 @@
 import { ArrowLeft, Bookmark, ShieldCheck, X, Zap } from 'lucide-react'
 import type { ReactNode } from 'react'
 import Badge from './Badge'
+import Breadcrumbs from './Breadcrumbs'
 import FavoriteStar from './FavoriteStar'
+import RelatedTools from './RelatedTools'
 import { shell } from './Layout'
-import { findTool, tools } from '../data/tools'
+import { findTool } from '../data/tools'
 import { TOOL_SEO } from '../data/tool-seo'
 import { useBookmarkHint } from '../lib/favorites'
 import { Link } from '../lib/router'
-
-function relatedTools(slug: string, count = 3) {
-  const current = findTool(slug)
-  if (!current) return []
-  const sameCategory = tools.filter((tool) => tool.slug !== slug && tool.category === current.category)
-  const rest = tools.filter((tool) => tool.slug !== slug && tool.category !== current.category)
-  return [...sameCategory, ...rest].slice(0, count)
-}
 
 export interface ToolLayoutProps {
   slug: string
@@ -30,10 +24,10 @@ export default function ToolLayout({ slug, children, sidebar }: ToolLayoutProps)
   const tool = findTool(slug)
   if (!tool) throw new Error(`ToolLayout: no tool registered for slug "${slug}"`)
   const seoEntry = TOOL_SEO[slug]
-  const related = relatedTools(slug)
   const hint = useBookmarkHint()
   return (
     <main className={`${shell} pb-12 pt-5`}>
+      <Breadcrumbs tool={tool} />
       <Link href="/" className="inline-flex min-h-11 items-center gap-2 rounded-md text-sm font-semibold text-muted hover:text-accent">
         <ArrowLeft size={17} strokeWidth={1.7} aria-hidden="true" /> Back to tools
       </Link>
@@ -70,26 +64,7 @@ export default function ToolLayout({ slug, children, sidebar }: ToolLayoutProps)
               </div>
             </section>
           ) : null}
-          {related.length > 0 ? (
-            <section aria-labelledby={`${slug}-related-heading`} className="mt-10">
-              <h2 id={`${slug}-related-heading`} className="text-lg font-bold text-ink">
-                Related tools
-              </h2>
-              <ul className="mt-3 grid gap-2 sm:grid-cols-3">
-                {related.map((item) => (
-                  <li key={item.slug}>
-                    <Link
-                      href={`/${item.slug}`}
-                      className="group block rounded-[12px] border border-line bg-surface p-3 transition-colors hover:border-accent"
-                    >
-                      <span className="text-sm font-semibold text-ink group-hover:text-accent">{item.name}</span>
-                      <span className="mt-0.5 block text-xs text-muted">{item.shortDescription}</span>
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </section>
-          ) : null}
+          <RelatedTools slug={slug} />
           {hint.dismissed ? null : (
             <footer className="mt-10">
               <p className="flex items-center justify-between gap-3 rounded-[12px] border border-line bg-soft px-4 py-2.5 text-sm leading-relaxed text-muted">

@@ -12,13 +12,16 @@ Living feature catalog for [allin1place.app](https://allin1place.app) — a 100%
 | Strict CSP | `public/_headers` | `script-src` pinned to a SHA-256 hash, `object-src 'none'`, `frame-ancestors 'none'`, no trackers — only Google Fonts are cross-origin. |
 | Light/dark theme | `src/components/Layout.tsx` | Respects `prefers-color-scheme` with a persisted user toggle (`allin1-theme`), light by default. |
 | Pinned favorites & recently used | `src/lib/favorites.ts`, `src/components/FavoriteStar.tsx` | localStorage-backed pinning per tool plus a recently-used strip on the homepage. |
-| Command palette quick switcher | `src/components/CommandPalette.tsx` | Global `Ctrl+K` / `⌘+K` (plus a navbar button) over all 150 tools — instant filtering by name/slug/category/keywords, pinned favorites and recently used tools surfaced first, full keyboard navigation (arrows, Enter, Escape) with the ARIA combobox pattern. 100% client-side, CSP-safe. |
+| Command palette quick switcher | `src/components/CommandPalette.tsx` | Global `Ctrl+K` / `⌘+K` (plus a navbar button) over all 155 tools — instant filtering by name/slug/category/keywords, pinned favorites and recently used tools surfaced first, full keyboard navigation (arrows, Enter, Escape) with the ARIA combobox pattern. 100% client-side, CSP-safe. |
+| Breadcrumbs + `BreadcrumbList` JSON-LD | `src/components/Breadcrumbs.tsx` | Every tool page renders a visible `Home › Category › Tool` trail; prerendered shells inline valid `BreadcrumbList` schema (`https://allin1place.app` URLs, zero query strings) and category pills carry matching `#category-*` anchors on the homepage. |
+| Related Tools crawl graph | `src/components/RelatedTools.tsx` | 4–6 internal-link cards under every tool page — curated cross-category pairings (e.g. `/wallpapers` ↔ image/anime tools) plus same-category siblings, never linking to the current tool. |
+| `WebApplication` JSON-LD | `vite.config.ts` (`seoPrerender`) | Each prerendered tool shell inlines compact `WebApplication` schema (name, clean URL, `applicationCategory`, `offers` $0 USD, `operatingSystem: Any`) for rich results without client-bundle cost. |
 | Branding | `public/logo.png`, `index.html`, `src/components/Layout.tsx` | Site logo in the navbar, favicon and apple-touch-icon. |
-| Prerendered SEO shells | `vite.config.ts` (`seoPrerender`) | Build writes 150 crawler-ready route shells with unique `<title>`, meta description, self-canonical + OG tags and visible-matching `FAQPage` JSON-LD. |
-| Sitemap & robots generator | `vite.config.ts` | Build-time generation of `dist/sitemap.xml` (home + 150 tools) and `dist/robots.txt` from the registry. |
+| Prerendered SEO shells | `vite.config.ts` (`seoPrerender`) | Build writes 155 crawler-ready route shells with unique `<title>`, meta description, self-canonical + OG tags and visible-matching `FAQPage` JSON-LD. |
+| Sitemap & robots generator | `vite.config.ts` | Build-time generation of `dist/sitemap.xml` (home + 155 tools) and `dist/robots.txt` from the registry. |
 | Browser extension | `extension/` | Manifest V3 quick-tools extension (popup + background); catalog synced from the registry with `node extension/sync-tools.mjs`, base URL in `extension/config.js`. |
 
-## Tool Catalog (150 tools)
+## Tool Catalog (155 tools)
 
 ### PDF (19)
 

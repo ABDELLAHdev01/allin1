@@ -28,7 +28,7 @@ test.describe('SEO: metadata & on-page content (runtime)', () => {
 
       // Internal linking: related tools section with links to other tools.
       const relatedSection = page.locator('section').filter({ has: page.getByRole('heading', { name: 'Related tools' }) })
-      await expect(relatedSection.locator('a[href^="/"]')).toHaveCount(3)
+      await expect(relatedSection.locator('a[href^="/"]')).toHaveCount(6)
     })
   }
 
