@@ -9,7 +9,7 @@
  */
 import type { MediaPick } from './mediaTypes'
 
-export type ArtworkProvider = 'jikan' | 'tvmaze' | 'itunes' | 'none'
+export type ArtworkProvider = 'anilist' | 'tvmaze' | 'itunes' | 'none'
 
 const TIMEOUT_MS = 2500
 
@@ -28,14 +28,22 @@ function httpsUrl(value: unknown): string | null {
   }
 }
 
-async function jikanArtwork(title: string, signal: AbortSignal): Promise<string | null> {
-  const res = await fetch(`https://api.jikan.moe/v4/anime?q=${encodeURIComponent(title)}&limit=1`, { signal })
+async function anilistArtwork(title: string, signal: AbortSignal): Promise<string | null> {
+  const res = await fetch('https://graphql.anilist.co', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+    body: JSON.stringify({
+      query: 'query Media($search: String) { Media(search: $search, type: ANIME) { coverImage { extraLarge } } }',
+      variables: { search: title },
+    }),
+    signal,
+  })
   if (!res.ok) return null
   const data: unknown = await res.json()
-  if (!isRecord(data) || !Array.isArray(data.data)) return null
-  const first = data.data[0]
-  if (!isRecord(first) || !isRecord(first.images) || !isRecord(first.images.jpg)) return null
-  return httpsUrl(first.images.jpg.large_image_url)
+  if (!isRecord(data) || !isRecord(data.data) || !isRecord(data.data.Media)) return null
+  const media = data.data.Media
+  if (!isRecord(media.coverImage)) return null
+  return httpsUrl(media.coverImage.extraLarge)
 }
 
 async function tvmazeArtwork(title: string, signal: AbortSignal): Promise<string | null> {
@@ -78,7 +86,7 @@ export async function fetchArtwork(
   const timer = setTimeout(() => controller.abort(), TIMEOUT_MS)
   try {
     let url: string | null = null
-    if (provider === 'jikan') url = await jikanArtwork(pick.title, controller.signal)
+    if (provider === 'anilist') url = await anilistArtwork(pick.title, controller.signal)
     else if (provider === 'tvmaze') url = await tvmazeArtwork(pick.title, controller.signal)
     else url = await itunesArtwork(pick, controller.signal)
     if (controller.signal.aborted) return null

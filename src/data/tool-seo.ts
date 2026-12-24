@@ -3033,7 +3033,7 @@ export const TOOL_SEO: Record<string, ToolSeoEntry> = {
       {
         question: 'Where does the poster art come from?',
         answer:
-          'Optional live art is looked up on Jikan (MyAnimeList) when you pick. If it is slow, rate-limited or blocked, a themed offline cover is shown instead — the picker itself never needs the network.',
+          'Optional live art is looked up on AniList when you pick. If it is slow, rate-limited or blocked, a themed offline cover is shown instead — the picker itself never needs the network.',
       },
       {
         question: 'Is my data sent anywhere?',

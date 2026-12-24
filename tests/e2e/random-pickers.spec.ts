@@ -11,7 +11,7 @@ const PICKERS = [
 
 /** Provider lookups answer with empty JSON so picks resolve to the offline cover. */
 function stubArtwork(page: Page): void {
-  void page.route(/api\.jikan\.moe|api\.tvmaze\.com|itunes\.apple\.com/, (route) =>
+  void page.route(/graphql\.anilist\.co|api\.tvmaze\.com|itunes\.apple\.com/, (route) =>
     route.fulfill({ status: 200, contentType: 'application/json', body: '{}' }),
   )
 }
@@ -134,7 +134,7 @@ test.describe('random pickers', () => {
 
   test('CSP sweep across picker routes and heavy media tools shows no violations', async ({ page }) => {
     const headers = readFileSync(resolve(process.cwd(), 'public/_headers'), 'utf8')
-    for (const host of ['api.jikan.moe', 'api.tvmaze.com', 'itunes.apple.com', 'cdn.myanimelist.net', 'static.tvmaze.com', 'is1-ssl.mzstatic.com']) {
+    for (const host of ['graphql.anilist.co', 'api.tvmaze.com', 'itunes.apple.com', 's1.anilist.co', 's2.anilist.co', 's3.anilist.co', 's4.anilist.co', 'static.tvmaze.com', 'is1-ssl.mzstatic.com']) {
       expect(headers, `CSP allowlist missing ${host}`).toContain(host)
     }
 

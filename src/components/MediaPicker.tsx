@@ -121,8 +121,15 @@ export default function MediaPicker({ slug, dataset, provider, shape, icon }: Me
   }, [getBag])
 
   const toggleGenre = useCallback((genre: string) => {
-    setSelectedGenres((prev) => (prev.includes(genre) ? prev.filter((g) => g !== genre) : [...prev, genre]))
-  }, [])
+    const next = selectedGenres.includes(genre)
+      ? selectedGenres.filter((g) => g !== genre)
+      : [...selectedGenres, genre]
+    setSelectedGenres(next)
+    // Keep the bag and the unseen counter in step with this render — no stale frame.
+    const bag = getBag()
+    bag.setFilter([...next].sort().join('|'))
+    setUnseen(bag.unseenCount())
+  }, [selectedGenres, getBag])
 
   const shareUrl = current === null ? null : `${window.location.origin}${window.location.pathname}?pick=${current.id}`
 
