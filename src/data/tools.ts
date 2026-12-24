@@ -1,6 +1,6 @@
 import type { ComponentType } from 'react'
 import type { LucideIcon } from 'lucide-react'
-import { Activity, AlignLeft, AppWindow, ArrowDownUp, ArrowLeftRight, Baby, Banknote, Binary, Braces, Cake, Calendar, CalendarClock, CalendarHeart, CaseSensitive, CircleDot, Clock3, CodeXml, Coins, CopyPlus, Crop, Dices, Eraser, FileCog, FileDiff, FileDown, FileX, Fingerprint, FileImage, Flame, Frame, Gauge, Ghost, GitCompare, AudioLines, Globe, Hash, HeartPulse, Image as ImageIcon, KeyRound, Layers, Link, ListOrdered, Lock, Network, Orbit, Palette, Paperclip, PenLine, Percent, Pipette, QrCode, Ratio, Receipt, Regex, Repeat, RotateCcwSquare, RotateCw, Ruler, Scaling, Scissors, Shrink, ShieldCheck, Sigma, SlidersHorizontal, Stamp, Table, Tag, TextQuote, Timer, TrendingUp, User, Users, Volume2, VolumeX, Waypoints, Film, FileText, Wand, Grid2x2, LayoutTemplate, ReplaceAll, BookOpenCheck, ChartBar, AudioWaveform, Landmark, Languages, SpellCheck, EyeOff, ZoomIn, Combine, LayoutGrid, Info, FileStack, FileCheck, FileSearch, Minimize2, Monitor, Contrast, PiggyBank, Download, Fuel, Armchair, House, Zap, Moon, Droplets, Flower2, GraduationCap, Dumbbell, CalendarPlus, CalendarCheck2, Footprints, Hourglass, Scale, FastForward, Volume1, Clapperboard, Tv, Sparkles, Music } from 'lucide-react'
+import { Activity, AlignLeft, AppWindow, ArrowDownUp, ArrowLeftRight, Baby, Banknote, Binary, Braces, Cake, Calendar, CalendarClock, CalendarHeart, CaseSensitive, CircleDot, Clock3, CodeXml, Coins, CopyPlus, Crop, Dices, Eraser, FileCog, FileDiff, FileDown, FileX, Fingerprint, FileImage, Flame, Frame, Gauge, Ghost, GitCompare, AudioLines, Globe, Hash, HeartPulse, Image as ImageIcon, KeyRound, Layers, Link, ListOrdered, Lock, Network, Orbit, Palette, Paperclip, PenLine, Percent, Pipette, QrCode, Ratio, Receipt, Regex, Repeat, RotateCcwSquare, RotateCw, Ruler, Scaling, Scissors, Shrink, ShieldCheck, Sigma, SlidersHorizontal, Stamp, Table, Tag, TextQuote, Timer, TrendingUp, User, Users, Volume2, VolumeX, Waypoints, Film, FileText, Wand, Grid2x2, LayoutTemplate, ReplaceAll, BookOpenCheck, ChartBar, AudioWaveform, Landmark, Languages, SpellCheck, EyeOff, ZoomIn, Combine, LayoutGrid, Info, FileStack, FileCheck, FileSearch, Minimize2, Monitor, Contrast, PiggyBank, Download, Fuel, Armchair, House, Zap, Moon, Droplets, Flower2, GraduationCap, Dumbbell, CalendarPlus, CalendarCheck2, Footprints, Hourglass, Scale, FastForward, Volume1, Clapperboard, Tv, Sparkles, Music, Wallpaper } from 'lucide-react'
 
 export const categories = ['All', 'PDF', 'Images', 'Video & Audio', 'Network', 'Text', 'Security', 'Dev', 'Calculators'] as const
 export type Category = (typeof categories)[number]
@@ -1563,6 +1563,16 @@ export const tools: Tool[] = [
     icon: Music,
     mode: 'client',
     component: () => import('../tools/random-song-picker'),
+  },
+  {
+    slug: 'wallpapers',
+    name: 'Wallpapers',
+    shortDescription: 'Browse and download SFW wallpapers for any screen.',
+    category: 'Images',
+    keywords: ['wallpaper', 'background', 'desktop', 'phone', 'anime', 'cars', 'gaming', 'nature', 'minimal', '4k', 'hd'],
+    icon: Wallpaper,
+    mode: 'edge',
+    component: () => import('../tools/wallpapers'),
   },
 ]
 

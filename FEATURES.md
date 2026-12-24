@@ -43,7 +43,7 @@ Living feature catalog for [allin1place.app](https://allin1place.app) — a 100%
 | 18 | Flatten PDF Forms | `/flatten-pdf-forms` | Flatten fillable PDF form fields. |
 | 19 | PDF Text Search | `/pdf-text-search` | Search text across PDF pages. |
 
-### Images (25)
+### Images (26)
 
 | # | Tool | Route | Description |
 | --- | --- | --- | --- |
@@ -72,6 +72,7 @@ Living feature catalog for [allin1place.app](https://allin1place.app) — a 100%
 | 23 | Frames to GIF | `/frames-to-gif` | Turn images into an animated GIF. |
 | 24 | Image Collage Maker | `/image-collage` | Build grid collages from images. |
 | 25 | Image Metadata Viewer | `/image-metadata-viewer` | Inspect image type, size and markers. |
+| 26 | Wallpapers | `/wallpapers` | Browse and download SFW wallpapers for PC and phone. |
 
 ### Video & Audio (15)
 
@@ -215,4 +216,4 @@ Living feature catalog for [allin1place.app](https://allin1place.app) — a 100%
 
 ---
 
-**Total tools:** 154 · **Last updated:** 2026-12-24 · Registry of record: [`src/data/tools.ts`](src/data/tools.ts) · Browser-extension catalog: [`extension/tools.json`](extension/tools.json) (regenerate with `node extension/sync-tools.mjs`).
+**Total tools:** 155 · **Last updated:** 2026-12-24 · Registry of record: [`src/data/tools.ts`](src/data/tools.ts) · Browser-extension catalog: [`extension/tools.json`](extension/tools.json) (regenerate with `node extension/sync-tools.mjs`).
