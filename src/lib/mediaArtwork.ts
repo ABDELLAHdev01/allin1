@@ -29,7 +29,7 @@ function httpsUrl(value: unknown): string | null {
 }
 
 async function jikanArtwork(title: string, signal: AbortSignal): Promise<string | null> {
-  const res = await fetch(`https://api.jikan.moe/v4/animes?q=${encodeURIComponent(title)}&limit=1`, { signal })
+  const res = await fetch(`https://api.jikan.moe/v4/anime?q=${encodeURIComponent(title)}&limit=1`, { signal })
   if (!res.ok) return null
   const data: unknown = await res.json()
   if (!isRecord(data) || !Array.isArray(data.data)) return null
