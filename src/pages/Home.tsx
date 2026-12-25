@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { ArrowLeft, Calculator, Code2, FileText, Film, Globe, Image, Search, ShieldCheck, Sparkles, Type } from 'lucide-react'
-import type { LucideIcon } from 'lucide-react'
+import { ArrowLeft, Search } from 'lucide-react'
 import AdSlot from '../components/AdSlot'
 import Badge from '../components/Badge'
 import { categoryAnchor } from '../components/Breadcrumbs'
@@ -42,19 +41,6 @@ function ToolCard({ tool }: { tool: Tool }) {
   )
 }
 
-/** One-line blurbs shown on the homepage category cards (display copy only). */
-const CATEGORY_META: Record<Exclude<Category, 'All'>, { icon: LucideIcon; blurb: string }> = {
-  PDF: { icon: FileText, blurb: 'Merge, split, convert and edit PDF files.' },
-  Images: { icon: Image, blurb: 'Compress, crop, convert and clean up images.' },
-  'Video & Audio': { icon: Film, blurb: 'Trim, convert and shrink video and audio.' },
-  Entertainment: { icon: Sparkles, blurb: 'Wallpapers, pickers and random fun.' },
-  Calculators: { icon: Calculator, blurb: 'Money, health, dates and everyday math.' },
-  Text: { icon: Type, blurb: 'Clean, convert and analyze any text.' },
-  Dev: { icon: Code2, blurb: 'Formatters, encoders and developer helpers.' },
-  Network: { icon: Globe, blurb: 'Speed tests, DNS and connection checks.' },
-  Security: { icon: ShieldCheck, blurb: 'Passwords, hashing and file encryption.' },
-}
-
 const CATEGORY_LIST = categories.filter((item): item is Exclude<Category, 'All'> => item !== 'All')
 
 /** Curated homepage spotlight; every slug must exist in the registry. */
@@ -71,15 +57,15 @@ const FEATURED_SLUGS = [
 
 const sectionHeading = 'text-[22px] font-[750] tracking-[-0.045em]'
 
-/** Featured spotlight — 8 curated cards (2 rows on desktop). */
-function FeaturedTools() {
+/** Popular spotlight — 8 curated cards (2 rows on desktop). */
+function PopularTools() {
   const featured = FEATURED_SLUGS.map(findTool).filter((tool): tool is Tool => tool !== undefined)
   if (!featured.length) return null
   return (
-    <section aria-labelledby="featured-heading">
+    <section aria-labelledby="popular-heading">
       <div className="mb-3.5 flex items-baseline justify-between gap-3">
-        <h2 id="featured-heading" className={sectionHeading}>
-          Featured tools
+        <h2 id="popular-heading" className={sectionHeading}>
+          Popular tools
         </h2>
         <p className="text-sm font-medium text-muted">{tools.length} tools in the directory</p>
       </div>
@@ -87,47 +73,6 @@ function FeaturedTools() {
         {featured.map((tool) => (
           <ToolCard key={tool.slug} tool={tool} />
         ))}
-      </div>
-    </section>
-  )
-}
-
-/** 3x3 category overview — clicking a card filters the directory right below. */
-function CategoryCards({ onSelect }: { onSelect: (category: Exclude<Category, 'All'>) => void }) {
-  return (
-    <section aria-labelledby="category-cards-heading">
-      <h2 id="category-cards-heading" className={sectionHeading}>
-        Browse by category
-      </h2>
-      <div className="mt-3.5 grid grid-cols-2 gap-3 md:grid-cols-3">
-        {CATEGORY_LIST.map((item) => {
-          const meta = CATEGORY_META[item]
-          const Icon = meta.icon
-          const count = tools.filter((tool) => tool.category === item).length
-          return (
-            <button
-              key={item}
-              type="button"
-              id={categoryAnchor(item)}
-              data-testid={`category-card-${item.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`}
-              onClick={() => onSelect(item)}
-              className="flex items-start gap-3 rounded-[14px] border border-line bg-surface p-4 text-left shadow-[0_1px_2px_#171b3310] transition hover:border-accent/55 hover:bg-soft"
-            >
-              <span className="grid size-10 shrink-0 place-items-center rounded-[11px] bg-tint text-accent">
-                <Icon size={19} strokeWidth={1.7} aria-hidden="true" />
-              </span>
-              <span className="min-w-0 flex-1">
-                <span className="flex items-baseline justify-between gap-2">
-                  <span className="text-[15px] font-bold tracking-[-0.025em]">{item}</span>
-                  <span className="shrink-0 text-xs font-semibold text-muted">
-                    {count} {count === 1 ? 'tool' : 'tools'}
-                  </span>
-                </span>
-                <span className="mt-0.5 line-clamp-2 block text-sm leading-[1.45] text-muted">{meta.blurb}</span>
-              </span>
-            </button>
-          )
-        })}
       </div>
     </section>
   )
@@ -247,9 +192,34 @@ export default function Home() {
     return () => window.removeEventListener('keydown', shortcut)
   }, [])
 
+  // Sync the category filter from `/#category-*` URLs (sidebar accordions and
+  // breadcrumb category links navigate here to filter the workspace).
+  useEffect(() => {
+    const sync = () => {
+      const hash = window.location.hash
+      if (!hash.startsWith('#category-')) return
+      const cat = CATEGORY_LIST.find((item) => categoryAnchor(item) === hash.slice(1))
+      if (cat) {
+        setCategory(cat)
+        setQuery('')
+      }
+    }
+    sync()
+    window.addEventListener('popstate', sync)
+    window.addEventListener('hashchange', sync)
+    return () => {
+      window.removeEventListener('popstate', sync)
+      window.removeEventListener('hashchange', sync)
+    }
+  }, [])
+
   function reset() {
     setCategory('All')
     setQuery('')
+    if (window.location.hash) {
+      history.replaceState(null, '', window.location.pathname + window.location.search)
+      window.dispatchEvent(new PopStateEvent('popstate'))
+    }
   }
 
   return (
@@ -260,14 +230,19 @@ export default function Home() {
           className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(circle,var(--dots)_1px,transparent_1px)] [background-size:19px_19px] [mask-image:radial-gradient(ellipse_at_50%_13%,black,transparent_72%)]"
         />
         <div className={`${shell} flex flex-col items-center pb-10 pt-10 text-center sm:pb-[39px] sm:pt-[42px]`}>
-          <span className="inline-flex items-center gap-2 rounded-full border border-line bg-surface px-3 py-1.5 text-xs font-bold uppercase tracking-[0.15em] text-accent shadow-sm">
-            <Sparkles size={13} aria-hidden="true" /> The everyday toolkit
-          </span>
           <h1 className="mt-[18px] text-[clamp(2.65rem,6.2vw,4.25rem)] font-extrabold leading-[1.025] tracking-[-0.073em]">
             Every everyday tool,
             <br />
             <span className="text-accent">in one place.</span>
           </h1>
+          <div className="mt-4 flex flex-wrap items-center justify-center gap-2" aria-label="Why allin1place">
+            {['100% free', 'No sign-up', 'Runs locally in your browser'].map((pill) => (
+              <span key={pill} className="inline-flex items-center gap-1.5 rounded-full border border-line bg-surface px-3 py-1 text-xs font-semibold text-muted">
+                <span className="size-1.5 rounded-full bg-accent" aria-hidden="true" />
+                {pill}
+              </span>
+            ))}
+          </div>
           <p className="mt-[18px] max-w-xl text-base leading-relaxed text-muted sm:text-[17px]">
             Quick, free utilities for the little things you do online.
             <br className="hidden sm:block" /> No installs, no sign-ups, just tools that work.
@@ -281,7 +256,7 @@ export default function Home() {
               onChange={(event) => setQuery(event.target.value)}
               className="h-full min-w-0 flex-1 rounded text-[15px] text-ink placeholder:text-muted"
               aria-label="Search tools"
-              placeholder="Search tools..."
+              placeholder={`Search ${tools.length} tools...`}
             />
             <kbd className="hidden shrink-0 rounded-md border border-line bg-soft px-2 py-1 font-sans text-xs font-semibold text-muted sm:block">
               /
@@ -293,8 +268,7 @@ export default function Home() {
       <section className={`${shell} pb-8 pt-[26px]`} aria-label="Tool directory">
         {isOverview ? (
           <div className="flex flex-col gap-9">
-            <FeaturedTools />
-            <CategoryCards onSelect={setCategory} />
+            <PopularTools />
           </div>
         ) : (
           <>
@@ -322,7 +296,6 @@ export default function Home() {
                 <button
                   key={item}
                   type="button"
-                  id={item === 'All' ? undefined : categoryAnchor(item)}
                   aria-pressed={category === item}
                   onClick={() => setCategory(item)}
                   className={`min-h-11 shrink-0 whitespace-nowrap rounded-full border px-[15px] text-sm font-semibold transition-colors ${
