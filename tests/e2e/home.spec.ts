@@ -3,28 +3,41 @@ import { tools } from '../../src/data/tools'
 
 type Box = { x: number; y: number; width: number; height: number }
 
+/** Sidebar accordion toggle for a category (e.g. "PDF"). */
+function sidebarCategory(page: import('@playwright/test').Page, name: string) {
+  return page.getByTestId(`sidebar-category-${name.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`)
+}
+
+/** Expanded tool list under a sidebar category. */
+function sidebarGroup(page: import('@playwright/test').Page, name: string) {
+  return page.locator(`#sidebar-group-category-${name.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`)
+}
+
 /** True when two bounding boxes share any area. */
 function overlap(a: Box, b: Box): boolean {
   return !(a.x + a.width <= b.x || b.x + b.width <= a.x || a.y + a.height <= b.y || b.y + b.height <= a.y)
 }
 
 test.describe('homepage', () => {
-  test('renders hero, 8 featured cards, 9 category cards and the full SEO directory', async ({ page }) => {
+  test('renders hero, 8 popular cards, the sidebar and the full SEO directory', async ({ page }) => {
     await page.goto('/')
     await expect(page.getByRole('heading', { level: 1 })).toContainText('Every everyday tool')
     await expect(page.getByLabel('Search tools')).toBeVisible()
 
-    // Overview: 8 curated featured cards (2 rows on desktop)…
-    await expect(page.getByRole('heading', { name: 'Featured tools' })).toBeVisible()
+    // Overview: 8 curated popular cards (2 rows on desktop)…
+    await expect(page.getByRole('heading', { name: 'Popular tools' })).toBeVisible()
     await expect(page.getByTestId('featured-grid').getByRole('link')).toHaveCount(8)
     for (const slug of ['wallpapers', 'random-movie-picker', 'random-anime-picker', 'image-compress', 'merge-pdf', 'json-formatter', 'password-generator', 'speed-test']) {
       await expect(page.getByTestId('featured-grid').locator(`a[href="/${slug}"]`)).toBeVisible()
     }
 
-    // …9 clean category cards…
-    await expect(page.getByRole('heading', { name: 'Browse by category' })).toBeVisible()
-    await expect(page.locator('[data-testid^="category-card-"]')).toHaveCount(9)
-    await expect(page.getByTestId('category-card-entertainment')).toContainText('8 tools')
+    // …a persistent sidebar with all 9 category accordions + counts…
+    await expect(page.getByTestId('app-sidebar')).toBeVisible()
+    await expect(page.locator('[data-testid^="sidebar-category-"]')).toHaveCount(9)
+    await sidebarCategory(page, 'Entertainment').click()
+    await expect(sidebarGroup(page, 'entertainment').locator('a[href]')).toHaveCount(8)
+    await sidebarCategory(page, 'PDF').click()
+    await expect(sidebarGroup(page, 'pdf').locator('a[href="/merge-pdf"]')).toBeVisible()
 
     // …and every registered tool as a crawlable text link in the SEO directory.
     await expect(page.getByTestId('seo-directory')).toBeVisible()
@@ -34,18 +47,18 @@ test.describe('homepage', () => {
     }
   })
 
-  test('category card filters the directory below', async ({ page }) => {
+  test('sidebar category filters the workspace below', async ({ page }) => {
     await page.goto('/')
-    await page.getByTestId('category-card-pdf').click()
+    await sidebarCategory(page, 'PDF').click()
     await expect(page.locator('#directory-heading')).toHaveText('PDF')
     await expect(page.getByText('19 tools')).toBeVisible()
     await expect(page.getByRole('button', { name: 'All categories' })).toBeVisible()
-    await expect(page.getByRole('heading', { name: 'Featured tools' })).toBeHidden()
+    await expect(page.getByRole('heading', { name: 'Popular tools' })).toBeHidden()
   })
 
-  test('Entertainment category card shows its 8 tools', async ({ page }) => {
+  test('sidebar Entertainment category shows its 8 tools', async ({ page }) => {
     await page.goto('/')
-    await page.getByTestId('category-card-entertainment').click()
+    await sidebarCategory(page, 'Entertainment').click()
     await expect(page.locator('#directory-heading')).toHaveText('Entertainment')
     await expect(page.getByText('8 tools', { exact: true })).toBeVisible()
     const grid = page.getByTestId('tool-grid')
@@ -56,11 +69,11 @@ test.describe('homepage', () => {
 
   test('All categories reset returns to the overview', async ({ page }) => {
     await page.goto('/')
-    await page.getByTestId('category-card-pdf').click()
+    await sidebarCategory(page, 'PDF').click()
     await expect(page.locator('#directory-heading')).toHaveText('PDF')
     await page.getByRole('button', { name: 'All categories' }).click()
-    await expect(page.getByRole('heading', { name: 'Featured tools' })).toBeVisible()
-    await expect(page.locator('[data-testid^="category-card-"]')).toHaveCount(9)
+    await expect(page.getByRole('heading', { name: 'Popular tools' })).toBeVisible()
+    await expect(page.getByTestId('tool-grid')).toHaveCount(0)
   })
 
   test('tool cards keep pin/arrow icons clear of title and badge rows', async ({ page }) => {
@@ -95,15 +108,15 @@ test.describe('homepage', () => {
     await expect(page.getByText('No tools found')).toBeVisible()
     await page.getByRole('button', { name: 'Clear filters' }).click()
     await expect(search).toHaveValue('')
-    await expect(page.getByRole('heading', { name: 'Featured tools' })).toBeVisible()
+    await expect(page.getByRole('heading', { name: 'Popular tools' })).toBeVisible()
   })
 
   test('typing in the hero search swaps the overview for matching cards', async ({ page }) => {
     await page.goto('/')
     await page.getByLabel('Search tools').fill('pdf')
     await expect(page.getByRole('heading', { name: 'Matching tools' })).toBeVisible()
-    await expect(page.getByRole('heading', { name: 'Featured tools' })).toBeHidden()
-    await expect(page.locator('[data-testid^="category-card-"]')).toHaveCount(0)
+    await expect(page.getByRole('heading', { name: 'Popular tools' })).toBeHidden()
+    await expect(page.getByTestId('featured-grid')).toHaveCount(0)
     await expect(page.getByTestId('tool-grid').locator('a[href="/merge-pdf"]')).toBeVisible()
   })
 
@@ -118,11 +131,24 @@ test.describe('homepage', () => {
     await expect(page.getByLabel('Search tools')).toBeFocused()
   })
 
-  test('category pill navigation reaches every tool page', async ({ page }) => {
+  test('sidebar tool link navigation reaches every tool page', async ({ page }) => {
     await page.goto('/')
-    await page.locator('a[href="/dns-lookup"]').click()
+    await sidebarCategory(page, 'Network').click()
+    await sidebarGroup(page, 'network').locator('a[href="/dns-lookup"]').click()
     await expect(page.getByRole('heading', { name: 'DNS Lookup' })).toBeVisible()
     await expect(page.getByRole('link', { name: 'Back to tools' })).toBeVisible()
+  })
+
+  test('mobile hamburger opens the drawer and its links navigate', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 })
+    await page.goto('/')
+    await expect(page.getByTestId('app-sidebar')).toBeHidden()
+    await page.getByRole('button', { name: 'Open navigation menu' }).click()
+    const drawer = page.getByRole('dialog', { name: 'Site navigation' })
+    await expect(drawer).toBeVisible()
+    await drawer.locator('a[href="/json-formatter"]').click()
+    await expect(page.getByRole('heading', { name: 'JSON Formatter' })).toBeVisible()
+    await expect(drawer).toBeHidden()
   })
 
   test('unknown route shows the 404 page', async ({ page }) => {

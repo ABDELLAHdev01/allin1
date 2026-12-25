@@ -1,6 +1,6 @@
 import { lazy, Suspense, useEffect } from 'react'
 import type { ComponentType, LazyExoticComponent } from 'react'
-import Layout from './components/Layout'
+import AppShell from './components/AppShell'
 import { findTool, tools } from './data/tools'
 import { findSpoke } from './data/seo-spokes'
 import { recordVisit } from './lib/favorites'
@@ -43,36 +43,36 @@ export default function App() {
 
   if (path === '/') {
     return (
-      <Layout>
+      <AppShell>
         <Home />
-      </Layout>
+      </AppShell>
     )
   }
 
   const spoke = findSpoke(path.slice(1))
   if (spoke) {
     return (
-      <Layout>
+      <AppShell>
         <SpokePage spoke={spoke} />
-      </Layout>
+      </AppShell>
     )
   }
 
   const tool = findTool(path.slice(1))
   if (!tool) {
     return (
-      <Layout>
+      <AppShell>
         <NotFound />
-      </Layout>
+      </AppShell>
     )
   }
 
   const Page = lazyPages.get(tool.slug) ?? NotFound
   return (
-    <Layout>
+    <AppShell>
       <Suspense fallback={<PageLoader />}>
         <Page />
       </Suspense>
-    </Layout>
+    </AppShell>
   )
 }
