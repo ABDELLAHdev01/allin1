@@ -31,13 +31,13 @@ test.describe('homepage', () => {
       await expect(page.getByTestId('featured-grid').locator(`a[href="/${slug}"]`)).toBeVisible()
     }
 
-    // …a persistent sidebar with all 9 category accordions + counts…
+    // …a persistent sidebar with all 13 category accordions + counts…
     await expect(page.getByTestId('app-sidebar')).toBeVisible()
-    await expect(page.locator('[data-testid^="sidebar-category-"]')).toHaveCount(9)
+    await expect(page.locator('[data-testid^="sidebar-category-"]')).toHaveCount(13)
     await sidebarCategory(page, 'Entertainment').click()
-    await expect(sidebarGroup(page, 'entertainment').locator('a[href]')).toHaveCount(8)
-    await sidebarCategory(page, 'PDF').click()
-    await expect(sidebarGroup(page, 'pdf').locator('a[href="/merge-pdf"]')).toBeVisible()
+    await expect(sidebarGroup(page, 'entertainment').locator('a[href]')).toHaveCount(5)
+    await sidebarCategory(page, 'PDF Tools').click()
+    await expect(sidebarGroup(page, 'pdf-tools').locator('a[href="/merge-pdf"]')).toBeVisible()
 
     // …and every registered tool as a crawlable text link in the SEO directory.
     await expect(page.getByTestId('seo-directory')).toBeVisible()
@@ -49,28 +49,28 @@ test.describe('homepage', () => {
 
   test('sidebar category filters the workspace below', async ({ page }) => {
     await page.goto('/')
-    await sidebarCategory(page, 'PDF').click()
-    await expect(page.locator('#directory-heading')).toHaveText('PDF')
+    await sidebarCategory(page, 'PDF Tools').click()
+    await expect(page.locator('#directory-heading')).toHaveText('PDF Tools')
     await expect(page.getByText('19 tools')).toBeVisible()
     await expect(page.getByRole('button', { name: 'All categories' })).toBeVisible()
     await expect(page.getByRole('heading', { name: 'Popular tools' })).toBeHidden()
   })
 
-  test('sidebar Entertainment category shows its 8 tools', async ({ page }) => {
+  test('sidebar Entertainment category shows its 5 tools', async ({ page }) => {
     await page.goto('/')
     await sidebarCategory(page, 'Entertainment').click()
     await expect(page.locator('#directory-heading')).toHaveText('Entertainment')
-    await expect(page.getByText('8 tools', { exact: true })).toBeVisible()
+    await expect(page.getByText('5 tools', { exact: true })).toBeVisible()
     const grid = page.getByTestId('tool-grid')
-    for (const slug of ['wallpapers', 'random-movie-picker', 'random-series-picker', 'random-anime-picker', 'random-song-picker', 'wheel-spinner', 'coin-flip', 'dice-roller']) {
+    for (const slug of ['wallpapers', 'random-movie-picker', 'random-series-picker', 'random-anime-picker', 'random-song-picker']) {
       await expect(grid.locator(`a[href="/${slug}"]`)).toBeVisible()
     }
   })
 
   test('All categories reset returns to the overview', async ({ page }) => {
     await page.goto('/')
-    await sidebarCategory(page, 'PDF').click()
-    await expect(page.locator('#directory-heading')).toHaveText('PDF')
+    await sidebarCategory(page, 'PDF Tools').click()
+    await expect(page.locator('#directory-heading')).toHaveText('PDF Tools')
     await page.getByRole('button', { name: 'All categories' }).click()
     await expect(page.getByRole('heading', { name: 'Popular tools' })).toBeVisible()
     await expect(page.getByTestId('tool-grid')).toHaveCount(0)
@@ -133,8 +133,8 @@ test.describe('homepage', () => {
 
   test('sidebar tool link navigation reaches every tool page', async ({ page }) => {
     await page.goto('/')
-    await sidebarCategory(page, 'Network').click()
-    await sidebarGroup(page, 'network').locator('a[href="/dns-lookup"]').click()
+    await sidebarCategory(page, 'Network & Domain').click()
+    await sidebarGroup(page, 'network-domain').locator('a[href="/dns-lookup"]').click()
     await expect(page.getByRole('heading', { name: 'DNS Lookup' })).toBeVisible()
     await expect(page.getByRole('link', { name: 'Back to tools' })).toBeVisible()
   })
@@ -146,9 +146,11 @@ test.describe('homepage', () => {
     await page.getByRole('button', { name: 'Open navigation menu' }).click()
     const drawer = page.getByRole('dialog', { name: 'Site navigation' })
     await expect(drawer).toBeVisible()
-    await drawer.locator('a[href="/json-formatter"]').click()
-    await expect(page.getByRole('heading', { name: 'JSON Formatter' })).toBeVisible()
+    // Tapping a category filters the workspace and auto-closes the drawer.
+    await drawer.getByTestId('sidebar-category-entertainment').click()
     await expect(drawer).toBeHidden()
+    await expect(page.locator('#directory-heading')).toHaveText('Entertainment')
+    await expect(page.getByText('5 tools', { exact: true })).toBeVisible()
   })
 
   test('unknown route shows the 404 page', async ({ page }) => {

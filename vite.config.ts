@@ -27,15 +27,19 @@ function toolMeta(): Map<string, { name: string; category: string }> {
 
 /** schema.org applicationCategory per registry category. */
 const APPLICATION_CATEGORY: Record<string, string> = {
-  Calculators: 'UtilitiesApplication',
-  Images: 'MultimediaApplication',
-  Text: 'UtilitiesApplication',
-  Dev: 'DeveloperApplication',
-  PDF: 'ProductivityApplication',
-  'Video & Audio': 'MultimediaApplication',
+  'PDF Tools': 'ProductivityApplication',
+  'Images & Design': 'MultimediaApplication',
+  'Video Tools': 'MultimediaApplication',
+  'Audio Tools': 'MultimediaApplication',
   Entertainment: 'MultimediaApplication',
-  Security: 'SecurityApplication',
-  Network: 'UtilitiesApplication',
+  'Games & Randomizers': 'GameApplication',
+  'Finance & Money': 'FinanceApplication',
+  'Health & Fitness': 'HealthApplication',
+  'Date, Time & Study': 'UtilitiesApplication',
+  'Text & Converters': 'UtilitiesApplication',
+  'Developer Tools': 'DeveloperApplication',
+  'Network & Domain': 'UtilitiesApplication',
+  'Security & Auth': 'SecurityApplication',
 }
 
 /** Writes a static per-route shell so crawlers see unique title/description/canonical/FAQ JSON-LD without JS. */
@@ -68,7 +72,7 @@ function seoPrerender(): Plugin {
           })),
         }
         const tool = meta.get(slug)
-        const category = tool?.category ?? 'Calculators'
+        const category = tool?.category ?? 'PDF Tools'
         const breadcrumbLd = {
           '@context': 'https://schema.org',
           '@type': 'BreadcrumbList',
@@ -136,7 +140,7 @@ function seoPrerender(): Plugin {
           '@type': 'WebApplication',
           name: spoke.h1,
           url: `https://allin1place.app/${spoke.path}`,
-          applicationCategory: APPLICATION_CATEGORY[hub?.category ?? 'Images'] ?? 'UtilitiesApplication',
+          applicationCategory: APPLICATION_CATEGORY[hub?.category ?? 'PDF Tools'] ?? 'UtilitiesApplication',
           operatingSystem: 'Any',
           offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
         }

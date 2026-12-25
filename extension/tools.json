@@ -2,7 +2,7 @@
   {
     "slug": "webp-to-png",
     "name": "WebP to PNG",
-    "category": "Images",
+    "category": "Images & Design",
     "keywords": [
       "convert",
       "image",
@@ -17,7 +17,7 @@
   {
     "slug": "image-compress",
     "name": "Image Compressor",
-    "category": "Images",
+    "category": "Images & Design",
     "keywords": [
       "compress",
       "image",
@@ -29,7 +29,7 @@
   {
     "slug": "image-to-pdf",
     "name": "Image to PDF",
-    "category": "PDF",
+    "category": "PDF Tools",
     "keywords": [
       "image",
       "jpg",
@@ -42,7 +42,7 @@
   {
     "slug": "merge-pdf",
     "name": "Merge PDF",
-    "category": "PDF",
+    "category": "PDF Tools",
     "keywords": [
       "pdf",
       "merge",
@@ -54,7 +54,7 @@
   {
     "slug": "json-formatter",
     "name": "JSON Formatter",
-    "category": "Dev",
+    "category": "Developer Tools",
     "keywords": [
       "json",
       "format",
@@ -67,7 +67,7 @@
   {
     "slug": "speed-test",
     "name": "Internet Speed Test",
-    "category": "Network",
+    "category": "Network & Domain",
     "keywords": [
       "speed",
       "internet",
@@ -81,7 +81,7 @@
   {
     "slug": "domain-check",
     "name": "Domain Checker",
-    "category": "Network",
+    "category": "Network & Domain",
     "keywords": [
       "domain",
       "rdap",
@@ -93,7 +93,7 @@
   {
     "slug": "username-check",
     "name": "Username Checker",
-    "category": "Network",
+    "category": "Network & Domain",
     "keywords": [
       "username",
       "handle",
@@ -105,7 +105,7 @@
   {
     "slug": "dns-lookup",
     "name": "DNS Lookup",
-    "category": "Network",
+    "category": "Network & Domain",
     "keywords": [
       "dns",
       "lookup",
@@ -122,7 +122,7 @@
   {
     "slug": "http-status",
     "name": "HTTP Status Checker",
-    "category": "Network",
+    "category": "Network & Domain",
     "keywords": [
       "http",
       "status",
@@ -136,7 +136,7 @@
   {
     "slug": "qr-generator",
     "name": "QR Generator",
-    "category": "Text",
+    "category": "Security & Auth",
     "keywords": [
       "qr",
       "code",
@@ -149,7 +149,7 @@
   {
     "slug": "base64-codec",
     "name": "Base64 Encode / Decode",
-    "category": "Dev",
+    "category": "Developer Tools",
     "keywords": [
       "base64",
       "encode",
@@ -163,7 +163,7 @@
   {
     "slug": "timestamp-converter",
     "name": "Timestamp Converter",
-    "category": "Dev",
+    "category": "Developer Tools",
     "keywords": [
       "timestamp",
       "unix",
@@ -178,7 +178,7 @@
   {
     "slug": "regex-tester",
     "name": "Regex Tester",
-    "category": "Dev",
+    "category": "Developer Tools",
     "keywords": [
       "regex",
       "regular",
@@ -193,7 +193,7 @@
   {
     "slug": "jwt-decoder",
     "name": "JWT Decoder",
-    "category": "Security",
+    "category": "Security & Auth",
     "keywords": [
       "jwt",
       "token",
@@ -208,7 +208,7 @@
   {
     "slug": "uuid-generator",
     "name": "UUID Generator",
-    "category": "Dev",
+    "category": "Developer Tools",
     "keywords": [
       "uuid",
       "guid",
@@ -222,7 +222,7 @@
   {
     "slug": "json-yaml-diff",
     "name": "JSON / YAML Diff",
-    "category": "Dev",
+    "category": "Developer Tools",
     "keywords": [
       "json",
       "yaml",
@@ -237,7 +237,7 @@
   {
     "slug": "split-pdf",
     "name": "Split PDF",
-    "category": "PDF",
+    "category": "PDF Tools",
     "keywords": [
       "split",
       "pdf",
@@ -251,7 +251,7 @@
   {
     "slug": "delete-pdf-pages",
     "name": "Delete PDF Pages",
-    "category": "PDF",
+    "category": "PDF Tools",
     "keywords": [
       "delete",
       "remove",
@@ -265,7 +265,7 @@
   {
     "slug": "rotate-pdf",
     "name": "Rotate PDF",
-    "category": "PDF",
+    "category": "PDF Tools",
     "keywords": [
       "rotate",
       "pdf",
@@ -279,7 +279,7 @@
   {
     "slug": "compress-pdf",
     "name": "Compress PDF",
-    "category": "PDF",
+    "category": "PDF Tools",
     "keywords": [
       "compress",
       "pdf",
@@ -293,7 +293,7 @@
   {
     "slug": "pdf-watermark",
     "name": "PDF Watermark",
-    "category": "PDF",
+    "category": "PDF Tools",
     "keywords": [
       "watermark",
       "pdf",
@@ -307,7 +307,7 @@
   {
     "slug": "pdf-page-numbers",
     "name": "Add Page Numbers to PDF",
-    "category": "PDF",
+    "category": "PDF Tools",
     "keywords": [
       "page",
       "numbers",
@@ -321,7 +321,7 @@
   {
     "slug": "image-cropper",
     "name": "Image Cropper",
-    "category": "Images",
+    "category": "Images & Design",
     "keywords": [
       "crop",
       "image",
@@ -336,7 +336,7 @@
   {
     "slug": "rotate-flip-image",
     "name": "Rotate & Flip Image",
-    "category": "Images",
+    "category": "Images & Design",
     "keywords": [
       "rotate",
       "flip",
@@ -351,7 +351,7 @@
   {
     "slug": "color-picker",
     "name": "Image Color Picker",
-    "category": "Images",
+    "category": "Images & Design",
     "keywords": [
       "color",
       "picker",
@@ -366,7 +366,7 @@
   {
     "slug": "color-palette",
     "name": "Color Palette Extractor",
-    "category": "Images",
+    "category": "Images & Design",
     "keywords": [
       "palette",
       "colors",
@@ -380,7 +380,7 @@
   {
     "slug": "exif-stripper",
     "name": "EXIF Stripper",
-    "category": "Images",
+    "category": "Images & Design",
     "keywords": [
       "exif",
       "metadata",
@@ -395,7 +395,7 @@
   {
     "slug": "photo-filters",
     "name": "Photo Filters",
-    "category": "Images",
+    "category": "Images & Design",
     "keywords": [
       "filter",
       "photo",
@@ -411,7 +411,7 @@
   {
     "slug": "image-resizer",
     "name": "Image Resizer",
-    "category": "Images",
+    "category": "Images & Design",
     "keywords": [
       "resize",
       "image",
@@ -425,7 +425,7 @@
   {
     "slug": "image-converter",
     "name": "Image Converter",
-    "category": "Images",
+    "category": "Images & Design",
     "keywords": [
       "convert",
       "image",
@@ -441,7 +441,7 @@
   {
     "slug": "word-counter",
     "name": "Word Counter",
-    "category": "Text",
+    "category": "Text & Converters",
     "keywords": [
       "word",
       "count",
@@ -456,7 +456,7 @@
   {
     "slug": "case-converter",
     "name": "Case Converter",
-    "category": "Text",
+    "category": "Text & Converters",
     "keywords": [
       "case",
       "convert",
@@ -472,7 +472,7 @@
   {
     "slug": "age-calculator",
     "name": "Age Calculator",
-    "category": "Calculators",
+    "category": "Date, Time & Study",
     "keywords": [
       "age",
       "birthday",
@@ -486,7 +486,7 @@
   {
     "slug": "percentage-calculator",
     "name": "Percentage Calculator",
-    "category": "Calculators",
+    "category": "Finance & Money",
     "keywords": [
       "percentage",
       "percent",
@@ -500,7 +500,7 @@
   {
     "slug": "password-generator",
     "name": "Password Generator",
-    "category": "Security",
+    "category": "Security & Auth",
     "keywords": [
       "password",
       "passphrase",
@@ -514,7 +514,7 @@
   {
     "slug": "hash-generator",
     "name": "Hash Generator",
-    "category": "Security",
+    "category": "Security & Auth",
     "keywords": [
       "hash",
       "sha256",
@@ -529,7 +529,7 @@
   {
     "slug": "unit-converter",
     "name": "Unit Converter",
-    "category": "Calculators",
+    "category": "Text & Converters",
     "keywords": [
       "unit",
       "convert",
@@ -546,7 +546,7 @@
   {
     "slug": "loan-calculator",
     "name": "Loan Calculator",
-    "category": "Calculators",
+    "category": "Finance & Money",
     "keywords": [
       "loan",
       "mortgage",
@@ -560,7 +560,7 @@
   {
     "slug": "tip-split-calculator",
     "name": "Tip & Bill Split",
-    "category": "Calculators",
+    "category": "Finance & Money",
     "keywords": [
       "tip",
       "bill",
@@ -574,7 +574,7 @@
   {
     "slug": "discount-calculator",
     "name": "Discount Calculator",
-    "category": "Calculators",
+    "category": "Finance & Money",
     "keywords": [
       "discount",
       "sale",
@@ -588,7 +588,7 @@
   {
     "slug": "date-difference-calculator",
     "name": "Date Difference",
-    "category": "Calculators",
+    "category": "Date, Time & Study",
     "keywords": [
       "date",
       "difference",
@@ -602,7 +602,7 @@
   {
     "slug": "random-number-generator",
     "name": "Random Number Generator",
-    "category": "Calculators",
+    "category": "Games & Randomizers",
     "keywords": [
       "random",
       "number",
@@ -616,7 +616,7 @@
   {
     "slug": "wheel-spinner",
     "name": "Wheel Spinner",
-    "category": "Entertainment",
+    "category": "Games & Randomizers",
     "keywords": [
       "wheel",
       "spinner",
@@ -631,7 +631,7 @@
   {
     "slug": "countdown-timer",
     "name": "Countdown Timer",
-    "category": "Calculators",
+    "category": "Date, Time & Study",
     "keywords": [
       "countdown",
       "timer",
@@ -645,7 +645,7 @@
   {
     "slug": "sign-pdf",
     "name": "Sign PDF",
-    "category": "PDF",
+    "category": "PDF Tools",
     "keywords": [
       "sign",
       "signature",
@@ -659,7 +659,7 @@
   {
     "slug": "pdf-metadata-editor",
     "name": "PDF Metadata Editor",
-    "category": "PDF",
+    "category": "PDF Tools",
     "keywords": [
       "pdf",
       "metadata",
@@ -674,7 +674,7 @@
   {
     "slug": "pdf-attachments",
     "name": "PDF Attachments",
-    "category": "PDF",
+    "category": "PDF Tools",
     "keywords": [
       "pdf",
       "attach",
@@ -687,7 +687,7 @@
   {
     "slug": "insert-pdf-pages",
     "name": "Insert PDF Pages",
-    "category": "PDF",
+    "category": "PDF Tools",
     "keywords": [
       "pdf",
       "insert",
@@ -700,7 +700,7 @@
   {
     "slug": "reorder-pdf-pages",
     "name": "Reorder PDF Pages",
-    "category": "PDF",
+    "category": "PDF Tools",
     "keywords": [
       "pdf",
       "reorder",
@@ -714,7 +714,7 @@
   {
     "slug": "image-border",
     "name": "Image Border",
-    "category": "Images",
+    "category": "Images & Design",
     "keywords": [
       "border",
       "frame",
@@ -728,7 +728,7 @@
   {
     "slug": "circle-crop",
     "name": "Circle Crop",
-    "category": "Images",
+    "category": "Images & Design",
     "keywords": [
       "circle",
       "crop",
@@ -742,7 +742,7 @@
   {
     "slug": "image-meme",
     "name": "Meme Generator",
-    "category": "Images",
+    "category": "Images & Design",
     "keywords": [
       "meme",
       "caption",
@@ -755,7 +755,7 @@
   {
     "slug": "favicon-generator",
     "name": "Favicon Generator",
-    "category": "Images",
+    "category": "Images & Design",
     "keywords": [
       "favicon",
       "ico",
@@ -769,7 +769,7 @@
   {
     "slug": "image-to-base64",
     "name": "Image to Base64",
-    "category": "Dev",
+    "category": "Images & Design",
     "keywords": [
       "base64",
       "data uri",
@@ -783,7 +783,7 @@
   {
     "slug": "text-diff",
     "name": "Text Diff",
-    "category": "Text",
+    "category": "Text & Converters",
     "keywords": [
       "diff",
       "compare",
@@ -796,7 +796,7 @@
   {
     "slug": "text-cleaner",
     "name": "Text Cleaner",
-    "category": "Text",
+    "category": "Text & Converters",
     "keywords": [
       "clean",
       "trim",
@@ -810,7 +810,7 @@
   {
     "slug": "slug-generator",
     "name": "Slug Generator",
-    "category": "Text",
+    "category": "Text & Converters",
     "keywords": [
       "slug",
       "url",
@@ -824,7 +824,7 @@
   {
     "slug": "lorem-ipsum-generator",
     "name": "Lorem Ipsum Generator",
-    "category": "Text",
+    "category": "Text & Converters",
     "keywords": [
       "lorem",
       "ipsum",
@@ -838,7 +838,7 @@
   {
     "slug": "url-encoder",
     "name": "URL Encoder",
-    "category": "Dev",
+    "category": "Developer Tools",
     "keywords": [
       "url",
       "encode",
@@ -852,7 +852,7 @@
   {
     "slug": "html-entities",
     "name": "HTML Entities",
-    "category": "Dev",
+    "category": "Developer Tools",
     "keywords": [
       "html",
       "entities",
@@ -867,7 +867,7 @@
   {
     "slug": "base-converter",
     "name": "Base Converter",
-    "category": "Dev",
+    "category": "Developer Tools",
     "keywords": [
       "binary",
       "hex",
@@ -882,7 +882,7 @@
   {
     "slug": "csv-to-json",
     "name": "CSV to JSON",
-    "category": "Dev",
+    "category": "Developer Tools",
     "keywords": [
       "csv",
       "json",
@@ -896,7 +896,7 @@
   {
     "slug": "cron-explainer",
     "name": "Cron Explainer",
-    "category": "Dev",
+    "category": "Developer Tools",
     "keywords": [
       "cron",
       "crontab",
@@ -910,7 +910,7 @@
   {
     "slug": "ip-subnet-calculator",
     "name": "IP Subnet Calculator",
-    "category": "Network",
+    "category": "Network & Domain",
     "keywords": [
       "subnet",
       "cidr",
@@ -925,7 +925,7 @@
   {
     "slug": "color-converter",
     "name": "Color Converter",
-    "category": "Dev",
+    "category": "Images & Design",
     "keywords": [
       "color",
       "hex",
@@ -940,7 +940,7 @@
   {
     "slug": "aes-file-lock",
     "name": "AES File Lock",
-    "category": "Security",
+    "category": "Security & Auth",
     "keywords": [
       "encrypt",
       "decrypt",
@@ -955,7 +955,7 @@
   {
     "slug": "totp-generator",
     "name": "TOTP Generator",
-    "category": "Security",
+    "category": "Security & Auth",
     "keywords": [
       "totp",
       "2fa",
@@ -969,7 +969,7 @@
   {
     "slug": "bmi-calculator",
     "name": "BMI Calculator",
-    "category": "Calculators",
+    "category": "Health & Fitness",
     "keywords": [
       "bmi",
       "body mass index",
@@ -982,7 +982,7 @@
   {
     "slug": "calorie-calculator",
     "name": "Calorie Calculator",
-    "category": "Calculators",
+    "category": "Health & Fitness",
     "keywords": [
       "calorie",
       "bmr",
@@ -997,7 +997,7 @@
   {
     "slug": "coin-flip",
     "name": "Coin Flip",
-    "category": "Entertainment",
+    "category": "Games & Randomizers",
     "keywords": [
       "coin",
       "flip",
@@ -1011,7 +1011,7 @@
   {
     "slug": "dice-roller",
     "name": "Dice Roller",
-    "category": "Entertainment",
+    "category": "Games & Randomizers",
     "keywords": [
       "dice",
       "d6",
@@ -1026,7 +1026,7 @@
   {
     "slug": "team-splitter",
     "name": "Team Splitter",
-    "category": "Calculators",
+    "category": "Games & Randomizers",
     "keywords": [
       "team",
       "split",
@@ -1040,7 +1040,7 @@
   {
     "slug": "due-date-calculator",
     "name": "Due Date Calculator",
-    "category": "Calculators",
+    "category": "Health & Fitness",
     "keywords": [
       "due date",
       "pregnancy",
@@ -1054,7 +1054,7 @@
   {
     "slug": "time-zone-converter",
     "name": "Time Zone Converter",
-    "category": "Calculators",
+    "category": "Date, Time & Study",
     "keywords": [
       "time zone",
       "timezone",
@@ -1069,7 +1069,7 @@
   {
     "slug": "compound-interest-calculator",
     "name": "Compound Interest Calculator",
-    "category": "Calculators",
+    "category": "Finance & Money",
     "keywords": [
       "compound",
       "interest",
@@ -1083,7 +1083,7 @@
   {
     "slug": "aspect-ratio-calculator",
     "name": "Aspect Ratio Calculator",
-    "category": "Calculators",
+    "category": "Images & Design",
     "keywords": [
       "aspect ratio",
       "16:9",
@@ -1097,7 +1097,7 @@
   {
     "slug": "video-to-frames",
     "name": "Video to Frames",
-    "category": "Video & Audio",
+    "category": "Video Tools",
     "keywords": [
       "video",
       "frames",
@@ -1111,7 +1111,7 @@
   {
     "slug": "video-to-gif",
     "name": "Video to GIF",
-    "category": "Video & Audio",
+    "category": "Video Tools",
     "keywords": [
       "gif",
       "video",
@@ -1124,7 +1124,7 @@
   {
     "slug": "video-compressor",
     "name": "Video Compressor",
-    "category": "Video & Audio",
+    "category": "Video Tools",
     "keywords": [
       "compress",
       "video",
@@ -1136,7 +1136,7 @@
   {
     "slug": "mute-video",
     "name": "Mute Video",
-    "category": "Video & Audio",
+    "category": "Video Tools",
     "keywords": [
       "mute",
       "video",
@@ -1149,7 +1149,7 @@
   {
     "slug": "video-trimmer",
     "name": "Video Trimmer",
-    "category": "Video & Audio",
+    "category": "Video Tools",
     "keywords": [
       "trim",
       "video",
@@ -1162,7 +1162,7 @@
   {
     "slug": "audio-trimmer",
     "name": "Audio Trimmer",
-    "category": "Video & Audio",
+    "category": "Audio Tools",
     "keywords": [
       "trim",
       "audio",
@@ -1175,7 +1175,7 @@
   {
     "slug": "audio-converter",
     "name": "Audio Converter",
-    "category": "Video & Audio",
+    "category": "Audio Tools",
     "keywords": [
       "convert",
       "audio",
@@ -1187,7 +1187,7 @@
   {
     "slug": "mp4-to-mp3",
     "name": "MP4 to MP3",
-    "category": "Video & Audio",
+    "category": "Audio Tools",
     "keywords": [
       "mp4",
       "mp3",
@@ -1200,7 +1200,7 @@
   {
     "slug": "pdf-to-image",
     "name": "PDF to Image",
-    "category": "PDF",
+    "category": "PDF Tools",
     "keywords": [
       "pdf",
       "png",
@@ -1213,7 +1213,7 @@
   {
     "slug": "pdf-to-text",
     "name": "PDF to Text",
-    "category": "PDF",
+    "category": "PDF Tools",
     "keywords": [
       "pdf",
       "text",
@@ -1226,7 +1226,7 @@
   {
     "slug": "qr-scan",
     "name": "QR Scan",
-    "category": "Images",
+    "category": "Images & Design",
     "keywords": [
       "qr",
       "scan",
@@ -1238,7 +1238,7 @@
   {
     "slug": "image-to-ascii",
     "name": "Image to ASCII",
-    "category": "Images",
+    "category": "Images & Design",
     "keywords": [
       "ascii",
       "art",
@@ -1251,7 +1251,7 @@
   {
     "slug": "image-split",
     "name": "Image Split",
-    "category": "Images",
+    "category": "Images & Design",
     "keywords": [
       "split",
       "slice",
@@ -1264,7 +1264,7 @@
   {
     "slug": "placeholder-generator",
     "name": "Placeholder Generator",
-    "category": "Images",
+    "category": "Images & Design",
     "keywords": [
       "placeholder",
       "dummy",
@@ -1277,7 +1277,7 @@
   {
     "slug": "image-watermark",
     "name": "Image Watermark",
-    "category": "Images",
+    "category": "Images & Design",
     "keywords": [
       "watermark",
       "image",
@@ -1290,7 +1290,7 @@
   {
     "slug": "pdf-page-size",
     "name": "PDF Page Size",
-    "category": "PDF",
+    "category": "PDF Tools",
     "keywords": [
       "pdf",
       "page",
@@ -1304,7 +1304,7 @@
   {
     "slug": "find-and-replace-text",
     "name": "Find and Replace Text",
-    "category": "Text",
+    "category": "Text & Converters",
     "keywords": [
       "find",
       "replace",
@@ -1317,7 +1317,7 @@
   {
     "slug": "whitespace-cleaner",
     "name": "Whitespace Cleaner",
-    "category": "Text",
+    "category": "Text & Converters",
     "keywords": [
       "whitespace",
       "spaces",
@@ -1330,7 +1330,7 @@
   {
     "slug": "text-repeater",
     "name": "Text Repeater",
-    "category": "Text",
+    "category": "Text & Converters",
     "keywords": [
       "repeat",
       "text",
@@ -1342,7 +1342,7 @@
   {
     "slug": "string-reverser",
     "name": "String Reverser",
-    "category": "Text",
+    "category": "Text & Converters",
     "keywords": [
       "reverse",
       "string",
@@ -1354,7 +1354,7 @@
   {
     "slug": "random-line-picker",
     "name": "Random Line Picker",
-    "category": "Text",
+    "category": "Text & Converters",
     "keywords": [
       "random",
       "pick",
@@ -1367,7 +1367,7 @@
   {
     "slug": "invisible-char-remover",
     "name": "Invisible Character Remover",
-    "category": "Text",
+    "category": "Text & Converters",
     "keywords": [
       "invisible",
       "zero-width",
@@ -1380,7 +1380,7 @@
   {
     "slug": "readability-score",
     "name": "Readability Score Checker",
-    "category": "Text",
+    "category": "Text & Converters",
     "keywords": [
       "readability",
       "flesch",
@@ -1393,7 +1393,7 @@
   {
     "slug": "word-frequency-counter",
     "name": "Word Frequency Counter",
-    "category": "Text",
+    "category": "Text & Converters",
     "keywords": [
       "word",
       "frequency",
@@ -1405,7 +1405,7 @@
   {
     "slug": "morse-code-translator",
     "name": "Morse Code Translator",
-    "category": "Text",
+    "category": "Text & Converters",
     "keywords": [
       "morse",
       "code",
@@ -1417,7 +1417,7 @@
   {
     "slug": "roman-numeral-converter",
     "name": "Roman Numeral Converter",
-    "category": "Text",
+    "category": "Text & Converters",
     "keywords": [
       "roman",
       "numeral",
@@ -1429,7 +1429,7 @@
   {
     "slug": "binary-text-converter",
     "name": "Binary Text Converter",
-    "category": "Text",
+    "category": "Text & Converters",
     "keywords": [
       "binary",
       "text",
@@ -1441,7 +1441,7 @@
   {
     "slug": "unicode-inspector",
     "name": "Unicode Inspector",
-    "category": "Text",
+    "category": "Text & Converters",
     "keywords": [
       "unicode",
       "codepoint",
@@ -1453,7 +1453,7 @@
   {
     "slug": "caesar-cipher",
     "name": "Caesar Cipher",
-    "category": "Security",
+    "category": "Security & Auth",
     "keywords": [
       "caesar",
       "cipher",
@@ -1466,7 +1466,7 @@
   {
     "slug": "number-to-words",
     "name": "Number to Words",
-    "category": "Text",
+    "category": "Text & Converters",
     "keywords": [
       "number",
       "words",
@@ -1479,7 +1479,7 @@
   {
     "slug": "image-upscale",
     "name": "Image Upscaler",
-    "category": "Images",
+    "category": "Images & Design",
     "keywords": [
       "upscale",
       "enlarge",
@@ -1491,7 +1491,7 @@
   {
     "slug": "image-pixelate",
     "name": "Image Pixelator",
-    "category": "Images",
+    "category": "Images & Design",
     "keywords": [
       "pixelate",
       "pixel",
@@ -1503,7 +1503,7 @@
   {
     "slug": "image-joiner",
     "name": "Image Joiner",
-    "category": "Images",
+    "category": "Images & Design",
     "keywords": [
       "join",
       "merge",
@@ -1515,7 +1515,7 @@
   {
     "slug": "frames-to-gif",
     "name": "Frames to GIF",
-    "category": "Images",
+    "category": "Images & Design",
     "keywords": [
       "gif",
       "frames",
@@ -1527,7 +1527,7 @@
   {
     "slug": "image-collage",
     "name": "Image Collage Maker",
-    "category": "Images",
+    "category": "Images & Design",
     "keywords": [
       "collage",
       "grid",
@@ -1539,7 +1539,7 @@
   {
     "slug": "image-metadata-viewer",
     "name": "Image Metadata Viewer",
-    "category": "Images",
+    "category": "Images & Design",
     "keywords": [
       "metadata",
       "png",
@@ -1552,7 +1552,7 @@
   {
     "slug": "pdf-page-count",
     "name": "PDF Page Counter",
-    "category": "PDF",
+    "category": "PDF Tools",
     "keywords": [
       "pdf",
       "page",
@@ -1564,7 +1564,7 @@
   {
     "slug": "flatten-pdf-forms",
     "name": "Flatten PDF Forms",
-    "category": "PDF",
+    "category": "PDF Tools",
     "keywords": [
       "pdf",
       "flatten",
@@ -1577,7 +1577,7 @@
   {
     "slug": "pdf-text-search",
     "name": "PDF Text Search",
-    "category": "PDF",
+    "category": "PDF Tools",
     "keywords": [
       "pdf",
       "search",
@@ -1590,7 +1590,7 @@
   {
     "slug": "css-minifier",
     "name": "CSS Minifier",
-    "category": "Dev",
+    "category": "Developer Tools",
     "keywords": [
       "css",
       "minify",
@@ -1602,7 +1602,7 @@
   {
     "slug": "json-minifier",
     "name": "JSON Minifier",
-    "category": "Dev",
+    "category": "Developer Tools",
     "keywords": [
       "json",
       "minify",
@@ -1614,7 +1614,7 @@
   {
     "slug": "url-parser",
     "name": "URL Parser",
-    "category": "Dev",
+    "category": "Developer Tools",
     "keywords": [
       "url",
       "parse",
@@ -1627,7 +1627,7 @@
   {
     "slug": "markdown-table-generator",
     "name": "Markdown Table Generator",
-    "category": "Dev",
+    "category": "Developer Tools",
     "keywords": [
       "markdown",
       "table",
@@ -1639,7 +1639,7 @@
   {
     "slug": "user-agent-parser",
     "name": "User-Agent Parser",
-    "category": "Dev",
+    "category": "Developer Tools",
     "keywords": [
       "user agent",
       "ua",
@@ -1652,7 +1652,7 @@
   {
     "slug": "ip-range-expander",
     "name": "IP Range Expander",
-    "category": "Network",
+    "category": "Network & Domain",
     "keywords": [
       "ip",
       "range",
@@ -1665,7 +1665,7 @@
   {
     "slug": "color-contrast-checker",
     "name": "Color Contrast Checker",
-    "category": "Dev",
+    "category": "Developer Tools",
     "keywords": [
       "contrast",
       "wcag",
@@ -1677,7 +1677,7 @@
   {
     "slug": "password-strength-checker",
     "name": "Password Strength Checker",
-    "category": "Security",
+    "category": "Security & Auth",
     "keywords": [
       "password",
       "strength",
@@ -1689,7 +1689,7 @@
   {
     "slug": "basic-auth-generator",
     "name": "Basic Auth Generator",
-    "category": "Security",
+    "category": "Security & Auth",
     "keywords": [
       "basic auth",
       "authorization",
@@ -1701,7 +1701,7 @@
   {
     "slug": "savings-goal-calculator",
     "name": "Savings Goal Calculator",
-    "category": "Calculators",
+    "category": "Finance & Money",
     "keywords": [
       "savings",
       "goal",
@@ -1714,7 +1714,7 @@
   {
     "slug": "download-time-calculator",
     "name": "Download Time Calculator",
-    "category": "Calculators",
+    "category": "Date, Time & Study",
     "keywords": [
       "download",
       "time",
@@ -1726,7 +1726,7 @@
   {
     "slug": "fuel-cost-calculator",
     "name": "Fuel Cost Calculator",
-    "category": "Calculators",
+    "category": "Finance & Money",
     "keywords": [
       "fuel",
       "petrol",
@@ -1740,7 +1740,7 @@
   {
     "slug": "hourly-to-salary-calculator",
     "name": "Hourly to Salary Calculator",
-    "category": "Calculators",
+    "category": "Finance & Money",
     "keywords": [
       "hourly",
       "salary",
@@ -1753,7 +1753,7 @@
   {
     "slug": "salary-to-hourly-calculator",
     "name": "Salary to Hourly Calculator",
-    "category": "Calculators",
+    "category": "Finance & Money",
     "keywords": [
       "salary",
       "hourly",
@@ -1766,7 +1766,7 @@
   {
     "slug": "retirement-calculator",
     "name": "Retirement Calculator",
-    "category": "Calculators",
+    "category": "Finance & Money",
     "keywords": [
       "retirement",
       "pension",
@@ -1778,7 +1778,7 @@
   {
     "slug": "mortgage-calculator",
     "name": "Mortgage Calculator",
-    "category": "Calculators",
+    "category": "Finance & Money",
     "keywords": [
       "mortgage",
       "home",
@@ -1790,7 +1790,7 @@
   {
     "slug": "electricity-cost-calculator",
     "name": "Electricity Cost Calculator",
-    "category": "Calculators",
+    "category": "Finance & Money",
     "keywords": [
       "electricity",
       "kwh",
@@ -1803,7 +1803,7 @@
   {
     "slug": "sleep-calculator",
     "name": "Sleep Calculator",
-    "category": "Calculators",
+    "category": "Health & Fitness",
     "keywords": [
       "sleep",
       "bedtime",
@@ -1816,7 +1816,7 @@
   {
     "slug": "water-intake-calculator",
     "name": "Water Intake Calculator",
-    "category": "Calculators",
+    "category": "Health & Fitness",
     "keywords": [
       "water",
       "hydration",
@@ -1829,7 +1829,7 @@
   {
     "slug": "ovulation-calculator",
     "name": "Ovulation Calculator",
-    "category": "Calculators",
+    "category": "Health & Fitness",
     "keywords": [
       "ovulation",
       "fertile",
@@ -1841,7 +1841,7 @@
   {
     "slug": "gpa-calculator",
     "name": "GPA Calculator",
-    "category": "Calculators",
+    "category": "Date, Time & Study",
     "keywords": [
       "gpa",
       "grade",
@@ -1853,7 +1853,7 @@
   {
     "slug": "grade-calculator",
     "name": "Final Grade Calculator",
-    "category": "Calculators",
+    "category": "Date, Time & Study",
     "keywords": [
       "grade",
       "final exam",
@@ -1865,7 +1865,7 @@
   {
     "slug": "body-fat-calculator",
     "name": "Body Fat Calculator",
-    "category": "Calculators",
+    "category": "Health & Fitness",
     "keywords": [
       "body fat",
       "navy",
@@ -1878,7 +1878,7 @@
   {
     "slug": "one-rep-max-calculator",
     "name": "One Rep Max Calculator",
-    "category": "Calculators",
+    "category": "Health & Fitness",
     "keywords": [
       "one rep max",
       "1rm",
@@ -1890,7 +1890,7 @@
   {
     "slug": "date-add-calculator",
     "name": "Date Add Calculator",
-    "category": "Calculators",
+    "category": "Date, Time & Study",
     "keywords": [
       "date",
       "add",
@@ -1903,7 +1903,7 @@
   {
     "slug": "week-number-calculator",
     "name": "Week Number Calculator",
-    "category": "Calculators",
+    "category": "Date, Time & Study",
     "keywords": [
       "week",
       "number",
@@ -1915,7 +1915,7 @@
   {
     "slug": "vat-calculator",
     "name": "VAT Calculator",
-    "category": "Calculators",
+    "category": "Finance & Money",
     "keywords": [
       "vat",
       "tax",
@@ -1927,7 +1927,7 @@
   {
     "slug": "pace-calculator",
     "name": "Pace Calculator",
-    "category": "Calculators",
+    "category": "Date, Time & Study",
     "keywords": [
       "pace",
       "running",
@@ -1939,7 +1939,7 @@
   {
     "slug": "time-clock-calculator",
     "name": "Time Clock Calculator",
-    "category": "Calculators",
+    "category": "Date, Time & Study",
     "keywords": [
       "time clock",
       "hours",
@@ -1951,7 +1951,7 @@
   {
     "slug": "interest-rate-comparison",
     "name": "Interest Rate Comparison",
-    "category": "Calculators",
+    "category": "Finance & Money",
     "keywords": [
       "loan",
       "interest",
@@ -1964,7 +1964,7 @@
   {
     "slug": "stopwatch",
     "name": "Stopwatch",
-    "category": "Calculators",
+    "category": "Date, Time & Study",
     "keywords": [
       "stopwatch",
       "timer",
@@ -1976,7 +1976,7 @@
   {
     "slug": "audio-normalizer",
     "name": "Audio Normalizer",
-    "category": "Video & Audio",
+    "category": "Audio Tools",
     "keywords": [
       "audio",
       "normalize",
@@ -1989,7 +1989,7 @@
   {
     "slug": "audio-speed-changer",
     "name": "Audio Speed Changer",
-    "category": "Video & Audio",
+    "category": "Audio Tools",
     "keywords": [
       "audio",
       "speed",
@@ -2002,7 +2002,7 @@
   {
     "slug": "audio-fade",
     "name": "Audio Fade In / Out",
-    "category": "Video & Audio",
+    "category": "Audio Tools",
     "keywords": [
       "audio",
       "fade",
