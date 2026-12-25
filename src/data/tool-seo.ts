@@ -3100,4 +3100,92 @@ export const TOOL_SEO: Record<string, ToolSeoEntry> = {
       },
     ],
   },
+  'typing-speed-test': {
+    title: 'Typing Speed Test — Free WPM & Accuracy Test, No Sign-Up',
+    description:
+      'Test your typing speed free in the browser. Choose 15 to 120 seconds, word counts, quotes, punctuation and numbers, and get WPM, accuracy, consistency and a live chart. Nothing uploaded.',
+    intro:
+      'Want to know your real words-per-minute? Pick a duration or word goal, type the prompt, and get an instant report: WPM, raw WPM, accuracy, consistency and a per-second chart. Every keystroke is processed locally — no account, no upload, no tracking.',
+    faqs: [
+      {
+        question: 'How is WPM calculated?',
+        answer: 'Net WPM counts only correct characters, divided by 5 to make a standard word, then scaled to minutes. Raw WPM counts every typed character, including mistakes.',
+      },
+      {
+        question: 'Which modes are available?',
+        answer: 'Timed tests of 15, 30, 60 or 120 seconds, word goals of 10, 25, 50 or 100 words, plus a quote mode. Punctuation and numbers can be toggled on for a harder, more realistic drill.',
+      },
+      {
+        question: 'Are my results stored anywhere?',
+        answer: 'Your personal best is saved only in your own browser via localStorage. Nothing is transmitted to a server — the entire test runs locally once the page loads.',
+      },
+      {
+        question: 'How do I restart the test?',
+        answer: 'Press Tab then Enter, or just Escape, to restart instantly with a fresh word prompt at any time — exactly like desktop typing trainers.',
+      },
+    ],
+  },
+  'typing-falling-words': {
+    title: 'Falling Words Typing Game — Type Words Before They Hit the Ground',
+    description:
+      'Free browser typing game: words fall faster each wave — type them before they land. Streak multipliers, 3 lives and a saved high score. No download, no account.',
+    intro:
+      'A typing game that sharpens reflexes: words drop from the top of the screen and get faster every wave. Type a word to lock it in, finish it before it lands, and chain streaks to multiply your score. Three misses and the round is over. Your high score stays in your browser.',
+    faqs: [
+      {
+        question: 'Is the game really free and offline?',
+        answer: 'Yes. The word list, physics loop and scoring all run in your browser with requestAnimationFrame. No download, no account and no server calls.',
+      },
+      {
+        question: 'How does difficulty progress?',
+        answer: 'Each cleared wave increases fall speed and spawn rate, so early rounds warm up your fingers and later rounds force real speed. You can pause and restart any time.',
+      },
+      {
+        question: 'How is the score calculated?',
+        answer: 'Every completed word scores its length, multiplied by your current streak. Missing a word costs one of three lives and resets the multiplier. The high score is stored locally.',
+      },
+    ],
+  },
+  'typing-word-sprint': {
+    title: 'Word Sprint Typing Game — Race the 15-Second Clock and Beat Your Best',
+    description:
+      'Survival typing game: start with 15 seconds and earn bonus time for every word you clear. Build combos, survive longer, beat your personal best — free and in-browser.',
+    intro:
+      'One clock, endless words. Word Sprint starts you at 15 seconds; every word you clear adds bonus time scaled by its length and your combo. A miss drops the combo meter. Survive as long as your fingers allow and chase the personal best stored in your browser.',
+    faqs: [
+      {
+        question: 'How does the timer work?',
+        answer: 'You start with 15 seconds. Each completed word adds bonus time — longer words and higher combos pay more seconds. When the clock hits zero, the run ends.',
+      },
+      {
+        question: 'What is the combo meter?',
+        answer: 'Consecutive correct words build a combo that multiplies the time bonus. A miss resets the combo, so accuracy pays as much as raw speed.',
+      },
+      {
+        question: 'Where is my best score saved?',
+        answer: 'In your browser localStorage only — words cleared, max combo and best time survived. Nothing ever leaves your device.',
+      },
+    ],
+  },
+  'typing-code-practice': {
+    title: 'Code Typing Practice — TypeScript, Python, Java, SQL & Bash Snippets',
+    description:
+      'Practice typing real code in your browser. TypeScript, Python, Java, SQL and Bash snippets with preserved indentation, WPM and symbol accuracy. Free and local.',
+    intro:
+      'Programming speed is muscle memory for symbols — braces, colons, arrows and indentation. Type real snippets from TypeScript, Python, Java, SQL and Bash character by character, with whitespace preserved, and get WPM plus symbol accuracy the moment you finish.',
+    faqs: [
+      {
+        question: 'Which languages are included?',
+        answer: 'TypeScript, Python, Java, SQL and Bash. Every language ships short, realistic snippets you actually type at work — no artificial pangrams.',
+      },
+      {
+        question: 'How is indentation handled?',
+        answer: 'Spaces are preserved exactly as written. Enter commits the line break, and wrong whitespace counts as an error, so indentation habits get trained too.',
+      },
+      {
+        question: 'What is symbol accuracy?',
+        answer: 'A separate accuracy score for non-alphanumeric keys ({}[]();:<>=+-*/). It isolates the characters that slow most developers down, alongside overall accuracy.',
+      },
+    ],
+  },
 }

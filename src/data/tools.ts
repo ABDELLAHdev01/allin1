@@ -1,8 +1,8 @@
 import type { ComponentType } from 'react'
 import type { LucideIcon } from 'lucide-react'
-import { Activity, AlignLeft, AppWindow, ArrowDownUp, ArrowLeftRight, Baby, Banknote, Binary, Braces, Cake, Calendar, CalendarClock, CalendarHeart, CaseSensitive, CircleDot, Clock3, CodeXml, Coins, CopyPlus, Crop, Dices, Eraser, FileCog, FileDiff, FileDown, FileX, Fingerprint, FileImage, Flame, Frame, Gauge, Ghost, GitCompare, AudioLines, Globe, Hash, HeartPulse, Image as ImageIcon, KeyRound, Layers, Link, ListOrdered, Lock, Network, Orbit, Palette, Paperclip, PenLine, Percent, Pipette, QrCode, Ratio, Receipt, Regex, Repeat, RotateCcwSquare, RotateCw, Ruler, Scaling, Scissors, Shrink, ShieldCheck, Sigma, SlidersHorizontal, Stamp, Table, Tag, TextQuote, Timer, TrendingUp, User, Users, Volume2, VolumeX, Waypoints, Film, FileText, Wand, Grid2x2, LayoutTemplate, ReplaceAll, BookOpenCheck, ChartBar, AudioWaveform, Landmark, Languages, SpellCheck, EyeOff, ZoomIn, Combine, LayoutGrid, Info, FileStack, FileCheck, FileSearch, Minimize2, Monitor, Contrast, PiggyBank, Download, Fuel, Armchair, House, Zap, Moon, Droplets, Flower2, GraduationCap, Dumbbell, CalendarPlus, CalendarCheck2, Footprints, Hourglass, Scale, FastForward, Volume1, Clapperboard, Tv, Sparkles, Music, Wallpaper } from 'lucide-react'
+import { Activity, AlignLeft, AppWindow, ArrowDownUp, ArrowLeftRight, Baby, Banknote, Binary, Braces, Cake, Calendar, CalendarClock, CalendarHeart, CaseSensitive, CircleDot, Clock3, CodeXml, Coins, CopyPlus, Crop, Dices, Eraser, FileCog, FileDiff, FileDown, FileX, Fingerprint, FileImage, Flame, Frame, Gauge, Ghost, GitCompare, AudioLines, Globe, Hash, HeartPulse, Image as ImageIcon, KeyRound, Layers, Link, ListOrdered, Lock, Network, Orbit, Palette, Paperclip, PenLine, Percent, Pipette, QrCode, Ratio, Receipt, Regex, Repeat, RotateCcwSquare, RotateCw, Ruler, Scaling, Scissors, Shrink, ShieldCheck, Sigma, SlidersHorizontal, Stamp, Table, Tag, TextQuote, Timer, TrendingUp, User, Users, Volume2, VolumeX, Waypoints, Film, FileText, Wand, Grid2x2, LayoutTemplate, ReplaceAll, BookOpenCheck, ChartBar, AudioWaveform, Landmark, Languages, SpellCheck, EyeOff, ZoomIn, Combine, LayoutGrid, Info, FileStack, FileCheck, FileSearch, Minimize2, Monitor, Contrast, PiggyBank, Download, Fuel, Armchair, House, Zap, Moon, Droplets, Flower2, GraduationCap, Dumbbell, CalendarPlus, CalendarCheck2, Footprints, Hourglass, Scale, FastForward, Volume1, Clapperboard, Tv, Sparkles, Music, Wallpaper, Keyboard, ChevronsDown, Rocket, Terminal } from 'lucide-react'
 
-export const categories = ['All', 'PDF Tools', 'Images & Design', 'Video Tools', 'Audio Tools', 'Entertainment', 'Games & Randomizers', 'Finance & Money', 'Health & Fitness', 'Date, Time & Study', 'Text & Converters', 'Developer Tools', 'Network & Domain', 'Security & Auth'] as const
+export const categories = ['All', 'PDF Tools', 'Images & Design', 'Video Tools', 'Audio Tools', 'Typing Speed', 'Entertainment', 'Games & Randomizers', 'Finance & Money', 'Health & Fitness', 'Date, Time & Study', 'Text & Converters', 'Developer Tools', 'Network & Domain', 'Security & Auth'] as const
 export type Category = (typeof categories)[number]
 
 export type ToolMode = 'client' | 'edge'
@@ -1573,6 +1573,46 @@ export const tools: Tool[] = [
     icon: Wallpaper,
     mode: 'edge',
     component: () => import('../tools/wallpapers'),
+  },
+  {
+    slug: 'typing-speed-test',
+    name: 'Typing Speed Test',
+    shortDescription: 'Measure your WPM and accuracy.',
+    category: 'Typing Speed',
+    keywords: ['typing', 'wpm', 'speed', 'test', 'accuracy', 'keyboard', 'practice', 'words per minute'],
+    icon: Keyboard,
+    mode: 'client',
+    component: () => import('../tools/typing-speed-test'),
+  },
+  {
+    slug: 'typing-falling-words',
+    name: 'Falling Words',
+    shortDescription: 'Type falling words before they land.',
+    category: 'Typing Speed',
+    keywords: ['typing', 'game', 'falling', 'words', 'arcade', 'reflex', 'wpm'],
+    icon: ChevronsDown,
+    mode: 'client',
+    component: () => import('../tools/typing-falling-words'),
+  },
+  {
+    slug: 'typing-word-sprint',
+    name: 'Word Sprint',
+    shortDescription: 'Beat the clock, one word at a time.',
+    category: 'Typing Speed',
+    keywords: ['typing', 'sprint', 'game', 'combo', 'timer', 'speed', 'words'],
+    icon: Rocket,
+    mode: 'client',
+    component: () => import('../tools/typing-word-sprint'),
+  },
+  {
+    slug: 'typing-code-practice',
+    name: 'Code Typing Practice',
+    shortDescription: 'Practice typing real code snippets.',
+    category: 'Typing Speed',
+    keywords: ['typing', 'code', 'practice', 'typescript', 'python', 'java', 'sql', 'bash', 'symbols'],
+    icon: Terminal,
+    mode: 'client',
+    component: () => import('../tools/typing-code-practice'),
   },
 ]
 

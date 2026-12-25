@@ -33,6 +33,7 @@ const APPLICATION_CATEGORY: Record<string, string> = {
   'Audio Tools': 'MultimediaApplication',
   Entertainment: 'MultimediaApplication',
   'Games & Randomizers': 'GameApplication',
+  'Typing Speed': 'GameApplication',
   'Finance & Money': 'FinanceApplication',
   'Health & Fitness': 'HealthApplication',
   'Date, Time & Study': 'UtilitiesApplication',

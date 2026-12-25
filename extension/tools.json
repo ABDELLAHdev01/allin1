@@ -2084,5 +2084,64 @@
       "4k",
       "hd"
     ]
+  },
+  {
+    "slug": "typing-speed-test",
+    "name": "Typing Speed Test",
+    "category": "Typing Speed",
+    "keywords": [
+      "typing",
+      "wpm",
+      "speed",
+      "test",
+      "accuracy",
+      "keyboard",
+      "practice",
+      "words per minute"
+    ]
+  },
+  {
+    "slug": "typing-falling-words",
+    "name": "Falling Words",
+    "category": "Typing Speed",
+    "keywords": [
+      "typing",
+      "game",
+      "falling",
+      "words",
+      "arcade",
+      "reflex",
+      "wpm"
+    ]
+  },
+  {
+    "slug": "typing-word-sprint",
+    "name": "Word Sprint",
+    "category": "Typing Speed",
+    "keywords": [
+      "typing",
+      "sprint",
+      "game",
+      "combo",
+      "timer",
+      "speed",
+      "words"
+    ]
+  },
+  {
+    "slug": "typing-code-practice",
+    "name": "Code Typing Practice",
+    "category": "Typing Speed",
+    "keywords": [
+      "typing",
+      "code",
+      "practice",
+      "typescript",
+      "python",
+      "java",
+      "sql",
+      "bash",
+      "symbols"
+    ]
   }
 ]
