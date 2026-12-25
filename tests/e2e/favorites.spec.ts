@@ -15,20 +15,20 @@ test.describe('favorites: pinning & recently used', () => {
     await expect(page.getByRole('button', { name: 'Pin Merge PDF' })).toHaveAttribute('aria-pressed', 'true')
 
     // The pin is reflected in the pinned strip immediately.
+    const strip = page.locator('section[aria-labelledby="pinned-tools-heading"]')
     await expect(page.getByRole('heading', { name: 'Pinned Tools' })).toBeVisible()
-    // Strip pill + directory card both link to the tool.
-    await expect(page.locator('a[href="/merge-pdf"]')).toHaveCount(2)
+    await expect(strip.locator('a[href="/merge-pdf"]')).toHaveCount(1)
 
     // Persisted: still pinned after a full reload.
     await page.reload()
     await expect(page.getByRole('button', { name: 'Pin Merge PDF' })).toHaveAttribute('aria-pressed', 'true')
     await expect(page.getByRole('heading', { name: 'Pinned Tools' })).toBeVisible()
-    await expect(page.locator('a[href="/merge-pdf"]')).toHaveCount(2)
+    await expect(strip.locator('a[href="/merge-pdf"]')).toHaveCount(1)
 
     // Unpinning empties the strip again.
     await page.getByRole('button', { name: 'Pin Merge PDF' }).click()
     await expect(page.getByRole('button', { name: 'Pin Merge PDF' })).toHaveAttribute('aria-pressed', 'false')
-    await expect(page.locator('a[href="/merge-pdf"]')).toHaveCount(1)
+    await expect(page.getByRole('heading', { name: 'Pinned Tools' })).toHaveCount(0)
   })
 
   test('pinning from the tool page shows the pinned state', async ({ page }) => {

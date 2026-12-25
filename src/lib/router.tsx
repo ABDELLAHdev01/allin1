@@ -16,7 +16,12 @@ export function usePath(): string {
 }
 
 export function navigate(to: string): void {
-  if (normalizePath(to) !== normalizePath(window.location.pathname)) {
+  const [toPath, toHash] = to.split('#')
+  const samePath = normalizePath(toPath) === normalizePath(window.location.pathname)
+  const currentHash = window.location.hash ? window.location.hash.slice(1) : ''
+  // Same page but a different #hash (e.g. sidebar category → homepage filter):
+  // still push history + notify so hash-driven UI can react.
+  if (!samePath || (toHash ?? '') !== currentHash) {
     history.pushState({}, '', to)
     window.dispatchEvent(new PopStateEvent('popstate'))
   }

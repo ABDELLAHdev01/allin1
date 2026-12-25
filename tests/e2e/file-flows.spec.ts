@@ -74,7 +74,7 @@ test.describe('real binary file flows', () => {
     ])
     await expect(page.getByText('page1.png')).toBeVisible()
     await page.getByRole('button', { name: 'Move page2.png up' }).click()
-    const rows = page.locator('li span.truncate')
+    const rows = page.locator('main li span.truncate')
     await expect(rows.first()).toHaveText('page2.png')
     const downloadPromise = page.waitForEvent('download')
     await page.getByRole('button', { name: 'Create PDF' }).click()

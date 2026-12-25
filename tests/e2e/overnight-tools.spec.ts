@@ -438,7 +438,7 @@ test.describe('overnight bespoke interactions', () => {
   test('pdf-to-image renders a synthesized PDF page', async ({ page }) => {
     await page.goto('/pdf-to-image')
     await page.locator('input[type="file"]').setInputFiles({ name: 'doc.pdf', mimeType: 'application/pdf', buffer: await makePdfWithText() })
-    await page.getByRole('button', { name: 'Convert' }).click()
+    await page.getByRole('button', { name: 'Convert', exact: true }).click()
     await expect(page.getByText(/Page 1 ·/)).toBeVisible()
     await expect(page.locator('[data-result]')).toContainText('Converted 1 page to PNG')
   })
