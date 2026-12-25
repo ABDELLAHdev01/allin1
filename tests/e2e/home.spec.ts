@@ -33,7 +33,7 @@ test.describe('homepage', () => {
 
     // …a persistent sidebar with all 14 category accordions + counts…
     await expect(page.getByTestId('app-sidebar')).toBeVisible()
-    await expect(page.locator('[data-testid^="sidebar-category-"]')).toHaveCount(14)
+    await expect(page.locator('[data-testid^="sidebar-category-"]')).toHaveCount(16)
     await sidebarCategory(page, 'Entertainment').click()
     await expect(sidebarGroup(page, 'entertainment').locator('a[href]')).toHaveCount(5)
     await sidebarCategory(page, 'PDF Tools').click()
@@ -41,7 +41,7 @@ test.describe('homepage', () => {
 
     // …and every registered tool as a crawlable text link in the SEO directory.
     await expect(page.getByTestId('seo-directory')).toBeVisible()
-    expect(tools.length).toBe(159)
+    expect(tools.length).toBe(169)
     for (const tool of tools) {
       await expect(page.getByTestId('seo-directory').locator(`a[href="/${tool.slug}"]`)).toHaveCount(1)
     }

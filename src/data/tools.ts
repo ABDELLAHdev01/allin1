@@ -1,8 +1,8 @@
 import type { ComponentType } from 'react'
 import type { LucideIcon } from 'lucide-react'
-import { Activity, AlignLeft, AppWindow, ArrowDownUp, ArrowLeftRight, Baby, Banknote, Binary, Braces, Cake, Calendar, CalendarClock, CalendarHeart, CaseSensitive, CircleDot, Clock3, CodeXml, Coins, CopyPlus, Crop, Dices, Eraser, FileCog, FileDiff, FileDown, FileX, Fingerprint, FileImage, Flame, Frame, Gauge, Ghost, GitCompare, AudioLines, Globe, Hash, HeartPulse, Image as ImageIcon, KeyRound, Layers, Link, ListOrdered, Lock, Network, Orbit, Palette, Paperclip, PenLine, Percent, Pipette, QrCode, Ratio, Receipt, Regex, Repeat, RotateCcwSquare, RotateCw, Ruler, Scaling, Scissors, Shrink, ShieldCheck, Sigma, SlidersHorizontal, Stamp, Table, Tag, TextQuote, Timer, TrendingUp, User, Users, Volume2, VolumeX, Waypoints, Film, FileText, Wand, Grid2x2, LayoutTemplate, ReplaceAll, BookOpenCheck, ChartBar, AudioWaveform, Landmark, Languages, SpellCheck, EyeOff, ZoomIn, Combine, LayoutGrid, Info, FileStack, FileCheck, FileSearch, Minimize2, Monitor, Contrast, PiggyBank, Download, Fuel, Armchair, House, Zap, Moon, Droplets, Flower2, GraduationCap, Dumbbell, CalendarPlus, CalendarCheck2, Footprints, Hourglass, Scale, FastForward, Volume1, Clapperboard, Tv, Sparkles, Music, Wallpaper, Keyboard, ChevronsDown, Rocket, Terminal } from 'lucide-react'
+import { Activity, AlignLeft, AppWindow, ArrowDownUp, ArrowLeftRight, Baby, Banknote, Binary, Braces, Cake, Calendar, CalendarClock, CalendarHeart, CaseSensitive, CircleDot, Clock3, CodeXml, Coins, CopyPlus, Crop, Dices, Eraser, FileCog, FileDiff, FileDown, FileX, Fingerprint, FileImage, Flame, Frame, Gauge, Ghost, GitCompare, AudioLines, Globe, Hash, HeartPulse, Image as ImageIcon, KeyRound, Layers, Link, ListOrdered, Lock, Network, Orbit, Palette, Paperclip, PenLine, Percent, Pipette, QrCode, Ratio, Receipt, Regex, Repeat, RotateCcwSquare, RotateCw, Ruler, Scaling, Scissors, Shrink, ShieldCheck, Sigma, SlidersHorizontal, Stamp, Table, Tag, TextQuote, Timer, TrendingUp, User, Users, Volume2, VolumeX, Waypoints, Film, FileText, Wand, Grid2x2, LayoutTemplate, ReplaceAll, BookOpenCheck, ChartBar, AudioWaveform, Landmark, Languages, SpellCheck, EyeOff, ZoomIn, Combine, LayoutGrid, Info, FileStack, FileCheck, FileSearch, Minimize2, Monitor, Contrast, PiggyBank, Download, Fuel, Armchair, House, Zap, Moon, Droplets, Flower2, GraduationCap, Dumbbell, CalendarPlus, CalendarCheck2, Footprints, Hourglass, Scale, FastForward, Volume1, Clapperboard, Tv, Sparkles, Music, Wallpaper, Keyboard, ChevronsDown, Rocket, Terminal, Grid3x3, Gamepad2, Blocks, Bomb, Brain, Flag, MousePointerClick } from 'lucide-react'
 
-export const categories = ['All', 'PDF Tools', 'Images & Design', 'Video Tools', 'Audio Tools', 'Typing Speed', 'Entertainment', 'Games & Randomizers', 'Finance & Money', 'Health & Fitness', 'Date, Time & Study', 'Text & Converters', 'Developer Tools', 'Network & Domain', 'Security & Auth'] as const
+export const categories = ['All', 'PDF Tools', 'Images & Design', 'Video Tools', 'Audio Tools', 'Typing Speed', 'Entertainment', 'Games & Randomizers', 'Games & Arcade', 'Word & Geography Quizzes', 'Finance & Money', 'Health & Fitness', 'Date, Time & Study', 'Text & Converters', 'Developer Tools', 'Network & Domain', 'Security & Auth'] as const
 export type Category = (typeof categories)[number]
 
 export type ToolMode = 'client' | 'edge'
@@ -1613,6 +1613,106 @@ export const tools: Tool[] = [
     icon: Terminal,
     mode: 'client',
     component: () => import('../tools/typing-code-practice'),
+  },
+  {
+    slug: 'game-2048',
+    name: '2048 Tile Game',
+    shortDescription: 'Slide and merge tiles to reach 2048.',
+    category: 'Games & Arcade',
+    keywords: ['2048', 'puzzle', 'merge', 'tiles', 'slide', 'game', 'arcade', 'numbers'],
+    icon: Grid3x3,
+    mode: 'client',
+    component: () => import('../tools/game-2048'),
+  },
+  {
+    slug: 'game-snake',
+    name: 'Snake',
+    shortDescription: 'Classic snake game with speed levels.',
+    category: 'Games & Arcade',
+    keywords: ['snake', 'arcade', 'game', 'canvas', 'retro', 'classic'],
+    icon: Gamepad2,
+    mode: 'client',
+    component: () => import('../tools/game-snake'),
+  },
+  {
+    slug: 'game-tetris',
+    name: 'Tetris',
+    shortDescription: 'Stack falling pieces and clear lines.',
+    category: 'Games & Arcade',
+    keywords: ['tetris', 'blocks', 'falling', 'lines', 'arcade', 'game', 'retro'],
+    icon: Blocks,
+    mode: 'client',
+    component: () => import('../tools/game-tetris'),
+  },
+  {
+    slug: 'game-minesweeper',
+    name: 'Minesweeper',
+    shortDescription: 'Clear the minefield without detonating anything.',
+    category: 'Games & Arcade',
+    keywords: ['minesweeper', 'mines', 'puzzle', 'flag', 'logic', 'game', 'classic'],
+    icon: Bomb,
+    mode: 'client',
+    component: () => import('../tools/game-minesweeper'),
+  },
+  {
+    slug: 'game-memory-cards',
+    name: 'Memory Cards',
+    shortDescription: 'Match every pair in the fewest moves.',
+    category: 'Games & Arcade',
+    keywords: ['memory', 'cards', 'matching', 'pairs', 'brain', 'concentration', 'game'],
+    icon: Brain,
+    mode: 'client',
+    component: () => import('../tools/game-memory-cards'),
+  },
+  {
+    slug: 'reaction-time-test',
+    name: 'Reaction Time Test',
+    shortDescription: 'Measure your reflexes over 5 rounds.',
+    category: 'Games & Arcade',
+    keywords: ['reaction', 'time', 'reflex', 'reflexes', 'milliseconds', 'test', 'game'],
+    icon: Zap,
+    mode: 'client',
+    component: () => import('../tools/reaction-time-test'),
+  },
+  {
+    slug: 'click-speed-test',
+    name: 'Click Speed Test',
+    shortDescription: 'How many clicks per second can you do?',
+    category: 'Games & Arcade',
+    keywords: ['click', 'speed', 'cps', 'clicks per second', 'clicker', 'test', 'game'],
+    icon: MousePointerClick,
+    mode: 'client',
+    component: () => import('../tools/click-speed-test'),
+  },
+  {
+    slug: 'wordle',
+    name: 'Wordle',
+    shortDescription: 'Guess the five-letter word in six tries.',
+    category: 'Word & Geography Quizzes',
+    keywords: ['wordle', 'word', 'guess', 'puzzle', 'daily', 'letters', 'game', 'quiz'],
+    icon: SpellCheck,
+    mode: 'client',
+    component: () => import('../tools/wordle'),
+  },
+  {
+    slug: 'guess-the-flag',
+    name: 'Guess the Flag',
+    shortDescription: 'Identify countries from their flags.',
+    category: 'Word & Geography Quizzes',
+    keywords: ['flag', 'flags', 'geography', 'countries', 'quiz', 'guess', 'emoji'],
+    icon: Flag,
+    mode: 'client',
+    component: () => import('../tools/guess-the-flag'),
+  },
+  {
+    slug: 'guess-the-capital',
+    name: 'Guess the Capital',
+    shortDescription: 'Match capitals to their countries.',
+    category: 'Word & Geography Quizzes',
+    keywords: ['capital', 'capitals', 'geography', 'countries', 'quiz', 'guess', 'cities'],
+    icon: Globe,
+    mode: 'client',
+    component: () => import('../tools/guess-the-capital'),
   },
 ]
 

@@ -2143,5 +2143,146 @@
       "bash",
       "symbols"
     ]
+  },
+  {
+    "slug": "game-2048",
+    "name": "2048 Tile Game",
+    "category": "Games & Arcade",
+    "keywords": [
+      "2048",
+      "puzzle",
+      "merge",
+      "tiles",
+      "slide",
+      "game",
+      "arcade",
+      "numbers"
+    ]
+  },
+  {
+    "slug": "game-snake",
+    "name": "Snake",
+    "category": "Games & Arcade",
+    "keywords": [
+      "snake",
+      "arcade",
+      "game",
+      "canvas",
+      "retro",
+      "classic"
+    ]
+  },
+  {
+    "slug": "game-tetris",
+    "name": "Tetris",
+    "category": "Games & Arcade",
+    "keywords": [
+      "tetris",
+      "blocks",
+      "falling",
+      "lines",
+      "arcade",
+      "game",
+      "retro"
+    ]
+  },
+  {
+    "slug": "game-minesweeper",
+    "name": "Minesweeper",
+    "category": "Games & Arcade",
+    "keywords": [
+      "minesweeper",
+      "mines",
+      "puzzle",
+      "flag",
+      "logic",
+      "game",
+      "classic"
+    ]
+  },
+  {
+    "slug": "game-memory-cards",
+    "name": "Memory Cards",
+    "category": "Games & Arcade",
+    "keywords": [
+      "memory",
+      "cards",
+      "matching",
+      "pairs",
+      "brain",
+      "concentration",
+      "game"
+    ]
+  },
+  {
+    "slug": "reaction-time-test",
+    "name": "Reaction Time Test",
+    "category": "Games & Arcade",
+    "keywords": [
+      "reaction",
+      "time",
+      "reflex",
+      "reflexes",
+      "milliseconds",
+      "test",
+      "game"
+    ]
+  },
+  {
+    "slug": "click-speed-test",
+    "name": "Click Speed Test",
+    "category": "Games & Arcade",
+    "keywords": [
+      "click",
+      "speed",
+      "cps",
+      "clicks per second",
+      "clicker",
+      "test",
+      "game"
+    ]
+  },
+  {
+    "slug": "wordle",
+    "name": "Wordle",
+    "category": "Word & Geography Quizzes",
+    "keywords": [
+      "wordle",
+      "word",
+      "guess",
+      "puzzle",
+      "daily",
+      "letters",
+      "game",
+      "quiz"
+    ]
+  },
+  {
+    "slug": "guess-the-flag",
+    "name": "Guess the Flag",
+    "category": "Word & Geography Quizzes",
+    "keywords": [
+      "flag",
+      "flags",
+      "geography",
+      "countries",
+      "quiz",
+      "guess",
+      "emoji"
+    ]
+  },
+  {
+    "slug": "guess-the-capital",
+    "name": "Guess the Capital",
+    "category": "Word & Geography Quizzes",
+    "keywords": [
+      "capital",
+      "capitals",
+      "geography",
+      "countries",
+      "quiz",
+      "guess",
+      "cities"
+    ]
   }
 ]

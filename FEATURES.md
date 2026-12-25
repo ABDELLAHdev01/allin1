@@ -12,21 +12,22 @@ Living feature catalog for [allin1place.app](https://allin1place.app) — a 100%
 | Strict CSP | `public/_headers` | `script-src` pinned to a SHA-256 hash, `object-src 'none'`, `frame-ancestors 'none'`, no trackers — only Google Fonts are cross-origin. |
 | Light/dark theme | `src/components/Layout.tsx` | Respects `prefers-color-scheme` with a persisted user toggle (`allin1-theme`), light by default. |
 | Pinned favorites & recently used | `src/lib/favorites.ts`, `src/components/FavoriteStar.tsx` | localStorage-backed pinning per tool plus a recently-used strip on the homepage. |
-| Command palette quick switcher | `src/components/CommandPalette.tsx` | Global `Ctrl+K` / `⌘+K` (plus a navbar button) over all 159 tools — instant filtering by name/slug/category/keywords, pinned favorites and recently used tools surfaced first, full keyboard navigation (arrows, Enter, Escape) with the ARIA combobox pattern. 100% client-side, CSP-safe. |
+| Command palette quick switcher | `src/components/CommandPalette.tsx` | Global `Ctrl+K` / `⌘+K` (plus a navbar button) over all 169 tools — instant filtering by name/slug/category/keywords, pinned favorites and recently used tools surfaced first, full keyboard navigation (arrows, Enter, Escape) with the ARIA combobox pattern. 100% client-side, CSP-safe. |
 | Breadcrumbs + `BreadcrumbList` JSON-LD | `src/components/Breadcrumbs.tsx` | Every tool page renders a visible `Home › Category › Tool` trail; prerendered shells inline valid `BreadcrumbList` schema (`https://allin1place.app` URLs, zero query strings) and category pills carry matching `#category-*` anchors on the homepage. |
 | Related Tools crawl graph | `src/components/RelatedTools.tsx` | 4–6 internal-link cards under every tool page — curated cross-category pairings (e.g. `/wallpapers` ↔ image/anime tools) plus same-category siblings, never linking to the current tool. |
 | `WebApplication` JSON-LD | `vite.config.ts` (`seoPrerender`) | Each prerendered tool shell inlines compact `WebApplication` schema (name, clean URL, `applicationCategory`, `offers` $0 USD, `operatingSystem: Any`) for rich results without client-bundle cost. |
-| SEO spoke landing pages | `src/data/seo-spokes.ts`, `src/pages/Spoke.tsx` | 10 prerendered programmatic landing pages (159 tools + 10 spokes) that pre-filter an existing hub tool — 4 wallpaper categories + phone portrait under `/wallpapers/*`, and horror / sci-fi / comedy + shonen / slice-of-life under the random pickers. Unique titles, descriptions, h1s and self-canonicals with hub breadcrumbs, sibling-spoke links and `FAQPage` JSON-LD — zero backend duplication. |
+| SEO spoke landing pages | `src/data/seo-spokes.ts`, `src/pages/Spoke.tsx` | 10 prerendered programmatic landing pages (169 tools + 10 spokes) that pre-filter an existing hub tool — 4 wallpaper categories + phone portrait under `/wallpapers/*`, and horror / sci-fi / comedy + shonen / slice-of-life under the random pickers. Unique titles, descriptions, h1s and self-canonicals with hub breadcrumbs, sibling-spoke links and `FAQPage` JSON-LD — zero backend duplication. |
 | Homepage directory polish | `src/pages/Home.tsx`, `src/components/ToolCard`-layout, `src/components/AdSlot.tsx`, `src/components/CommandPalette.tsx` | Uniform card heights with an `items-start justify-between` header (pin/arrow icons never overlap the title), the `Browser`/`Edge` badge on its own row, 2-line clamped descriptions, an `xl:grid-cols-4` grid, an `Entertainment` category chip (5 tools: Wallpapers and the 4 random pickers — Wheel Spinner, Coin Flip and Dice Roller live under Games & Randomizers), the ad placeholder hidden until a real ad unit is configured, and an icon-only navbar search trigger on the homepage while the hero search is visible. |
-| Persistent sidebar app shell | `src/components/AppShell.tsx`, `src/App.tsx`, `src/components/Layout.tsx` | DevTools-style workspace chrome on every route: a fixed 260px desktop sidebar (brand header, All tools link, all 14 category accordions with live tool counts, and real `<a href>` links for all 159 tools even while collapsed), a mobile hamburger drawer (overlay click, Escape and route-change auto-close), a slim sticky top bar with the `Ctrl+K` palette trigger and theme toggle, and a slim footer. Sidebar category clicks double as homepage workspace filters via `#category-*` hash navigation. |
-| Homepage overview redesign | `src/pages/Home.tsx` | Scannable default view inside the app shell instead of a 159-card wall: hero with 100% free / no sign-up / local-first trust pills, live search, 8 curated **Popular tools** cards, a slim multi-column **All tools** text-link directory above the footer keeping every tool crawlable on `/`, sidebar-driven category switching with a clear reset, and the AD placeholder hidden until a real ad unit is configured. |
+| Persistent sidebar app shell | `src/components/AppShell.tsx`, `src/App.tsx`, `src/components/Layout.tsx` | DevTools-style workspace chrome on every route: a fixed 260px desktop sidebar (brand header, All tools link, all 16 category accordions with live tool counts, and real `<a href>` links for all 169 tools even while collapsed), a mobile hamburger drawer (overlay click, Escape and route-change auto-close), a slim sticky top bar with the `Ctrl+K` palette trigger and theme toggle, and a slim footer. Sidebar category clicks double as homepage workspace filters via `#category-*` hash navigation. |
+| Homepage overview redesign | `src/pages/Home.tsx` | Scannable default view inside the app shell instead of a 169-card wall: hero with 100% free / no sign-up / local-first trust pills, live search, 8 curated **Popular tools** cards, a slim multi-column **All tools** text-link directory above the footer keeping every tool crawlable on `/`, sidebar-driven category switching with a clear reset, and the AD placeholder hidden until a real ad unit is configured. |
 | Typing Speed category (4 tools) | `src/lib/typingEngine.ts`, `src/tools/typing-*` | 100% client-side, CSP-safe typing suite sharing a pure TypeScript engine (WPM, raw WPM, accuracy, consistency, per-second WPM sampling, English 200/1k word pools with punctuation & numbers decorators, curated quotes, `localStorage` personal bests): a Monkeytype-inspired **Typing Speed Test** (time/words/quote modes, punctuation & numbers toggles, scrolling word display with live caret, Tab+Enter/Esc restart, inline SVG WPM chart), the **Falling Words** rAF arcade game (waves, streak multiplier, 3 lives), **Word Sprint** (15s survival clock with per-word bonus time × combo), and **Code Typing Practice** (TypeScript / Python / Java / SQL / Bash snippets with symbol accuracy). |
+| Games & Arcade + Word & Geography Quizzes (10 tools) | `src/tools/game-2048|game-snake|game-tetris|game-minesweeper|game-memory-cards|reaction-time-test|click-speed-test`, `src/tools/wordle|guess-the-flag|guess-the-capital`, `src/lib/worldData.ts` | Wave 1 game suite — all 100% client-side and CSP-safe: **2048** (smooth tiles, undo, keyboard + swipe), **Snake** (canvas + rAF, 3 speeds, d-pad), **Tetris** (rotation, ghost, hold, next queue, level ramp), **Minesweeper** (3 difficulties, first-click safety, flood reveal, flag mode, timer), **Memory Cards** (4×4 / 4×6, moves + timer + best time), **Reaction Time Test** (5-round average ms with early-click guard), **Click Speed Test** (1/5/10/30s with live CPS), **Wordle** (daily + unlimited, duplicate-aware feedback, streak stats), **Guess the Flag** (continent filters, emoji flags — zero image fetches), and **Guess the Capital** (region filter, hints, multiple choice). Shared `worldData` module powers both geography quizzes. |
 | Branding | `public/logo.png`, `index.html`, `src/components/Layout.tsx` | Site logo in the navbar, favicon and apple-touch-icon. |
-| Prerendered SEO shells | `vite.config.ts` (`seoPrerender`) | Build writes 159 crawler-ready tool route shells plus 10 spoke shells, each with a unique `<title>`, meta description, self-canonical + OG tags and visible-matching `FAQPage` JSON-LD. |
-| Sitemap & robots generator | `vite.config.ts` | Build-time generation of `dist/sitemap.xml` (home + 159 tools + 10 spokes) and `dist/robots.txt` from the registry. |
+| Prerendered SEO shells | `vite.config.ts` (`seoPrerender`) | Build writes 169 crawler-ready tool route shells plus 10 spoke shells, each with a unique `<title>`, meta description, self-canonical + OG tags and visible-matching `FAQPage` JSON-LD. |
+| Sitemap & robots generator | `vite.config.ts` | Build-time generation of `dist/sitemap.xml` (home + 169 tools + 10 spokes) and `dist/robots.txt` from the registry. |
 | Browser extension | `extension/` | Manifest V3 quick-tools extension (popup + background); catalog synced from the registry with `node extension/sync-tools.mjs`, base URL in `extension/config.js`. |
 
-## Tool Catalog (159 tools)
+## Tool Catalog (169 tools)
 ### PDF Tools (19)
 
 | # | Tool | Route | Description |
@@ -269,9 +270,29 @@ Living feature catalog for [allin1place.app](https://allin1place.app) — a 100%
 | 3 | Word Sprint | `/typing-word-sprint` | undefined |
 | 4 | Code Typing Practice | `/typing-code-practice` | undefined |
 
+### Games & Arcade (7)
+
+| # | Tool | Route | Description |
+| --- | --- | --- | --- |
+| 1 | 2048 | `/game-2048` | Slide-and-merge puzzle with smooth tile motion, undo last move, arrow/WASD keys and touch swipes, and a locally stored best score. |
+| 2 | Snake | `/game-snake` | Canvas snake on a 20×20 grid with slow/normal/fast speed levels, pause & restart, arrow/WASD keys plus a mobile d-pad, and a local high score. |
+| 3 | Tetris | `/game-tetris` | Full block-stacker with rotation, ghost piece, hold slot, next-piece preview, level speed ramp, hard drop, pause, and high-score tracking. |
+| 4 | Minesweeper | `/game-minesweeper` | Beginner / Intermediate / Expert boards, first-click safety, flood reveal, a mobile-friendly flag mode toggle, timer, and best times. |
+| 5 | Memory Cards | `/game-memory-cards` | Emoji pair-matching in 4×4 and 4×6 grids with a move counter, timer, and locally saved best times. |
+| 6 | Reaction Time Test | `/reaction-time-test` | 5-round reflex test with an early-click guard, average milliseconds, and a personal best kept on-device. |
+| 7 | Click Speed Test | `/click-speed-test` | 1s / 5s / 10s / 30s click sprints with a live CPS readout and per-duration best scores. |
+
+### Word & Geography Quizzes (3)
+
+| # | Tool | Route | Description |
+| --- | --- | --- | --- |
+| 1 | Wordle | `/wordle` | Unlimited play plus a daily deterministic word, on-screen keyboard with duplicate-aware color feedback, and streak/win stats in `localStorage`. |
+| 2 | Guess the Flag | `/guess-the-flag` | Continent-filtered flag quiz rendered with pure emoji flags (zero external image fetches), 10-question or endless mode, score and streak. |
+| 3 | Guess the Capital | `/guess-the-capital` | Region-filtered multiple-choice capitals quiz with a continent hint toggle, score/streak tracking, and a 10-question round. |
+
 ## SEO Spoke Landing Pages (10)
 
-Programmatic landing pages defined in [`src/data/seo-spokes.ts`](src/data/seo-spokes.ts). They are **not** tools: each one reuses its hub tool's lazy client with a pre-applied filter, so the registry (and `extension/tools.json`) stays at 159 while search engines get a focused page per intent.
+Programmatic landing pages defined in [`src/data/seo-spokes.ts`](src/data/seo-spokes.ts). They are **not** tools: each one reuses its hub tool's lazy client with a pre-applied filter, so the registry (and `extension/tools.json`) stays at 169 while search engines get a focused page per intent.
 
 | # | Route | Hub tool | Pre-applied filter |
 | --- | --- | --- | --- |
@@ -290,4 +311,4 @@ Every spoke carries a unique `<title>` / meta description / `<h1>` / canonical, 
 
 ---
 
-**Total tools:** 159 (+ 10 SEO spoke landing pages) · **Last updated:** 2026-12-24 · Registry of record: [`src/data/tools.ts`](src/data/tools.ts) · Spoke registry: [`src/data/seo-spokes.ts`](src/data/seo-spokes.ts) · Browser-extension catalog: [`extension/tools.json`](extension/tools.json) (regenerate with `node extension/sync-tools.mjs`).
+**Total tools:** 169 (+ 10 SEO spoke landing pages) · **Last updated:** 2026-12-24 · Registry of record: [`src/data/tools.ts`](src/data/tools.ts) · Spoke registry: [`src/data/seo-spokes.ts`](src/data/seo-spokes.ts) · Browser-extension catalog: [`extension/tools.json`](extension/tools.json) (regenerate with `node extension/sync-tools.mjs`).

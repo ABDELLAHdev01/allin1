@@ -3188,4 +3188,214 @@ export const TOOL_SEO: Record<string, ToolSeoEntry> = {
       },
     ],
   },
+  'game-2048': {
+    title: 'Play 2048 Online Free — Keyboard & Touch, Undo, No Ads Sign-Up',
+    description:
+      'Play the classic 2048 tile-merging puzzle free in your browser. Arrow keys or swipe on mobile, smooth sliding tiles, undo and a saved best score — nothing to install.',
+    intro:
+      'Slide numbered tiles, merge equals and chase the elusive 2048 tile. Works with arrow keys, WASD and touch swipes, includes undo for those one-move-too-far moments, and keeps your best score on this device. The whole game runs locally in your browser.',
+    faqs: [
+      {
+        question: 'How do I play 2048 on mobile?',
+        answer: 'Swipe anywhere on the board — up, down, left or right. Every tile slides as far as it can, and tiles with the same number merge into their sum when they collide.',
+      },
+      {
+        question: 'Does the game track my best score?',
+        answer: 'Your best score is stored in your browser localStorage on this device only. Nothing is uploaded, so there is no account and no leaderboard tracking.',
+      },
+      {
+        question: 'How does undo work?',
+        answer: 'Undo restores the board and score exactly as they were before your last move. It is limited to one step, so you cannot brute-force an entire game.',
+      },
+    ],
+  },
+  'game-snake': {
+    title: 'Play Snake Online Free — Canvas, Speed Levels & Mobile D-Pad',
+    description:
+      'The retro snake game, rebuilt for the browser. Smooth canvas rendering, three speed levels, pause and restart, a mobile d-pad and a local high score. Free, no install.',
+    intro:
+      'Eat, grow, and do not bite your tail. This canvas-powered Snake runs at a smooth frame rate with three speed levels, pause/resume, touch-friendly d-pad controls and a high score saved locally. Zero installs, zero uploads — just the game.',
+    faqs: [
+      {
+        question: 'Can I play Snake on my phone?',
+        answer: 'Yes. The on-screen d-pad appears on touch devices and the canvas scales to fit. Everything runs in your browser — no app, no download.',
+      },
+      {
+        question: 'What do the speed levels change?',
+        answer: 'They set how fast the snake moves per second. Higher speeds score faster but leave less room for mistakes — the high score is tracked per session on this device.',
+      },
+      {
+        question: 'Does Snake use keyboard controls?',
+        answer: 'Arrow keys and WASD both steer the snake. Space or P pauses, and the restart button (or R) starts a fresh run instantly.',
+      },
+    ],
+  },
+  'game-tetris': {
+    title: 'Play Tetris Online Free — Ghost Piece, Hold & Next Queue',
+    description:
+      'A full Tetris in your browser: rotation, ghost piece, next queue, hold slot and level speed ramp. Keyboard controls, local high score, free and 100% client-side.',
+    intro:
+      'The falling-block classic with the features that matter: a ghost piece to aim your drop, a next queue to plan ahead, a hold slot for emergencies, and a speed ramp that keeps every level tense. High score stays in your browser — nothing is sent anywhere.',
+    faqs: [
+      {
+        question: 'What are the Tetris controls?',
+        answer: 'Left and right move, up rotates, down soft-drops, Space hard-drops, C or Shift holds the current piece, and P pauses. A full list is shown under the board.',
+      },
+      {
+        question: 'What is the ghost piece?',
+        answer: 'A faint outline showing exactly where your piece will land if you hard-drop now. It makes planning stacks dramatically faster — toggle it off if you want the pure classic feel.',
+      },
+      {
+        question: 'How does scoring work?',
+        answer: 'Single, double, triple and tetris clears score 100/300/500/800 multiplied by your level, plus soft and hard drop bonuses. Every 10 lines raises the level and the fall speed.',
+      },
+    ],
+  },
+  'game-minesweeper': {
+    title: 'Play Minesweeper Online Free — Beginner to Expert, Flag Mode',
+    description:
+      'Classic Minesweeper with Beginner, Intermediate and Expert boards, guaranteed-safe first click, a flag mode for mobile, and a timer. Free, offline-capable, no sign-up.',
+    intro:
+      'The logic puzzle that needs no introduction. Three board sizes, a guaranteed-safe first click, flood reveal, flags, and a flag-mode toggle so touch players can mark mines without right-click. Runs entirely in your browser with per-difficulty best times.',
+    faqs: [
+      {
+        question: 'Is the first click always safe?',
+        answer: 'Yes. The minefield is placed after your first click, so the opening square — and usually its neighbors — are always mine-free.',
+      },
+      {
+        question: 'How do I flag mines on mobile?',
+        answer: 'Toggle Flag mode above the board. Taps then place flags instead of revealing, so you can mark suspects with one finger. On desktop, right-click also flags.',
+      },
+      {
+        question: 'How is the timer scored?',
+        answer: 'The clock runs from your first reveal to the last safe square. Your best time per difficulty is stored locally in this browser only.',
+      },
+    ],
+  },
+  'game-memory-cards': {
+    title: 'Memory Cards Game Online Free — 4x4 & 4x6 Grids, Best Time',
+    description:
+      'Train your memory with a classic pair-matching game. Choose a 4x4 or 4x6 grid, flip cards, match pairs and beat your best time. Free in your browser, nothing uploaded.',
+    intro:
+      'Flip two cards, remember what you saw, and clear the board in as few moves as possible. Pick a 4x4 or 4x6 grid, race the timer, and your best time is saved locally so you can chase it every day.',
+    faqs: [
+      {
+        question: 'What grid sizes are available?',
+        answer: '4x4 (eight pairs) for a quick round and 4x6 (twelve pairs) when you want a longer challenge. Best times are tracked separately for each size.',
+      },
+      {
+        question: 'How do moves and time interact?',
+        answer: 'The clock starts on your first flip. Every pair of flips counts as one move — fewer moves and faster times both show on the results panel, but the saved record is your best time.',
+      },
+      {
+        question: 'Does the game work on touch screens?',
+        answer: 'Yes — tapping a card is the same as clicking, and the layout scales down cleanly. Everything runs locally in your browser.',
+      },
+    ],
+  },
+  'reaction-time-test': {
+    title: 'Reaction Time Test — 5-Round Reflex Average in Milliseconds',
+    description:
+      'Test your reaction time free in the browser: 5 rounds, average milliseconds, early-click detection and a saved personal best. No install, nothing uploaded.',
+    intro:
+      'Wait for green, click as fast as you can. Five rounds are averaged into one reflex score in milliseconds, with an early-click guard that restarts a round if you jump the gun. Your personal best stays on this device.',
+    faqs: [
+      {
+        question: 'How is reaction time measured?',
+        answer: 'From the moment the panel turns green to your click, in milliseconds. Five rounds are averaged, and each round shows its individual time.',
+      },
+      {
+        question: 'What happens if I click too early?',
+        answer: 'The round is invalidated and restarted — the tool tells you immediately. This keeps averages honest, since anticipating the green would fake a fast score.',
+      },
+      {
+        question: 'What is a good reaction time?',
+        answer: 'Most people land between 200 and 300 milliseconds; trained gamers and athletes often dip under 200. Your best average is saved locally for comparison.',
+      },
+    ],
+  },
+  'click-speed-test': {
+    title: 'Click Speed Test — Measure CPS in 1s, 5s, 10s or 30s Modes',
+    description:
+      'How many clicks per second can you manage? Free CPS test with 1, 5, 10 and 30 second modes, live counter and a personal best saved in your browser.',
+    intro:
+      'Pick a duration, click the pad as fast as you can, and see your clicks-per-second live. The 1-second sprint tests raw twitch speed while 30 seconds tests endurance. Personal bests are stored locally on this device.',
+    faqs: [
+      {
+        question: 'What is CPS?',
+        answer: 'Clicks per second — your total clicks divided by the mode length. Competitive players average 6 to 9 CPS with normal clicking; butterfly or jitter techniques can push higher.',
+      },
+      {
+        question: 'Which mode should I choose?',
+        answer: '1 second measures peak twitch speed, 5 seconds is the classic benchmark, and 10 or 30 seconds measure sustained speed and stamina. Each mode keeps its own best score.',
+      },
+      {
+        question: 'Does the test run on touch devices?',
+        answer: 'Yes — taps on the pad count exactly like clicks, so you can benchmark your phone or tablet. Everything runs locally in your browser.',
+      },
+    ],
+  },
+  wordle: {
+    title: 'Wordle Unlimited & Daily — Play Free Online, No Sign-Up',
+    description:
+      'Play Wordle free with unlimited rounds plus an official-style daily mode. Color-coded feedback, on-screen keyboard, and win/streak stats saved locally. Nothing uploaded.',
+    intro:
+      'Six tries, five letters, one word. Play unlimited back-to-back puzzles or switch to daily mode where everyone solving on the same date gets the same word. On-screen keyboard with color feedback, and your win streak lives in your browser.',
+    faqs: [
+      {
+        question: 'What is the difference between unlimited and daily mode?',
+        answer: 'Unlimited deals a random word every game so you can play all evening. Daily mode uses a deterministic word per calendar date, so returning tomorrow gives a fresh puzzle and lets streaks build.',
+      },
+      {
+        question: 'How does the color feedback work?',
+        answer: 'Green means the letter is correct and in the right spot, yellow means it is in the word but elsewhere, gray means it is not in the word. Duplicate letters are handled fairly — exact matches claim their letter first.',
+      },
+      {
+        question: 'Are my streak stats private?',
+        answer: 'Yes. Wins, streaks and guess distribution are stored in localStorage on this device. Nothing is transmitted or shared.',
+      },
+    ],
+  },
+  'guess-the-flag': {
+    title: 'Guess the Flag Quiz — 10 Questions or Endless, Continent Filter',
+    description:
+      'Learn world flags free with a fast multiple-choice quiz. Continent filters, 10-question or endless mode, score and streak tracking — emoji flags, zero image downloads.',
+    intro:
+      'See a flag, pick the country. Filter by continent to drill Europe, Asia, Africa or the Americas, choose a quick 10-question round or endless mode, and keep a streak going. Flags render as emoji so nothing is fetched from third parties.',
+    faqs: [
+      {
+        question: 'How are the flags displayed?',
+        answer: 'Flags use native emoji rendering from your device — no image files are downloaded from any server, which keeps the tool fast and strict about privacy.',
+      },
+      {
+        question: 'Can I practice only one continent?',
+        answer: 'Yes. The continent filter narrows the question pool to Europe, Asia, Africa, North America, South America or Oceania so you can target what you are learning.',
+      },
+      {
+        question: 'Does my score get saved?',
+        answer: 'Your best score and longest streak are stored locally in this browser. There is no account and nothing leaves your device.',
+      },
+    ],
+  },
+  'guess-the-capital': {
+    title: 'Guess the Capital Quiz — Region Filter, Hints, Score & Streak',
+    description:
+      'Match capitals to countries in a free multiple-choice geography quiz. Region filters, an optional hint toggle and streak stats — runs 100% in your browser.',
+    intro:
+      'From Paris to Canberra, how solid is your geography? Filter by region, answer multiple-choice questions, and flip a hint when you are stuck — it costs streak points, so use it sparingly. Scores and streaks are saved locally.',
+    faqs: [
+      {
+        question: 'How does the hint work?',
+        answer: 'A hint reveals the first letter of the capital plus a nudge about the country. It keeps your current score but resets the streak, so hints trade safety for a lifeline.',
+      },
+      {
+        question: 'Can I focus on a specific region?',
+        answer: 'Yes — filter the pool to Europe, Asia, Africa, North America, South America or Oceania to study one part of the world at a time.',
+      },
+      {
+        question: 'Do I need an account to save my score?',
+        answer: 'No. Best score and longest streak live in your browser localStorage on this device only — private by design.',
+      },
+    ],
+  },
 }
