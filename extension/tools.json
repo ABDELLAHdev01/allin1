@@ -2284,5 +2284,335 @@
       "guess",
       "cities"
     ]
+  },
+  {
+    "slug": "game-chess",
+    "name": "Chess",
+    "category": "Games & Arcade",
+    "keywords": [
+      "chess",
+      "board",
+      "strategy",
+      "checkmate",
+      "castling",
+      "ai",
+      "two player",
+      "game"
+    ]
+  },
+  {
+    "slug": "game-backgammon",
+    "name": "Backgammon",
+    "category": "Games & Arcade",
+    "keywords": [
+      "backgammon",
+      "dice",
+      "board",
+      "checkers",
+      "strategy",
+      "classic",
+      "game"
+    ]
+  },
+  {
+    "slug": "game-connect-four",
+    "name": "Connect Four",
+    "category": "Games & Arcade",
+    "keywords": [
+      "connect four",
+      "connect four in a row",
+      "discs",
+      "ai",
+      "two player",
+      "strategy",
+      "game"
+    ]
+  },
+  {
+    "slug": "game-tic-tac-toe",
+    "name": "Tic-Tac-Toe",
+    "category": "Games & Arcade",
+    "keywords": [
+      "tic tac toe",
+      "noughts and crosses",
+      "xox",
+      "minimax",
+      "ai",
+      "two player",
+      "game"
+    ]
+  },
+  {
+    "slug": "game-solitaire",
+    "name": "Solitaire",
+    "category": "Games & Arcade",
+    "keywords": [
+      "solitaire",
+      "klondike",
+      "patience",
+      "cards",
+      "classic",
+      "single player",
+      "game"
+    ]
+  },
+  {
+    "slug": "game-blackjack",
+    "name": "Blackjack",
+    "category": "Games & Arcade",
+    "keywords": [
+      "blackjack",
+      "21",
+      "twenty one",
+      "cards",
+      "casino",
+      "dealer",
+      "play money",
+      "game"
+    ]
+  },
+  {
+    "slug": "game-texas-holdem",
+    "name": "Texas Hold’em",
+    "category": "Games & Arcade",
+    "keywords": [
+      "texas holdem",
+      "poker",
+      "heads up",
+      "cards",
+      "casino",
+      "play money",
+      "game"
+    ]
+  },
+  {
+    "slug": "game-video-poker",
+    "name": "Video Poker",
+    "category": "Games & Arcade",
+    "keywords": [
+      "video poker",
+      "jacks or better",
+      "five card draw",
+      "cards",
+      "paytable",
+      "game"
+    ]
+  },
+  {
+    "slug": "game-high-or-low",
+    "name": "High or Low",
+    "category": "Games & Arcade",
+    "keywords": [
+      "high or low",
+      "higher lower",
+      "cards",
+      "guess",
+      "streak",
+      "casual",
+      "game"
+    ]
+  },
+  {
+    "slug": "game-breakout",
+    "name": "Breakout",
+    "category": "Games & Arcade",
+    "keywords": [
+      "breakout",
+      "brick",
+      "paddle",
+      "ball",
+      "arcade",
+      "canvas",
+      "game"
+    ]
+  },
+  {
+    "slug": "game-lander",
+    "name": "Lander",
+    "category": "Games & Arcade",
+    "keywords": [
+      "lander",
+      "lunar",
+      "gravity",
+      "thrust",
+      "arcade",
+      "physics",
+      "game"
+    ]
+  },
+  {
+    "slug": "bingo-card-generator",
+    "name": "Bingo Card Generator",
+    "category": "Games & Arcade",
+    "keywords": [
+      "bingo",
+      "card generator",
+      "printable",
+      "party",
+      "numbers",
+      "game night"
+    ]
+  },
+  {
+    "slug": "tournament-bracket",
+    "name": "Tournament Bracket",
+    "category": "Games & Arcade",
+    "keywords": [
+      "tournament",
+      "bracket",
+      "elimination",
+      "seeding",
+      "competition",
+      "generator"
+    ]
+  },
+  {
+    "slug": "rock-paper-scissors",
+    "name": "Rock Paper Scissors",
+    "category": "Games & Arcade",
+    "keywords": [
+      "rock paper scissors",
+      "rps",
+      "hand game",
+      "streak",
+      "party",
+      "game"
+    ]
+  },
+  {
+    "slug": "number-guessing",
+    "name": "Number Guessing",
+    "category": "Games & Arcade",
+    "keywords": [
+      "number guessing",
+      "guess the number",
+      "hints",
+      "logic",
+      "casual",
+      "game"
+    ]
+  },
+  {
+    "slug": "pixel-game-maker",
+    "name": "Pixel Game Maker",
+    "category": "Games & Arcade",
+    "keywords": [
+      "pixel game maker",
+      "tile editor",
+      "level editor",
+      "map painter",
+      "json export",
+      "gamedev"
+    ]
+  },
+  {
+    "slug": "sudoku",
+    "name": "Sudoku",
+    "category": "Word & Geography Quizzes",
+    "keywords": [
+      "sudoku",
+      "puzzle",
+      "grid",
+      "logic",
+      "numbers",
+      "notes",
+      "game",
+      "quiz"
+    ]
+  },
+  {
+    "slug": "crossword-puzzle",
+    "name": "Crossword Puzzle",
+    "category": "Word & Geography Quizzes",
+    "keywords": [
+      "crossword",
+      "clues",
+      "across",
+      "down",
+      "words",
+      "puzzle",
+      "quiz"
+    ]
+  },
+  {
+    "slug": "hangman",
+    "name": "Hangman",
+    "category": "Word & Geography Quizzes",
+    "keywords": [
+      "hangman",
+      "word",
+      "guess",
+      "letters",
+      "vocabulary",
+      "puzzle",
+      "quiz"
+    ]
+  },
+  {
+    "slug": "word-scramble",
+    "name": "Word Scramble",
+    "category": "Word & Geography Quizzes",
+    "keywords": [
+      "word scramble",
+      "anagram",
+      "unscramble",
+      "letters",
+      "timed",
+      "puzzle",
+      "quiz"
+    ]
+  },
+  {
+    "slug": "word-search",
+    "name": "Word Search",
+    "category": "Word & Geography Quizzes",
+    "keywords": [
+      "word search",
+      "hidden words",
+      "grid",
+      "themes",
+      "custom words",
+      "puzzle",
+      "quiz"
+    ]
+  },
+  {
+    "slug": "world-map-quiz",
+    "name": "World Map Quiz",
+    "category": "Word & Geography Quizzes",
+    "keywords": [
+      "world map",
+      "geography",
+      "continents",
+      "countries",
+      "interactive map",
+      "quiz"
+    ]
+  },
+  {
+    "slug": "sprite-sheet-editor",
+    "name": "Sprite Sheet Editor",
+    "category": "Images & Design",
+    "keywords": [
+      "sprite sheet",
+      "sprites",
+      "slicer",
+      "game art",
+      "png export",
+      "animation preview"
+    ]
+  },
+  {
+    "slug": "screen-ruler",
+    "name": "On-Screen Ruler",
+    "category": "Developer Tools",
+    "keywords": [
+      "screen ruler",
+      "on screen ruler",
+      "measure pixels",
+      "calibration",
+      "dpi",
+      "developer"
+    ]
   }
 ]

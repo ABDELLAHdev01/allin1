@@ -41,7 +41,7 @@ test.describe('homepage', () => {
 
     // …and every registered tool as a crawlable text link in the SEO directory.
     await expect(page.getByTestId('seo-directory')).toBeVisible()
-    expect(tools.length).toBe(169)
+    expect(tools.length).toBe(193)
     for (const tool of tools) {
       await expect(page.getByTestId('seo-directory').locator(`a[href="/${tool.slug}"]`)).toHaveCount(1)
     }
