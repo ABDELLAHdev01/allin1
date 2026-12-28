@@ -3902,4 +3902,155 @@ export const TOOL_SEO: Record<string, ToolSeoEntry> = {
       },
     ],
   },
+  'js-playground': {
+    title: 'JavaScript Playground Online — Run JS with Console, No Setup',
+    description:
+      'Run JavaScript instantly in a sandboxed browser console. Free online JS playground with console capture, timers and reset — no sign-up, nothing leaves your device.',
+    intro:
+      'Need to test a snippet, prove an idea or debug a expression without spinning up Node? Type JavaScript below and hit Run — the code executes in a locked-down Web Worker sandbox and every console.log streams back to you. Nothing is uploaded anywhere.',
+    faqs: [
+      {
+        question: 'Where does my code run?',
+        answer: 'Inside a sandboxed Web Worker on your own device. It has no access to the page, cookies or storage, is terminated automatically if it runs past the timeout, and nothing is transmitted anywhere.',
+      },
+      {
+        question: 'Can I use async code, promises or fetch?',
+        answer: 'Async code and promises are supported with await-style patterns, and errors or unhandled rejections are captured in the output. Network access from the sandbox is restricted by the browser sandbox.',
+      },
+      {
+        question: 'How do I see output?',
+        answer: 'console.log, console.info, console.warn and console.error are all captured and printed in order, alongside runtime errors with line feedback. Hit Reset to clear the session.',
+      },
+      {
+        question: 'Is there a runtime limit?',
+        answer: 'Yes — runs that exceed the selected timeout are stopped automatically so a runaway loop can never freeze your tab. Choose 5, 10 or 30 seconds before running.',
+      },
+    ],
+  },
+  'python-compiler': {
+    title: 'Python Compiler Online Free — Run Python in Your Browser',
+    description:
+      'Run Python 3 online free with a real interpreter running locally via WebAssembly. Execute scripts, see stdout and errors instantly — no upload, no sign-up, no install.',
+    intro:
+      'A full CPython-based interpreter (Pyodide) compiled to WebAssembly runs on your machine, so your Python code executes locally — the first run downloads the runtime once, then it is cached.',
+    faqs: [
+      {
+        question: 'Is my Python code uploaded anywhere?',
+        answer: 'No. The Pyodide runtime is fetched once from a CDN, but execution happens entirely on your device via WebAssembly. Your code and output never leave the browser.',
+      },
+      {
+        question: 'Which Python version and libraries are included?',
+        answer: 'The Pyodide runtime ships a recent CPython with the standard library. Third-party packages are not preloaded, so keep snippets to stdlib code.',
+      },
+      {
+        question: 'Why does the first run take longer?',
+        answer: 'The first execution downloads and initialises the WebAssembly runtime (roughly 10 MB). After that the browser caches it and start-up takes about a second.',
+      },
+      {
+        question: 'Can I read files or use network calls?',
+        answer: 'No — the sandbox is deliberately offline: no sockets, no package installs. File access is limited to the in-memory virtual filesystem that dies with the run.',
+      },
+    ],
+  },
+  'online-compiler': {
+    title: 'Online Compiler — Run Java, C++, C, Go, Rust, TS & SQL Free',
+    description:
+      'Compile and run Java, C++, C, Go, Rust, TypeScript and SQL online. Free multi-language code runner with stdin support and instant output, no sign-up required.',
+    intro:
+      'Pick a language, paste your program and press Run. Code executes on a hosted sandbox reached through our own edge proxy — your source is sent to the runner only for the duration of the execution and never stored.',
+    faqs: [
+      {
+        question: 'Which languages are supported?',
+        answer: 'Java, C++, C, Go, Rust, TypeScript and SQL (SQLite) are wired up with ready-to-edit starter templates. The runtime versions are managed by the execution backend.',
+      },
+      {
+        question: 'Is there an execution timeout?',
+        answer: 'Yes. Runs are capped at a few seconds of CPU and a small memory budget, and source is capped in size — enough for algorithms, interviews and quick experiments, not for long workloads.',
+      },
+      {
+        question: 'Where does my code run?',
+        answer: 'On a free public execution sandbox (Piston), proxied through our own edge worker so no third-party key or direct upstream call happens from your browser. Requests are stateless and nothing is stored.',
+      },
+      {
+        question: 'Does it support interactive input?',
+        answer: 'Yes — anything typed into the stdin box is piped into the program before it starts, which covers scanf/input() style prompts.',
+      },
+    ],
+  },
+  'weather': {
+    title: 'Weather Forecast — Live Local Weather by City, Free & No Ads',
+    description:
+      'Check the live weather forecast for any city: temperature, wind, rain and a 5-day outlook from Open-Meteo. Free weather lookup with city search or geolocation.',
+    intro:
+      'Search any city or use your device location to get current conditions, hourly temperature and a seven-day outlook. Forecasts come from Open-Meteo through our own proxy, so there is no tracking and no key involved.',
+    faqs: [
+      {
+        question: 'Is the weather data free and reliable?',
+        answer: 'It comes from Open-Meteo, a free open-source weather service that blends national weather models. Forecasts are fetched live through our edge proxy with a short cache.',
+      },
+      {
+        question: 'Do I have to share my location?',
+        answer: 'Never — location is optional. Searching a city name is the default; the geolocation button only works when you explicitly allow it in your browser and sends just coordinates to fetch the forecast.',
+      },
+      {
+        question: 'How accurate are the forecasts?',
+        answer: 'Short-range forecasts (today and tomorrow) are typically very close to national weather services. Beyond a week, treat any forecast as indicative.',
+      },
+      {
+        question: 'Is weather history stored?',
+        answer: 'No. The worker is stateless: nothing is logged, persisted or analysed, and your last searched city stays only in your browser local storage.',
+      },
+    ],
+  },
+  'game-deals': {
+    title: 'Game Price Comparison — Compare PC Game Deals Across Stores',
+    description:
+      'Compare PC game prices across Steam, GOG, Epic and more. Find the cheapest storefront for any game with live deal data — free, no account, no tracking.',
+    intro:
+      'Type a game title and see current prices side by side, with the cheapest storefront highlighted and historical low context. Data comes from the CheapShark API through our own edge proxy, so the client never calls third parties directly.',
+    faqs:
+      [
+      {
+        question: 'Which stores are compared?',
+        answer: 'The stores CheapShark tracks, including Steam, GOG, Epic Games Store, GamersGate, GameStop, WinGameStore, Gamesplanet and more — whichever currently lists the game.',
+      },
+      {
+        question: 'Does buying happen on your site?',
+        answer: 'No — this tool is read-only price data. Clicking through goes to the store page on the storefront itself; nothing is sold here and no affiliate tagging is applied.',
+      },
+      {
+        question: 'How fresh are the prices?',
+        answer: 'Deals are queried live per search with a short edge cache (about a minute), so prices reflect the stores within a couple of minutes of their own updates.',
+      },
+      {
+        question: 'Are console games included?',
+        answer: 'No — CheapShark covers PC storefronts only. Console prices are out of scope.',
+      },
+    ],
+  },
+  'game-requirements': {
+    title: 'PC Game Requirements Checker — Can My PC Run This Game?',
+    description:
+      'Check if your PC can run popular games. Detects your CPU cores, RAM and GPU in-browser and compares them with curated minimum and recommended specs — nothing uploaded.',
+    intro:
+      'Your hardware is detected locally in the browser (CPU threads, memory, GPU renderer via WebGL) and compared against a curated spec table for popular titles, with a clear verdict per game.',
+    faqs: [
+      {
+        question: 'How does it detect my hardware?',
+        answer: 'Through standard browser APIs only: navigator hardware and device memory plus the WebGL renderer string. Nothing is uploaded — the whole comparison runs on your device.',
+      },
+      {
+        question: 'Why does my GPU show a generic name?',
+        answer: 'Browsers deliberately limit driver details for privacy. The checker reads the WebGL renderer string, which some drivers report generically; in that case the verdict leans on your other specs and says so.',
+      },
+      {
+        question: 'Are the game specs exhaustive?',
+        answer: 'The table is a curated snapshot of popular titles, not a full database. Treat results as a sanity check — for a definitive answer consult the game\'s official requirements.',
+      },
+      {
+        question: 'Does the check test actual performance?',
+        answer: 'No — it compares detected specs with stated requirements. Real performance also depends on drivers, thermals and resolution.',
+      },
+    ],
+  },
 }

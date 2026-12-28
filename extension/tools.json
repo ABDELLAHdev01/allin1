@@ -2614,5 +2614,103 @@
       "dpi",
       "developer"
     ]
+  },
+  {
+    "slug": "js-playground",
+    "name": "JavaScript Playground",
+    "category": "Online Compilers & Playgrounds",
+    "keywords": [
+      "javascript",
+      "js",
+      "playground",
+      "console",
+      "sandbox",
+      "run",
+      "editor",
+      "eval"
+    ]
+  },
+  {
+    "slug": "python-compiler",
+    "name": "Python Compiler",
+    "category": "Online Compilers & Playgrounds",
+    "keywords": [
+      "python",
+      "py",
+      "compiler",
+      "interpreter",
+      "pyodide",
+      "wasm",
+      "run",
+      "online"
+    ]
+  },
+  {
+    "slug": "online-compiler",
+    "name": "Multi-Language Online Compiler",
+    "category": "Online Compilers & Playgrounds",
+    "keywords": [
+      "java",
+      "c++",
+      "c",
+      "go",
+      "rust",
+      "typescript",
+      "sql",
+      "compiler",
+      "online",
+      "run",
+      "execute",
+      "piston"
+    ]
+  },
+  {
+    "slug": "weather",
+    "name": "Weather Forecast",
+    "category": "Online Compilers & Playgrounds",
+    "keywords": [
+      "weather",
+      "forecast",
+      "temperature",
+      "rain",
+      "wind",
+      "humidity",
+      "city",
+      "meteo",
+      "live"
+    ]
+  },
+  {
+    "slug": "game-deals",
+    "name": "Game Price Comparison",
+    "category": "Online Compilers & Playgrounds",
+    "keywords": [
+      "game",
+      "deals",
+      "price",
+      "comparison",
+      "cheapshark",
+      "steam",
+      "gog",
+      "discount",
+      "store"
+    ]
+  },
+  {
+    "slug": "game-requirements",
+    "name": "PC Game Requirements Checker",
+    "category": "Online Compilers & Playgrounds",
+    "keywords": [
+      "game",
+      "requirements",
+      "pc",
+      "specs",
+      "gpu",
+      "cpu",
+      "can i run",
+      "hardware",
+      "webgl",
+      "checker"
+    ]
   }
 ]

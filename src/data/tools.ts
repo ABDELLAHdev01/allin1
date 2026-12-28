@@ -1,8 +1,8 @@
 import type { ComponentType } from 'react'
 import type { LucideIcon } from 'lucide-react'
-import { Activity, AlignLeft, AppWindow, ArrowDownUp, ArrowLeftRight, Baby, Banknote, Binary, Braces, Cake, Calendar, CalendarClock, CalendarHeart, CaseSensitive, CircleDot, Clock3, CodeXml, Coins, CopyPlus, Crop, Dices, Eraser, FileCog, FileDiff, FileDown, FileX, Fingerprint, FileImage, Flame, Frame, Gauge, Ghost, GitCompare, AudioLines, Globe, Hash, HeartPulse, Image as ImageIcon, KeyRound, Layers, Link, ListOrdered, Lock, Network, Orbit, Palette, Paperclip, PenLine, Percent, Pipette, QrCode, Ratio, Receipt, Regex, Repeat, RotateCcwSquare, RotateCw, Ruler, Scaling, Scissors, Shrink, ShieldCheck, Sigma, SlidersHorizontal, Stamp, Table, Tag, TextQuote, Timer, TrendingUp, User, Users, Volume2, VolumeX, Waypoints, Film, FileText, Wand, Grid2x2, LayoutTemplate, ReplaceAll, BookOpenCheck, ChartBar, AudioWaveform, Landmark, Languages, SpellCheck, EyeOff, ZoomIn, Combine, LayoutGrid, Info, FileStack, FileCheck, FileSearch, Minimize2, Monitor, Contrast, PiggyBank, Download, Fuel, Armchair, House, Zap, Moon, Droplets, Flower2, GraduationCap, Dumbbell, CalendarPlus, CalendarCheck2, Footprints, Hourglass, Scale, FastForward, Volume1, Clapperboard, Tv, Sparkles, Music, Wallpaper, Keyboard, ChevronsDown, Rocket, Terminal, Grid3x3, Gamepad2, Blocks, Bomb, Brain, Flag, MousePointerClick, Crown, Dice5, Club, Spade, Heart, Diamond, Ticket, Trophy, Puzzle, Shuffle, Map, Target, Search } from 'lucide-react'
+import { Activity, AlignLeft, AppWindow, ArrowDownUp, ArrowLeftRight, Baby, Banknote, Binary, Braces, Cake, Calendar, CalendarClock, CalendarHeart, CaseSensitive, CircleDot, Clock3, CodeXml, Coins, CopyPlus, Crop, Dices, Eraser, FileCog, FileDiff, FileDown, FileX, Fingerprint, FileImage, Flame, Frame, Gauge, Ghost, GitCompare, AudioLines, Globe, Hash, HeartPulse, Image as ImageIcon, KeyRound, Layers, Link, ListOrdered, Lock, Network, Orbit, Palette, Paperclip, PenLine, Percent, Pipette, QrCode, Ratio, Receipt, Regex, Repeat, RotateCcwSquare, RotateCw, Ruler, Scaling, Scissors, Shrink, ShieldCheck, Sigma, SlidersHorizontal, Stamp, Table, Tag, TextQuote, Timer, TrendingUp, User, Users, Volume2, VolumeX, Waypoints, Film, FileText, Wand, Grid2x2, LayoutTemplate, ReplaceAll, BookOpenCheck, ChartBar, AudioWaveform, Landmark, Languages, SpellCheck, EyeOff, ZoomIn, Combine, LayoutGrid, Info, FileStack, FileCheck, FileSearch, Minimize2, Monitor, Contrast, PiggyBank, Download, Fuel, Armchair, House, Zap, Moon, Droplets, Flower2, GraduationCap, Dumbbell, CalendarPlus, CalendarCheck2, Footprints, Hourglass, Scale, FastForward, Volume1, Clapperboard, Tv, Sparkles, Music, Wallpaper, Keyboard, ChevronsDown, Rocket, Terminal, Grid3x3, Gamepad2, Blocks, Bomb, Brain, Flag, MousePointerClick, Crown, Dice5, Club, Spade, Heart, Diamond, Ticket, Trophy, Puzzle, Shuffle, Map, Target, Search, CloudSun } from 'lucide-react'
 
-export const categories = ['All', 'PDF Tools', 'Images & Design', 'Video Tools', 'Audio Tools', 'Typing Speed', 'Entertainment', 'Games & Randomizers', 'Games & Arcade', 'Word & Geography Quizzes', 'Finance & Money', 'Health & Fitness', 'Date, Time & Study', 'Text & Converters', 'Developer Tools', 'Network & Domain', 'Security & Auth'] as const
+export const categories = ['All', 'PDF Tools', 'Images & Design', 'Video Tools', 'Audio Tools', 'Typing Speed', 'Entertainment', 'Games & Randomizers', 'Games & Arcade', 'Word & Geography Quizzes', 'Finance & Money', 'Health & Fitness', 'Date, Time & Study', 'Text & Converters', 'Developer Tools', 'Online Compilers & Playgrounds', 'Network & Domain', 'Security & Auth'] as const
 export type Category = (typeof categories)[number]
 
 export type ToolMode = 'client' | 'edge'
@@ -1953,6 +1953,66 @@ export const tools: Tool[] = [
     icon: Ruler,
     mode: 'client',
     component: () => import('../tools/screen-ruler'),
+  },
+  {
+    slug: 'js-playground',
+    name: 'JavaScript Playground',
+    shortDescription: 'Run JavaScript in a sandboxed console.',
+    category: 'Online Compilers & Playgrounds',
+    keywords: ['javascript', 'js', 'playground', 'console', 'sandbox', 'run', 'editor', 'eval'],
+    icon: Braces,
+    mode: 'client',
+    component: () => import('../tools/js-playground'),
+  },
+  {
+    slug: 'python-compiler',
+    name: 'Python Compiler',
+    shortDescription: 'Run Python in your browser via WebAssembly.',
+    category: 'Online Compilers & Playgrounds',
+    keywords: ['python', 'py', 'compiler', 'interpreter', 'pyodide', 'wasm', 'run', 'online'],
+    icon: Terminal,
+    mode: 'client',
+    component: () => import('../tools/python-compiler'),
+  },
+  {
+    slug: 'online-compiler',
+    name: 'Multi-Language Online Compiler',
+    shortDescription: 'Run Java, C++, C, Go, Rust, TS or SQL.',
+    category: 'Online Compilers & Playgrounds',
+    keywords: ['java', 'c++', 'c', 'go', 'rust', 'typescript', 'sql', 'compiler', 'online', 'run', 'execute', 'piston'],
+    icon: AppWindow,
+    mode: 'edge',
+    component: () => import('../tools/online-compiler'),
+  },
+  {
+    slug: 'weather',
+    name: 'Weather Forecast',
+    shortDescription: 'Live forecasts for any city on Earth.',
+    category: 'Online Compilers & Playgrounds',
+    keywords: ['weather', 'forecast', 'temperature', 'rain', 'wind', 'humidity', 'city', 'meteo', 'live'],
+    icon: CloudSun,
+    mode: 'edge',
+    component: () => import('../tools/weather'),
+  },
+  {
+    slug: 'game-deals',
+    name: 'Game Price Comparison',
+    shortDescription: 'Compare PC game prices across stores.',
+    category: 'Online Compilers & Playgrounds',
+    keywords: ['game', 'deals', 'price', 'comparison', 'cheapshark', 'steam', 'gog', 'discount', 'store'],
+    icon: Receipt,
+    mode: 'edge',
+    component: () => import('../tools/game-deals'),
+  },
+  {
+    slug: 'game-requirements',
+    name: 'PC Game Requirements Checker',
+    shortDescription: 'Check if your PC can run a game.',
+    category: 'Online Compilers & Playgrounds',
+    keywords: ['game', 'requirements', 'pc', 'specs', 'gpu', 'cpu', 'can i run', 'hardware', 'webgl', 'checker'],
+    icon: Monitor,
+    mode: 'client',
+    component: () => import('../tools/game-requirements'),
   },
 ]
 

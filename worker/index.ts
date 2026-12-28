@@ -10,6 +10,11 @@
  *   GET  /api/http-status  — safe status check with redirect chain summary
  *   GET  /api/username     — handle availability on public profile endpoints
  *   GET  /api/wallpapers   — SFW wallpaper search via Wallhaven API v1 (purity=100)
+ *   GET  /api/compile/runtimes — language/version list for the online compiler (Piston)
+ *   POST /api/compile      — multi-language code execution proxy (Piston)
+ *   GET  /api/weather      — geocoding + forecast proxy (Open-Meteo)
+ *   GET  /api/deals/stores — PC storefront list (CheapShark)
+ *   GET  /api/deals        — PC game price comparison (CheapShark)
  *
  * All /api/speed/* responses carry `Cache-Control: no-store`. The worker is
  * stateless: nothing is logged, persisted or analysed.
@@ -113,6 +118,17 @@ export default {
           return methodGuard(request, origin) ?? usernameCheck(url, origin)
         case '/api/wallpapers':
           return methodGuard(request, origin) ?? wallpaperSearch(url, origin)
+        case '/api/compile/runtimes':
+          return methodGuard(request, origin) ?? compileRuntimes(origin)
+        case '/api/compile':
+          if (request.method !== 'POST') return fail(origin, 405, 'Method not allowed — use POST.')
+          return compileExecute(request, origin)
+        case '/api/weather':
+          return methodGuard(request, origin) ?? weatherLookup(url, origin)
+        case '/api/deals/stores':
+          return methodGuard(request, origin) ?? dealsStores(origin)
+        case '/api/deals':
+          return methodGuard(request, origin) ?? dealsLookup(url, origin)
         default:
           return fail(origin, 404, 'Not found — this worker only serves /api/* routes.')
       }
@@ -698,3 +714,360 @@ function wallpaperMeta(payload: unknown): { page: number; perPage: number; total
   return { page, perPage, total }
 }
 
+
+
+// ---------------------------------------------------------------------------
+// Multi-language compilation — proxied to Piston (emkc.org), never stored
+// ---------------------------------------------------------------------------
+
+const PISTON_BASE = 'https://emkc.org/api/v2/piston'
+const COMPILE_TIMEOUT = 15_000
+const MAX_COMPILE_CHARS = 60_000
+const MAX_STDIN_CHARS = 8_000
+const COMPILE_OUTPUT_CAP = 40_000
+
+/** Client-facing language key → Piston runtime slug. */
+const COMPILE_LANGUAGES: Record<string, string> = {
+  java: 'java',
+  'c++': 'c++',
+  c: 'c',
+  go: 'go',
+  rust: 'rust',
+  typescript: 'typescript',
+  sql: 'sqlite3',
+}
+
+/** Entry file name per Piston runtime (Java requires it to match the class). */
+const COMPILE_FILE_NAMES: Record<string, string> = {
+  java: 'Main.java',
+  'c++': 'main.cpp',
+  c: 'main.c',
+  go: 'main.go',
+  rust: 'main.rs',
+  typescript: 'main.ts',
+  sqlite3: 'query.sql',
+}
+
+function isKnownLanguage(value: string): boolean {
+  return Object.hasOwn(COMPILE_LANGUAGES, value)
+}
+
+function compileRuntimes(origin: string): Promise<Response> {
+  return fetch(`${PISTON_BASE}/runtimes`, { headers: { 'User-Agent': USER_AGENT }, signal: AbortSignal.timeout(UPSTREAM_TIMEOUT) })
+    .then(async (response) => {
+      if (!response.ok) return fail(origin, 502, 'The compiler backend could not be reached — try again shortly.')
+      const payload: unknown = await response.json()
+      const all = Array.isArray(payload) ? payload.filter(isRecord) : []
+      const runtimes = all
+        .map((runtime) => ({
+          language: typeof runtime['language'] === 'string' ? runtime['language'] : '',
+          version: typeof runtime['version'] === 'string' ? runtime['version'] : '',
+          aliases: Array.isArray(runtime['aliases']) ? runtime['aliases'].filter((alias): alias is string => typeof alias === 'string') : [],
+        }))
+        .filter((runtime) => runtime.language !== '' && isKnownLanguage(runtime.language))
+      return json({ runtimes }, origin, 200, 'public, max-age=600')
+    })
+    .catch(() => fail(origin, 502, 'The compiler service could not be reached — try again shortly.'))
+}
+
+async function compileExecute(request: Request, origin: string): Promise<Response> {
+  const body: unknown = await request.json().catch(() => null)
+  if (!isRecord(body)) return fail(origin, 400, 'Send a JSON body with language and code.')
+  const language = typeof body['language'] === 'string' ? body['language'] : ''
+  const code = typeof body['code'] === 'string' ? body['code'] : ''
+  const stdin = typeof body['stdin'] === 'string' ? body['stdin'] : ''
+  if (!isKnownLanguage(language)) return fail(origin, 400, 'Unknown language — pick one of the supported list.')
+  if (code.trim() === '') return fail(origin, 400, 'Cannot run an empty program.')
+  if (code.length > MAX_COMPILE_CHARS) return fail(origin, 413, `Source exceeds the ${MAX_COMPILE_CHARS}-character cap for the free runner.`)
+  if (stdin.length > MAX_STDIN_CHARS) return fail(origin, 413, `stdin exceeds the ${MAX_STDIN_CHARS}-character cap.`)
+  const pistonLanguage = COMPILE_LANGUAGES[language]
+  if (pistonLanguage === undefined) return fail(origin, 400, 'Unknown language.')
+  return fetch(`${PISTON_BASE}/execute`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'User-Agent': USER_AGENT },
+    body: JSON.stringify({
+      language: pistonLanguage,
+      version: '*',
+      files: [{ name: COMPILE_FILE_NAMES[pistonLanguage] ?? 'main.txt', content: code }],
+      stdin,
+      compile_timeout: 10_000,
+      run_timeout: 5_000,
+    }),
+    signal: AbortSignal.timeout(COMPILE_TIMEOUT),
+  })
+    .then(async (response) => {
+      if (response.status === 429) return fail(origin, 429, 'Free runner is rate limited — retry in a moment.')
+      if (!response.ok) return fail(origin, 502, 'The execution sandbox could not be reached — try again shortly.')
+      const payload: unknown = await response.json()
+      return json(compileResult(payload), origin, 200, NO_STORE)
+    })
+    .catch(() => fail(origin, 502, 'The execution sandbox could not be reached — try again shortly.'))
+}
+
+function compileResult(payload: unknown): Record<string, unknown> {
+  if (!isRecord(payload)) return { status: 'error', stdout: '', stderr: 'Upstream returned an unreadable response.', output: '', code: -1, signal: null }
+  const run = isRecord(payload['run']) ? payload['run'] : {}
+  const compile = isRecord(payload['compile']) ? payload['compile'] : null
+  const code = typeof run['code'] === 'number' ? run['code'] : -1
+  const signal = typeof run['signal'] === 'string' ? run['signal'] : null
+  return {
+    status: code === 0 && signal === null ? 'success' : 'error',
+    stdout: trimOutput(run['stdout']),
+    stderr: trimOutput(run['stderr']),
+    output: trimOutput(run['output']),
+    code,
+    signal,
+    compileOutput: compile === null ? '' : trimOutput(compile['output']),
+  }
+}
+
+function trimOutput(value: unknown): string {
+  const text = typeof value === 'string' ? value : ''
+  return text.length > COMPILE_OUTPUT_CAP ? `${text.slice(0, COMPILE_OUTPUT_CAP)}\n… output truncated` : text
+}
+
+// ---------------------------------------------------------------------------
+// Weather — Open-Meteo geocoding + forecast, proxied statelessly
+// ---------------------------------------------------------------------------
+
+const WEATHER_CACHE = 'public, max-age=300'
+const GEOCODE_BASE = 'https://geocoding-api.open-meteo.com/v1/search'
+const FORECAST_BASE = 'https://api.open-meteo.com/v1/forecast'
+
+interface GeocodePlace {
+  name: string
+  country: string
+  admin1: string
+  latitude: number
+  longitude: number
+  timezone: string
+}
+
+function numberValue(value: unknown): number | null {
+  return typeof value === 'number' && Number.isFinite(value) ? value : null
+}
+
+/** CheapShark quotes money fields as strings; Open-Meteo uses real numbers. */
+function numericValue(value: unknown): number | null {
+  if (typeof value === 'number' && Number.isFinite(value)) return value
+  if (typeof value === 'string' && value.trim() !== '') {
+    const parsed = Number(value)
+    if (Number.isFinite(parsed)) return parsed
+  }
+  return null
+}
+
+function numberArrayValue(source: unknown, index: number): number | null {
+  if (!Array.isArray(source)) return null
+  const value = source[index]
+  return typeof value === 'number' && Number.isFinite(value) ? value : null
+}
+
+/** Index of the hourly slot matching the current hour, so the strip starts "now". */
+function hourlyNowIndex(times: string[]): number {
+  const nowHour = new Date().toISOString().slice(0, 13)
+  for (let index = times.length - 1; index >= 0; index -= 1) {
+    const slot = times[index] ?? ''
+    if (slot.length >= 13 && slot.slice(0, 13) <= nowHour) return index
+  }
+  return 0
+}
+
+function weatherLookup(url: URL, origin: string): Promise<Response> {
+  const query = (url.searchParams.get('q') ?? '').trim()
+  if (query !== '') {
+    if (query.length < 2 || query.length > 100) return Promise.resolve(fail(origin, 400, 'City name should be 2–100 characters.'))
+    const upstream = new URL(`${GEOCODE_BASE}`)
+    upstream.searchParams.set('name', query)
+    upstream.searchParams.set('count', '6')
+    upstream.searchParams.set('language', 'en')
+    upstream.searchParams.set('format', 'json')
+    return fetch(upstream.toString(), { headers: { 'User-Agent': USER_AGENT }, signal: AbortSignal.timeout(UPSTREAM_TIMEOUT) })
+      .then(async (response) => {
+        if (!response.ok) return fail(origin, 502, 'The geocoding service could not be reached — try again shortly.')
+        const payload: unknown = await response.json()
+        const raw = isRecord(payload) && Array.isArray(payload['results']) ? payload['results'].filter(isRecord) : []
+        const results: GeocodePlace[] = []
+        for (const entry of raw) {
+          const latitude = typeof entry['latitude'] === 'number' ? entry['latitude'] : NaN
+          const longitude = typeof entry['longitude'] === 'number' ? entry['longitude'] : NaN
+          const name = typeof entry['name'] === 'string' ? entry['name'] : ''
+          if (name === '' || !Number.isFinite(latitude) || !Number.isFinite(longitude)) continue
+          results.push({
+            name,
+            country: typeof entry['country'] === 'string' ? entry['country'] : '',
+            admin1: typeof entry['admin1'] === 'string' ? entry['admin1'] : '',
+            latitude,
+            longitude,
+            timezone: typeof entry['timezone'] === 'string' ? entry['timezone'] : 'auto',
+          })
+        }
+        return json({ results }, origin, 200, 'public, max-age=3600')
+      })
+      .catch(() => fail(origin, 502, 'The geocoding service could not be reached — try again shortly.'))
+  }
+
+  const lat = Number(url.searchParams.get('lat'))
+  const lon = Number(url.searchParams.get('lon'))
+  if (!Number.isFinite(lat) || !Number.isFinite(lon) || Math.abs(lat) > 90 || Math.abs(lon) > 180) {
+    return Promise.resolve(fail(origin, 400, 'Provide a city name (q) or valid coordinates (lat & lon).'))
+  }
+  return weatherForecast(lat, lon, origin)
+}
+
+function weatherForecast(lat: number, lon: number, origin: string): Promise<Response> {
+  const upstream = new URL(`${FORECAST_BASE}`)
+  upstream.searchParams.set('latitude', lat.toFixed(4))
+  upstream.searchParams.set('longitude', lon.toFixed(4))
+  upstream.searchParams.set('current', 'temperature_2m,relative_humidity_2m,apparent_temperature,is_day,precipitation,weather_code,wind_speed_10m')
+  upstream.searchParams.set('daily', 'weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum')
+  upstream.searchParams.set('hourly', 'temperature_2m,weather_code')
+  upstream.searchParams.set('forecast_days', '7')
+  upstream.searchParams.set('wind_speed_unit', 'kmh')
+  upstream.searchParams.set('timezone', 'auto')
+  return fetch(upstream.toString(), { headers: { 'User-Agent': USER_AGENT }, signal: AbortSignal.timeout(UPSTREAM_TIMEOUT) })
+    .then(async (response) => {
+      if (!response.ok) return fail(origin, 502, 'The forecast service could not be reached — try again shortly.')
+      const payload: unknown = await response.json()
+      return json(mapForecast(payload), origin, 200, WEATHER_CACHE)
+    })
+    .catch(() => fail(origin, 502, 'The forecast service could not be reached — try again shortly.'))
+}
+
+function mapForecast(payload: unknown): Record<string, unknown> {
+  const data = isRecord(payload) ? payload : {}
+  const current = isRecord(data['current']) ? data['current'] : {}
+  const daily = isRecord(data['daily']) ? data['daily'] : {}
+  const hourly = isRecord(data['hourly']) ? data['hourly'] : {}
+  const dailyTimes = stringArray(daily['time'])
+  const dailyRows: Array<Record<string, unknown>> = []
+  for (let index = 0; index < dailyTimes.length; index += 1) {
+    dailyRows.push({
+      date: dailyTimes[index] ?? '',
+      weatherCode: numberArrayValue(daily['weather_code'], index) ?? 0,
+      max: numberArrayValue(daily['temperature_2m_max'], index) ?? 0,
+      min: numberArrayValue(daily['temperature_2m_min'], index) ?? 0,
+      precipitation: numberArrayValue(daily['precipitation_sum'], index) ?? 0,
+    })
+  }
+  const hourlyTimes = stringArray(hourly['time'])
+  const startIndex = hourlyNowIndex(hourlyTimes)
+  const hourlyRows: Array<Record<string, unknown>> = []
+  for (let index = startIndex; index < hourlyTimes.length && hourlyRows.length < 24; index += 1) {
+    const temperature = numberArrayValue(hourly['temperature_2m'], index)
+    if (temperature === null) continue
+    hourlyRows.push({
+      time: hourlyTimes[index] ?? '',
+      temperature: Math.round(temperature),
+      weatherCode: numberArrayValue(hourly['weather_code'], index) ?? 0,
+    })
+  }
+  return {
+    current: {
+      temperature: numberValue(current['temperature_2m']) ?? 0,
+      apparentTemperature: numberValue(current['apparent_temperature']) ?? 0,
+      humidity: numberValue(current['relative_humidity_2m']) ?? 0,
+      weatherCode: numberValue(current['weather_code']) ?? 0,
+      windSpeed: numberValue(current['wind_speed_10m']) ?? 0,
+      isDay: (numberValue(current['is_day']) ?? 0) !== 0,
+    },
+    daily: dailyRows,
+    hourly: hourlyRows,
+    timezone: typeof data['timezone'] === 'string' ? data['timezone'] : 'auto',
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Game deals — price comparison via CheapShark, proxied statelessly
+// ---------------------------------------------------------------------------
+
+const CHEAPSHARK_BASE = 'https://www.cheapshark.com/api/1.0'
+const DEALS_CACHE = 'public, max-age=60'
+
+interface DealStore {
+  storeID: string
+  storeName: string
+}
+
+interface DealRow {
+  title: string
+  storeID: string
+  storeName: string
+  price: number
+  retailPrice: number
+  savings: number
+  dealRating: string | null
+  steamAppID: string | null
+  thumb: string | null
+}
+
+function dealsStores(origin: string): Promise<Response> {
+  return fetch(`${CHEAPSHARK_BASE}/stores`, { headers: { 'User-Agent': USER_AGENT }, signal: AbortSignal.timeout(UPSTREAM_TIMEOUT) })
+    .then(async (response) => {
+      if (!response.ok) return fail(origin, 502, 'The deals service could not be reached — try again shortly.')
+      const payload: unknown = await response.json()
+      const stores: DealStore[] = []
+      if (Array.isArray(payload)) {
+        for (const entry of payload.filter(isRecord)) {
+          const storeID = String(entry['storeID'] ?? '')
+          const storeName = typeof entry['storeName'] === 'string' ? entry['storeName'] : ''
+          if (storeID === '' || storeName === '' || entry['isActive'] === false) continue
+          stores.push({ storeID, storeName })
+        }
+      }
+      return json({ stores }, origin, 200, 'public, max-age=86400')
+    })
+    .catch(() => fail(origin, 502, 'The deals service could not be reached — try again shortly.'))
+}
+
+
+function dealsLookup(url: URL, origin: string): Promise<Response> {
+  const title = (url.searchParams.get('title') ?? '').trim()
+  if (title.length < 2 || title.length > 120) return Promise.resolve(fail(origin, 400, 'Search a game title of 2–120 characters.'))
+  const storeID = (url.searchParams.get('storeID') ?? '').replace(/[^0-9]/g, '')
+  const rawPage = Number(url.searchParams.get('pageNumber') ?? '0')
+  const pageNumber = Number.isInteger(rawPage) && rawPage >= 0 ? Math.min(rawPage, 9) : 0
+  const params = new URLSearchParams({ title, pageNumber: String(pageNumber), pageSize: '30' })
+  if (storeID !== '') params.set('storeID', storeID)
+  return Promise.all([
+    fetch(`${CHEAPSHARK_BASE}/deals?${params.toString()}`, { headers: { 'User-Agent': USER_AGENT }, signal: AbortSignal.timeout(UPSTREAM_TIMEOUT) }),
+    fetch(`${CHEAPSHARK_BASE}/stores`, { headers: { 'User-Agent': USER_AGENT }, signal: AbortSignal.timeout(UPSTREAM_TIMEOUT) }),
+  ])
+    .then(async ([dealsResponse, storesResponse]) => {
+      if (dealsResponse.status === 429 || storesResponse.status === 429) return fail(origin, 429, 'Deal lookup is rate limited — try again in a moment.')
+      if (!dealsResponse.ok || !storesResponse.ok) return fail(origin, 502, 'The deals service could not be reached — try again shortly.')
+      const dealsPayload: unknown = await dealsResponse.json()
+      const storesPayload: unknown = await storesResponse.json()
+      const names = new Map<string, string>()
+      if (Array.isArray(storesPayload)) {
+        for (const entry of storesPayload.filter(isRecord)) {
+          const id = String(entry['storeID'] ?? '')
+          const name = typeof entry['storeName'] === 'string' ? entry['storeName'] : ''
+          if (id !== '' && name !== '') names.set(id, name)
+        }
+      }
+      const deals: DealRow[] = []
+      if (Array.isArray(dealsPayload)) {
+        for (const entry of dealsPayload.filter(isRecord)) {
+          const title = typeof entry['title'] === 'string' ? entry['title'] : ''
+          const price = numericValue(entry['price'])
+          if (title === '' || price === null) continue
+          const sid = String(entry['storeID'] ?? '')
+          const thumb = typeof entry['thumb'] === 'string' ? entry['thumb'] : ''
+          deals.push({
+            title,
+            storeID: sid,
+            storeName: names.get(sid) ?? `Store ${sid}`,
+            price,
+            retailPrice: numericValue(entry['retailPrice']) ?? price,
+            savings: numericValue(entry['savings']) ?? 0,
+            dealRating: typeof entry['dealRating'] === 'string' ? entry['dealRating'] : null,
+            steamAppID: typeof entry['steamAppID'] === 'string' && entry['steamAppID'] !== '' ? entry['steamAppID'] : null,
+            thumb: thumb !== '' ? thumb : null,
+          })
+        }
+      }
+      return json({ deals }, origin, 200, DEALS_CACHE)
+    })
+    .catch(() => fail(origin, 502, 'The deals service could not be reached — try again shortly.'))
+}
