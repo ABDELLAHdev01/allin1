@@ -3188,4 +3188,869 @@ export const TOOL_SEO: Record<string, ToolSeoEntry> = {
       },
     ],
   },
+  'game-2048': {
+    title: 'Play 2048 Online Free — Keyboard & Touch, Undo, No Ads Sign-Up',
+    description:
+      'Play the classic 2048 tile-merging puzzle free in your browser. Arrow keys or swipe on mobile, smooth sliding tiles, undo and a saved best score — nothing to install.',
+    intro:
+      'Slide numbered tiles, merge equals and chase the elusive 2048 tile. Works with arrow keys, WASD and touch swipes, includes undo for those one-move-too-far moments, and keeps your best score on this device. The whole game runs locally in your browser.',
+    faqs: [
+      {
+        question: 'How do I play 2048 on mobile?',
+        answer: 'Swipe anywhere on the board — up, down, left or right. Every tile slides as far as it can, and tiles with the same number merge into their sum when they collide.',
+      },
+      {
+        question: 'Does the game track my best score?',
+        answer: 'Your best score is stored in your browser localStorage on this device only. Nothing is uploaded, so there is no account and no leaderboard tracking.',
+      },
+      {
+        question: 'How does undo work?',
+        answer: 'Undo restores the board and score exactly as they were before your last move. It is limited to one step, so you cannot brute-force an entire game.',
+      },
+    ],
+  },
+  'game-snake': {
+    title: 'Play Snake Online Free — Canvas, Speed Levels & Mobile D-Pad',
+    description:
+      'The retro snake game, rebuilt for the browser. Smooth canvas rendering, three speed levels, pause and restart, a mobile d-pad and a local high score. Free, no install.',
+    intro:
+      'Eat, grow, and do not bite your tail. This canvas-powered Snake runs at a smooth frame rate with three speed levels, pause/resume, touch-friendly d-pad controls and a high score saved locally. Zero installs, zero uploads — just the game.',
+    faqs: [
+      {
+        question: 'Can I play Snake on my phone?',
+        answer: 'Yes. The on-screen d-pad appears on touch devices and the canvas scales to fit. Everything runs in your browser — no app, no download.',
+      },
+      {
+        question: 'What do the speed levels change?',
+        answer: 'They set how fast the snake moves per second. Higher speeds score faster but leave less room for mistakes — the high score is tracked per session on this device.',
+      },
+      {
+        question: 'Does Snake use keyboard controls?',
+        answer: 'Arrow keys and WASD both steer the snake. Space or P pauses, and the restart button (or R) starts a fresh run instantly.',
+      },
+    ],
+  },
+  'game-tetris': {
+    title: 'Play Tetris Online Free — Ghost Piece, Hold & Next Queue',
+    description:
+      'A full Tetris in your browser: rotation, ghost piece, next queue, hold slot and level speed ramp. Keyboard controls, local high score, free and 100% client-side.',
+    intro:
+      'The falling-block classic with the features that matter: a ghost piece to aim your drop, a next queue to plan ahead, a hold slot for emergencies, and a speed ramp that keeps every level tense. High score stays in your browser — nothing is sent anywhere.',
+    faqs: [
+      {
+        question: 'What are the Tetris controls?',
+        answer: 'Left and right move, up rotates, down soft-drops, Space hard-drops, C or Shift holds the current piece, and P pauses. A full list is shown under the board.',
+      },
+      {
+        question: 'What is the ghost piece?',
+        answer: 'A faint outline showing exactly where your piece will land if you hard-drop now. It makes planning stacks dramatically faster — toggle it off if you want the pure classic feel.',
+      },
+      {
+        question: 'How does scoring work?',
+        answer: 'Single, double, triple and tetris clears score 100/300/500/800 multiplied by your level, plus soft and hard drop bonuses. Every 10 lines raises the level and the fall speed.',
+      },
+    ],
+  },
+  'game-minesweeper': {
+    title: 'Play Minesweeper Online Free — Beginner to Expert, Flag Mode',
+    description:
+      'Classic Minesweeper with Beginner, Intermediate and Expert boards, guaranteed-safe first click, a flag mode for mobile, and a timer. Free, offline-capable, no sign-up.',
+    intro:
+      'The logic puzzle that needs no introduction. Three board sizes, a guaranteed-safe first click, flood reveal, flags, and a flag-mode toggle so touch players can mark mines without right-click. Runs entirely in your browser with per-difficulty best times.',
+    faqs: [
+      {
+        question: 'Is the first click always safe?',
+        answer: 'Yes. The minefield is placed after your first click, so the opening square — and usually its neighbors — are always mine-free.',
+      },
+      {
+        question: 'How do I flag mines on mobile?',
+        answer: 'Toggle Flag mode above the board. Taps then place flags instead of revealing, so you can mark suspects with one finger. On desktop, right-click also flags.',
+      },
+      {
+        question: 'How is the timer scored?',
+        answer: 'The clock runs from your first reveal to the last safe square. Your best time per difficulty is stored locally in this browser only.',
+      },
+    ],
+  },
+  'game-memory-cards': {
+    title: 'Memory Cards Game Online Free — 4x4 & 4x6 Grids, Best Time',
+    description:
+      'Train your memory with a classic pair-matching game. Choose a 4x4 or 4x6 grid, flip cards, match pairs and beat your best time. Free in your browser, nothing uploaded.',
+    intro:
+      'Flip two cards, remember what you saw, and clear the board in as few moves as possible. Pick a 4x4 or 4x6 grid, race the timer, and your best time is saved locally so you can chase it every day.',
+    faqs: [
+      {
+        question: 'What grid sizes are available?',
+        answer: '4x4 (eight pairs) for a quick round and 4x6 (twelve pairs) when you want a longer challenge. Best times are tracked separately for each size.',
+      },
+      {
+        question: 'How do moves and time interact?',
+        answer: 'The clock starts on your first flip. Every pair of flips counts as one move — fewer moves and faster times both show on the results panel, but the saved record is your best time.',
+      },
+      {
+        question: 'Does the game work on touch screens?',
+        answer: 'Yes — tapping a card is the same as clicking, and the layout scales down cleanly. Everything runs locally in your browser.',
+      },
+    ],
+  },
+  'reaction-time-test': {
+    title: 'Reaction Time Test — 5-Round Reflex Average in Milliseconds',
+    description:
+      'Test your reaction time free in the browser: 5 rounds, average milliseconds, early-click detection and a saved personal best. No install, nothing uploaded.',
+    intro:
+      'Wait for green, click as fast as you can. Five rounds are averaged into one reflex score in milliseconds, with an early-click guard that restarts a round if you jump the gun. Your personal best stays on this device.',
+    faqs: [
+      {
+        question: 'How is reaction time measured?',
+        answer: 'From the moment the panel turns green to your click, in milliseconds. Five rounds are averaged, and each round shows its individual time.',
+      },
+      {
+        question: 'What happens if I click too early?',
+        answer: 'The round is invalidated and restarted — the tool tells you immediately. This keeps averages honest, since anticipating the green would fake a fast score.',
+      },
+      {
+        question: 'What is a good reaction time?',
+        answer: 'Most people land between 200 and 300 milliseconds; trained gamers and athletes often dip under 200. Your best average is saved locally for comparison.',
+      },
+    ],
+  },
+  'click-speed-test': {
+    title: 'Click Speed Test — Measure CPS in 1s, 5s, 10s or 30s Modes',
+    description:
+      'How many clicks per second can you manage? Free CPS test with 1, 5, 10 and 30 second modes, live counter and a personal best saved in your browser.',
+    intro:
+      'Pick a duration, click the pad as fast as you can, and see your clicks-per-second live. The 1-second sprint tests raw twitch speed while 30 seconds tests endurance. Personal bests are stored locally on this device.',
+    faqs: [
+      {
+        question: 'What is CPS?',
+        answer: 'Clicks per second — your total clicks divided by the mode length. Competitive players average 6 to 9 CPS with normal clicking; butterfly or jitter techniques can push higher.',
+      },
+      {
+        question: 'Which mode should I choose?',
+        answer: '1 second measures peak twitch speed, 5 seconds is the classic benchmark, and 10 or 30 seconds measure sustained speed and stamina. Each mode keeps its own best score.',
+      },
+      {
+        question: 'Does the test run on touch devices?',
+        answer: 'Yes — taps on the pad count exactly like clicks, so you can benchmark your phone or tablet. Everything runs locally in your browser.',
+      },
+    ],
+  },
+  wordle: {
+    title: 'Wordle Unlimited & Daily — Play Free Online, No Sign-Up',
+    description:
+      'Play Wordle free with unlimited rounds plus an official-style daily mode. Color-coded feedback, on-screen keyboard, and win/streak stats saved locally. Nothing uploaded.',
+    intro:
+      'Six tries, five letters, one word. Play unlimited back-to-back puzzles or switch to daily mode where everyone solving on the same date gets the same word. On-screen keyboard with color feedback, and your win streak lives in your browser.',
+    faqs: [
+      {
+        question: 'What is the difference between unlimited and daily mode?',
+        answer: 'Unlimited deals a random word every game so you can play all evening. Daily mode uses a deterministic word per calendar date, so returning tomorrow gives a fresh puzzle and lets streaks build.',
+      },
+      {
+        question: 'How does the color feedback work?',
+        answer: 'Green means the letter is correct and in the right spot, yellow means it is in the word but elsewhere, gray means it is not in the word. Duplicate letters are handled fairly — exact matches claim their letter first.',
+      },
+      {
+        question: 'Are my streak stats private?',
+        answer: 'Yes. Wins, streaks and guess distribution are stored in localStorage on this device. Nothing is transmitted or shared.',
+      },
+    ],
+  },
+  'guess-the-flag': {
+    title: 'Guess the Flag Quiz — 10 Questions or Endless, Continent Filter',
+    description:
+      'Learn world flags free with a fast multiple-choice quiz. Continent filters, 10-question or endless mode, score and streak tracking — emoji flags, zero image downloads.',
+    intro:
+      'See a flag, pick the country. Filter by continent to drill Europe, Asia, Africa or the Americas, choose a quick 10-question round or endless mode, and keep a streak going. Flags render as emoji so nothing is fetched from third parties.',
+    faqs: [
+      {
+        question: 'How are the flags displayed?',
+        answer: 'Flags use native emoji rendering from your device — no image files are downloaded from any server, which keeps the tool fast and strict about privacy.',
+      },
+      {
+        question: 'Can I practice only one continent?',
+        answer: 'Yes. The continent filter narrows the question pool to Europe, Asia, Africa, North America, South America or Oceania so you can target what you are learning.',
+      },
+      {
+        question: 'Does my score get saved?',
+        answer: 'Your best score and longest streak are stored locally in this browser. There is no account and nothing leaves your device.',
+      },
+    ],
+  },
+  'guess-the-capital': {
+    title: 'Guess the Capital Quiz — Region Filter, Hints, Score & Streak',
+    description:
+      'Match capitals to countries in a free multiple-choice geography quiz. Region filters, an optional hint toggle and streak stats — runs 100% in your browser.',
+    intro:
+      'From Paris to Canberra, how solid is your geography? Filter by region, answer multiple-choice questions, and flip a hint when you are stuck — it costs streak points, so use it sparingly. Scores and streaks are saved locally.',
+    faqs: [
+      {
+        question: 'How does the hint work?',
+        answer: 'A hint reveals the first letter of the capital plus a nudge about the country. It keeps your current score but resets the streak, so hints trade safety for a lifeline.',
+      },
+      {
+        question: 'Can I focus on a specific region?',
+        answer: 'Yes — filter the pool to Europe, Asia, Africa, North America, South America or Oceania to study one part of the world at a time.',
+      },
+      {
+        question: 'Do I need an account to save my score?',
+        answer: 'No. Best score and longest streak live in your browser localStorage on this device only — private by design.',
+      },
+    ],
+  },
+  'game-chess': {
+    title: 'Play Chess Online Free — Full Rules, AI Opponent & Two-Player Mode',
+    description:
+      'Play chess free in your browser with full legal moves — castling, en passant, promotion, check and checkmate. Choose the built-in AI or pass-and-play a friend.',
+    intro:
+      'A complete chess experience: every legal move enforced, from castling and en passant to automatic queen promotion, plus check, checkmate and stalemate detection. Play the built-in AI or hand the device to a friend, review the move history in standard notation, and save your best wins locally. The engine runs entirely in your browser — no accounts, no servers.',
+    faqs: [
+      {
+        question: 'Does the chess engine enforce all the rules?',
+        answer: 'Yes — castling, en passant, pawn promotion (auto-queen), check, checkmate and stalemate are all detected. Illegal moves are simply rejected, so the board always reflects a legal game.',
+      },
+      {
+        question: 'How strong is the AI opponent?',
+        answer: 'The AI looks a few moves ahead with alpha-beta pruning, which responds quickly and punishes loose play. Prefer a human opponent? Switch to two-player mode and pass the device back and forth.',
+      },
+      {
+        question: 'Can I review the moves after playing?',
+        answer: 'The move history is recorded in standard algebraic notation so you can replay the opening line or show a friend how the game was decided. Everything stays on this device.',
+      },
+    ],
+  },
+  'game-backgammon': {
+    title: 'Play Backgammon Online Free — Dice, Bearing Off & AI Opponent',
+    description:
+      'Play backgammon free in your browser: dice rolls, blockers, hitting blots and bearing off against a scored AI. No downloads, no sign-up — just open and roll.',
+    intro:
+      'Backgammon the way you remember it: roll the dice, plan your moves around re-entering blots, build blocking points and bear every checker off before the AI does. All rules of movement are enforced for you, and the board runs entirely in your browser with zero uploads.',
+    faqs: [
+      {
+        question: 'How do dice doubles work?',
+        answer: 'Rolling doubles gives you four moves instead of two, exactly like the classic rules. Use each die as many times as the board allows — blocked points end the sequence early.',
+      },
+      {
+        question: 'What happens if I cannot make a legal move?',
+        answer: 'If neither die (nor their combination) produces a legal move, the turn is forfeited and passes to the opponent automatically. You are never forced into an illegal play.',
+      },
+      {
+        question: 'Is any progress saved?',
+        answer: 'There is no account system: results and preferences live in your browser only. Closing the tab is safe — a fresh game rolls fresh dice whenever you return.',
+      },
+    ],
+  },
+  'game-connect-four': {
+    title: 'Play Connect Four Online Free — Vs AI or 2P, Instant Drop Discs',
+    description:
+      'Drop discs and connect four in a row. Play a quick-thinking AI or two-player on one device, with instant win detection. Free, browser-based, no install.',
+    intro:
+      'The disc-dropping classic with zero friction: click a column, watch the disc fall and race to line up four. Beat the built-in AI (or a friend on the same screen), and the board calls wins and draws the moment they happen. Runs 100% locally in your browser.',
+    faqs: [
+      {
+        question: 'How do I play Connect Four against the AI?',
+        answer: 'Pick a column and the AI answers instantly with its own drop. It blocks your winning squares and builds threats of its own — watch the diagonals, not just the rows.',
+      },
+      {
+        question: 'Can two players share one device?',
+        answer: 'Yes. Switch to two-player mode and take turns on the same board — red and yellow alternate drops, and the winner highlight works exactly the same way.',
+      },
+      {
+        question: 'What happens when the board fills up?',
+        answer: 'If all 42 discs drop without a connected four, the game is declared a draw and you can restart immediately with one click. Nothing is stored or shared.',
+      },
+    ],
+  },
+  'game-tic-tac-toe': {
+    title: 'Play Tic-Tac-Toe Online Free — Unbeatable Minimax AI & 2-Player',
+    description:
+      'The classic X-and-O game with an unbeatable minimax AI, or two-player on one device. Instant restarts, zero downloads, fully client-side and free.',
+    intro:
+      'Tic-Tac-Toe in its purest form. Challenge a perfect minimax AI — it will never lose, so the best you can hope for is a draw — or switch to two-player and settle it with a friend. Win lines highlight instantly and a fresh board is one click away. No installs, no tracking.',
+    faqs: [
+      {
+        question: 'Can I actually beat the AI?',
+        answer: 'No — the AI plays minimax to full depth, which means it plays perfectly. The best possible result against it is a draw; switch to two-player mode for winnable games.',
+      },
+      {
+        question: 'How do I play against a friend?',
+        answer: 'Choose the two-player mode and share the same screen: X and O alternate clicks on the 3×3 grid until someone lines up three or the board draws.',
+      },
+      {
+        question: 'Does the game remember my results?',
+        answer: 'Scores stay in your browser session — there is no account or server involved. Restart as often as you like; every game starts clean.',
+      },
+    ],
+  },
+  'game-solitaire': {
+    title: 'Play Solitaire (Klondike) Online Free — Draw Mode, Undo, No Ads',
+    description:
+      'Classic Klondike solitaire in your browser: tableau, foundations, stock draw and undo. Smooth card moves, free to play, nothing to install and nothing uploaded.',
+    intro:
+      'Everything you expect from Klondike: build the four foundations ace to king, stack the tableau in alternating colours, flip the stock when stuck and undo when you change your mind. Cards snap into place with clean animations, and the whole game plays offline in your browser.',
+    faqs: [
+      {
+        question: 'How many cards does the stock draw?',
+        answer: 'The stock deals per your draw preference, and when it empties the waste recycles back. Every move is validated — illegal drops simply snap back to where they came from.',
+      },
+      {
+        question: 'Can I undo a move?',
+        answer: 'Yes, undo steps back through your move history so a forced move never ends a run. The move counter keeps ticking, so careful play still pays off.',
+      },
+      {
+        question: 'Is this Solitaire free and private?',
+        answer: 'Completely. It is the classic Klondike deal rendered in your browser, your results never leave the device, and there is no account, upload or download required.',
+      },
+    ],
+  },
+  'game-blackjack': {
+    title: 'Play Blackjack Online Free — Play-Money Chips, Hit, Stand & Double',
+    description:
+      'Free blackjack with play-money chips: hit, stand, double and split against a fair dealer. No real money, no sign-up — a local browser card game.',
+    intro:
+      'A friendly casino table with zero risk: you get play-money chips, the dealer stands on 17, and blackjack pays the classic way. Hit, stand, double or split your way through hand after hand, with the running bank kept in your browser. Pure practice — no real money anywhere.',
+    faqs: [
+      {
+        question: 'Is real money involved?',
+        answer: 'Never. The chips are local play money generated in your browser — there is no payment, no wagering and no prize. It is a practice table for learning basic strategy.',
+      },
+      {
+        question: 'What are the dealer rules?',
+        answer: 'The dealer draws to 17 and stands on all 17s, blackjack pays 3:2, and pushes return your bet. These are the standard house rules you will meet at most tables.',
+      },
+      {
+        question: 'Where is my chip bank stored?',
+        answer: 'Your bank balance lives in your browser localStorage on this device only. If you run dry the game refills you — the point is practice, not pressure.',
+      },
+    ],
+  },
+  'game-texas-holdem': {
+    title: "Play Texas Hold'em Online Free — Heads-Up Poker Vs AI, Play Chips",
+    description:
+      "Heads-up Texas Hold'em against an AI: pre-flop, flop, turn, river, check-raise and all-in with play-money chips. Free, browser-based, no real money.",
+    intro:
+      'A focused heads-up hold\'em table: pocket cards, the four betting streets, pot-sized decisions and an AI that folds, checks and raises with intent. Your chip bank persists locally so you can grind session after session. Play money only — it is poker for practice, not for stakes.',
+    faqs: [
+      {
+        question: 'How strong is the AI opponent?',
+        answer: 'The AI weighs hand strength, pot odds and position to fold, call and raise. It is perfect for practising bet sizing and bluff timing before you take those instincts to a real table.',
+      },
+      {
+        question: 'Can I go all-in?',
+        answer: 'Yes — the betting controls let you raise the pot or shove your whole stack, and the AI responds to all-in pressure. Sides pots resolve automatically when stacks are short.',
+      },
+      {
+        question: 'Is this real-money poker?',
+        answer: 'No. The game uses play chips stored in your browser with zero payments involved. When the bank runs low it refills so you can keep practising.',
+      },
+    ],
+  },
+  'game-video-poker': {
+    title: 'Play Video Poker Free — Jacks or Better, Hold/Draw & Paytable',
+    description:
+      'Classic Jacks or Better video poker: hold the cards you want, draw the rest and chase royal flushes with play-money credits. Free, offline-capable, no sign-up.',
+    intro:
+      'The five-card draw machine that taught a generation poker hand rankings. Deal, hold the keepers, draw the rest and let the Jacks-or-Better paytable settle the hand — a royal pays big, a pair of jacks gets you home. Your coin bank stays in your browser, forever play money.',
+    faqs: [
+      {
+        question: 'What is Jacks or Better?',
+        answer: 'It is the classic video poker paytable: a pair of jacks or better returns your bet, two pair and up pay progressively more, and a royal flush pays the top prize.',
+      },
+      {
+        question: 'How do hold and draw work?',
+        answer: 'Tap the cards you want to keep, then draw — the unheld cards are replaced. The result is scored instantly against the paytable shown right on the screen.',
+      },
+      {
+        question: 'Does anything real get wagered?',
+        answer: 'No. The coin bank is play money in your browser localStorage — there are no payments, purchases or cash-outs anywhere in the game.',
+      },
+    ],
+  },
+  'game-high-or-low': {
+    title: 'Play High or Low Online Free — Card Streak Builder, Play in Browser',
+    description:
+      'Guess whether the next card is higher or lower and build a streak. Free browser card game with a running tally — no download, no account, nothing uploaded.',
+    intro:
+      'The simplest card game there is: one face-up card, one decision — higher or lower. Correct guesses grow your streak, ties push, and a wrong call ends the run so you can start again instantly. Perfect for a thirty-second coffee break, fully offline in your browser.',
+    faqs: [
+      {
+        question: 'What happens on a tie?',
+        answer: 'Ties push — the streak continues and the round replays with a fresh card, so a lucky equal card never ends your run unfairly.',
+      },
+      {
+        question: 'How is the score counted?',
+        answer: 'Every correct call adds to your streak, and the running best is kept on this device. One wrong guess resets the round — pressure is the whole game.',
+      },
+      {
+        question: 'Can I play on my phone?',
+        answer: 'Yes. The buttons are thumb-sized and the card area scales to any screen. Like every tool here, it runs locally in your browser with nothing sent to a server.',
+      },
+    ],
+  },
+  'game-breakout': {
+    title: 'Play Breakout Online Free — Canvas Bricks, Lives & Smooth Physics',
+    description:
+      'The brick-breaking arcade classic, free in your browser: paddle physics, multi-hit bricks, lives and level restarts. Keyboard and mouse friendly, 100% client-side.',
+    intro:
+      'A crisp canvas Breakout with the feel of the arcade original: angle your paddle to steer the ball, chew through brick rows and clear the screen before your lives run out. Restart instantly and chase a better run — the high score lives in your browser and nowhere else.',
+    faqs: [
+      {
+        question: 'How do I control the paddle?',
+        answer: 'Move the mouse or use the arrow keys — the ball reflects at an angle based on where it strikes the paddle, so edge hits shoot steep and centre hits stay flat.',
+      },
+      {
+        question: 'What happens when I lose a ball?',
+        answer: 'You have several lives per run. Losing them all ends the game with an instant restart button, and clearing every brick advances you to a fresh, faster wall.',
+      },
+      {
+        question: 'Does the game work on mobile?',
+        answer: 'The canvas scales to your screen and touch-drag moves the paddle. As with everything on this site, nothing is uploaded and no app is needed.',
+      },
+    ],
+  },
+  'game-lander': {
+    title: 'Play Lander Online Free — Lunar Gravity, Thrust Fuel & Safe Pads',
+    description:
+      'A lunar-lander physics game in your browser: rotate, thrust and manage fuel to touch down gently. Free, offline-capable and zero uploads — pure arcade nostalgia.',
+    intro:
+      'Gravity is not negotiable. Rotate the lander, fire short bursts and watch your fuel while the pad drifts closer — touch down too fast or too tilted and it is a crater. A physics toy and a game in one, running entirely in your browser with keyboard and touch controls.',
+    faqs: [
+      {
+        question: 'What are the controls?',
+        answer: 'Left and right rotate the lander, up fires the main thruster, and touch devices get on-screen buttons. Watch the fuel gauge — every burst costs propellant.',
+      },
+      {
+        question: 'How do I land safely?',
+        answer: 'Touch down on the flat pad with low vertical speed and a nearly upright angle. The HUD shows your velocity, so aim for gentle: slow is smooth, smooth is landed.',
+      },
+      {
+        question: 'Does the game get harder?',
+        answer: 'Successive landings demand more precision as fuel margins tighten. Each attempt is scored, and the best run is stored in your browser localStorage only.',
+      },
+    ],
+  },
+  'bingo-card-generator': {
+    title: 'Free Bingo Card Generator — Printable PDF-Ready Cards, B-1 to O-75',
+    description:
+      'Generate printable random bingo cards for game night — pick the number of cards, print or copy them and play anywhere. Free, no sign-up, generated in your browser.',
+    intro:
+      'Hosting game night? Generate as many randomized bingo cards as you need, one click to print or copy, and every card is unique. The classic B-I-N-G-O column ranges are enforced locally in your browser, so no two cards ever match and nothing is ever uploaded.',
+    faqs: [
+      {
+        question: 'Are all the bingo cards different?',
+        answer: 'Yes — every card is randomized locally with the standard column ranges (B: 1-15 … O: 61-75), so duplicates do not happen even across large batches.',
+      },
+      {
+        question: 'Can I print the cards?',
+        answer: 'One button sends a clean print-ready sheet to your browser print dialog. The layout is plain and ink-friendly — laminate them if you want reusable cards.',
+      },
+      {
+        question: 'Do I need an account or download?',
+        answer: 'No. Card generation happens entirely in your browser, nothing is stored on a server, and there is nothing to install. Open the page, print, play.',
+      },
+    ],
+  },
+  'tournament-bracket': {
+    title: 'Free Tournament Bracket Generator — Single & Double Elimination',
+    description:
+      'Build single or double elimination tournament brackets in seconds: paste player names, seed the rounds and track winners. Free, client-side, no account needed.',
+    intro:
+      'From eight-pizza-night to a proper esports ladder: paste your player or team names, pick single or double elimination, and get a seeded bracket instantly. Winners advance with a click, losers drop to the losers bracket in double-elim mode, and a champion is crowned at the end.',
+    faqs: [
+      {
+        question: 'What is the difference between single and double elimination?',
+        answer: 'Single elimination: one loss and you are out. Double elimination gives every team a second life in a losers bracket — the grand final needs two losses to crown the winner.',
+      },
+      {
+        question: 'How do I enter player names?',
+        answer: 'Paste or type the names one per line (or comma-separated), then generate. Empty slots can be left as byes so odd-sized fields still bracket cleanly.',
+      },
+      {
+        question: 'Can I track results across rounds?',
+        answer: 'Yes — click a match winner and the bracket advances them automatically, including the double-elimination losers bracket. Everything updates live in your browser.',
+      },
+    ],
+  },
+  'rock-paper-scissors': {
+    title: 'Play Rock Paper Scissors Online Free — Streak Tracker & Best-of Mode',
+    description:
+      'Play rock paper scissors free in your browser: click your hand, watch the AI throw, and track your streak. No download, no account — instant best-of rounds.',
+    intro:
+      'The world\'s oldest tie-breaker, now one click from your browser tab. Pick rock, paper or scissors, see what the AI throws and rack up a streak — with a running scoreboard that keeps the series honest. Zero installs, zero uploads, playable in seconds.',
+    faqs: [
+      {
+        question: 'How does the AI pick its throw?',
+        answer: 'It throws unpredictably with a light adaptive twist, so no single answer wins forever. Ties do not break your streak — only a lost round does.',
+      },
+      {
+        question: 'Is my streak saved?',
+        answer: 'Your best streak is stored in your browser localStorage on this device only. No accounts, no cloud — the bragging rights are yours to keep locally.',
+      },
+      {
+        question: 'Can I play on a phone?',
+        answer: 'Absolutely — the three buttons are thumb-sized and the round resolves instantly. Everything runs on your device like every other tool on this site.',
+      },
+    ],
+  },
+  'number-guessing': {
+    title: 'Number Guessing Game Online Free — Higher/Lower Hints & Best Score',
+    description:
+      'Classic number guessing with higher/lower hints: set your range, guess and beat your best attempt count. Free, browser-based, nothing to install or upload.',
+    intro:
+      'A guessing game that never gets old: the page picks a secret number in your chosen range, every guess answers higher or lower, and the attempt counter keeps you honest. Shrink the range, narrow the field, and beat your personal best — all computed locally in your browser.',
+    faqs: [
+      {
+        question: 'How does the hint work?',
+        answer: 'After each guess you are told whether the secret number is higher or lower — the classic binary-search game. Smart players can guarantee a find in log2 of the range.',
+      },
+      {
+        question: 'Can I change the difficulty?',
+        answer: 'Yes — pick a wider range for a longer hunt or a narrower one for a sprint. The game tracks the fewest guesses it took you to crack a range.',
+      },
+      {
+        question: 'Where is my best score kept?',
+        answer: 'In your browser localStorage on this device only — nothing is transmitted. Clearing site data resets it, so the leaderboard is you versus you.',
+      },
+    ],
+  },
+  'pixel-game-maker': {
+    title: 'Pixel Game Maker Online Free — Tile Map Editor & JSON Level Export',
+    description:
+      'Paint tile-based game levels in a visual editor: walls, spikes, coins and spawns — then export a playable JSON map. Free, client-side, no sign-up required.',
+    intro:
+      'A tiny level editor with real output: paint walls, floors, spikes and coins onto a resizable grid, drop a spawn point, and export the whole map as JSON your game engine can read. Import maps back any time to keep editing. Everything runs locally — your levels never leave your browser.',
+    faqs: [
+      {
+        question: 'What is the JSON export format?',
+        answer: 'Each export is a portable object with the grid width and height, a 2-D tile array and a spawn coordinate. Import the same file later to continue editing where you left off.',
+      },
+      {
+        question: 'Which tiles are available?',
+        answer: 'Wall, floor, spike and coin tiles plus a spawn marker and an eraser — paint with the palette, drag to fill runs and right-click to clear tiles as you go.',
+      },
+      {
+        question: 'Can I resize the level grid?',
+        answer: 'Yes — the grid resizes between 8 and 32 tiles wide and 8 to 24 tall, so you can sketch a single screen or chain a longer level without changing tools.',
+      },
+    ],
+  },
+  'sudoku': {
+    title: 'Play Sudoku Online Free — Easy to Hard, Notes Mode & Conflict Check',
+    description:
+      'Free browser Sudoku with Easy, Medium and Hard puzzles, pencil-mark notes, conflict highlighting and a timer. Every puzzle generated locally — no downloads.',
+    intro:
+      'A proper Sudoku experience: fresh puzzles generated in your browser, three difficulties, pencil marks for candidate numbers and instant conflict highlighting when a row, column or box doubles up. The timer and per-difficulty best times keep you honest — all offline, all local.',
+    faqs: [
+      {
+        question: 'Are the puzzles always different?',
+        answer: 'Yes — every puzzle is generated on your device by a randomised backtracking solver, then clues are removed for your chosen difficulty. You will never run out.',
+      },
+      {
+        question: 'How do notes (pencil marks) work?',
+        answer: 'Toggle notes mode and tap the small candidates you want to remember in any empty cell. Notes never count against you — turn them off to place a real digit.',
+      },
+      {
+        question: 'What does conflict highlighting do?',
+        answer: 'If you place a digit that repeats in its row, column or 3×3 box, the conflicting cells highlight immediately so mistakes cost seconds instead of the puzzle.',
+      },
+    ],
+  },
+  'crossword-puzzle': {
+    title: 'Free Mini Crossword Puzzles Online — Across & Down Clues, No Downloads',
+    description:
+      'Solve curated mini crosswords right in your browser: across and down clues, letter checking and reveal help. Free, offline-capable, no account needed.',
+    intro:
+      'A tidy mini crossword for your coffee break: click a cell, type letters, and the across/down clues guide you to the full grid. Check your letters as you go, reveal the stubborn one when you must, and finish with every word crossing correctly. Curated grids, no fetches, no fuss.',
+    faqs: [
+      {
+        question: 'How do I enter answers?',
+        answer: 'Click any white cell and type — Enter jumps to the next cell of the current clue, and clicking a clue jumps straight to its word. Direction flips automatically at grid edges.',
+      },
+      {
+        question: 'Can I check my answers?',
+        answer: 'Yes — Check marks every wrong letter instantly, and Reveal can fill a single letter or a whole word if you are truly stuck. Finishing the grid triggers the win banner.',
+      },
+      {
+        question: 'Do the puzzles need internet?',
+        answer: 'No. The grids and clues are curated data embedded in the page, so once loaded the puzzle works fully offline. Nothing is uploaded and nothing is tracked.',
+      },
+    ],
+  },
+  'hangman': {
+    title: 'Play Hangman Online Free — Categories, SVG Gallows & Word Streaks',
+    description:
+      'Free hangman with word categories, six-guess stakes and a streak tracker. Physical or on-screen keyboard, staged gallows art, zero installs — play offline.',
+    intro:
+      'The letter-guessing classic: pick a category, start guessing and keep six wrong letters from finishing the gallows. An on-screen A–Z keyboard plus your physical keyboard both work, the word reveals on a miss, and your win streak is kept locally on this device.',
+    faqs: [
+      {
+        question: 'How many wrong guesses do I get?',
+        answer: 'Six — each wrong letter adds another stage to the gallows drawing. Guess the full word before the sixth miss and the round is yours.',
+      },
+      {
+        question: 'What are the word categories?',
+        answer: 'Animals, Countries, Tech and Food — each with its own word pool, so you can warm up on familiar ground or pick the category that will teach you the most.',
+      },
+      {
+        question: 'Can I play with the keyboard?',
+        answer: 'Yes — every physical letter key works alongside the on-screen buttons, and the used letters disable themselves so you never guess the same letter twice.',
+      },
+    ],
+  },
+  'word-scramble': {
+    title: 'Word Scramble Game Free Online — 60-Second Unscramble Round & Streak',
+    description:
+      'Unscramble as many words as you can in 60 seconds: skip when stuck, build streaks and chase your best score. Free, browser-based and fully offline-capable.',
+    intro:
+      'Sixty seconds, a jumbled word and your vocabulary. Solve or skip, rack up points and keep the streak alive — the round timer adds the pressure and your best score is saved on this device. A five-minute brain warm-up with zero uploads, playable in any browser.',
+    faqs: [
+      {
+        question: 'How does a round work?',
+        answer: 'You get 60 seconds per round: unscramble as many words as possible, skip anything stuck and keep your streak alive. The best score is saved to your browser.',
+      },
+      {
+        question: 'Are scrambled letters always different?',
+        answer: 'Yes — a shuffle that produces the original word is rejected, so you always get a genuinely mixed set of letters to work through.',
+      },
+      {
+        question: 'Can I skip a word?',
+        answer: 'Yes — Skip draws the next word instantly at no penalty beyond lost time. Sixty seconds go fast, so decide fast.',
+      },
+    ],
+  },
+  'word-search': {
+    title: 'Free Word Search Puzzle Maker Online — Custom Word Lists, Printable Feel',
+    description:
+      'Play or make word search puzzles: pick a theme or paste your own word list, find words in eight directions and track your time. Free, client-side, no ads clutter.',
+    intro:
+      'A clean word-search grid with your words in it: pick a preset theme or paste a custom list, and the generator places words in all eight directions then fills the gaps. Click the first and last letter of a found word to mark it, clear the list, beat the clock. 100% local.',
+    faqs: [
+      {
+        question: 'Can I use my own word list?',
+        answer: 'Yes — type a comma-separated list of your own words (up to a dozen) and the grid builds around them. Perfect for spelling practice with this week\'s vocabulary.',
+      },
+      {
+        question: 'How do I mark a word as found?',
+        answer: 'Click the first letter, then the last letter of the word — straight lines only, in any of the eight directions. Correct selections highlight and strike the word off the list.',
+      },
+      {
+        question: 'Which word themes are included?',
+        answer: 'Preset themes like Animals, Space and Food each hold a curated list, or switch to custom words. The found-all banner and timer work the same either way.',
+      },
+    ],
+  },
+  'world-map-quiz': {
+    title: 'World Map Quiz Online Free — Interactive Continent Click & Country MC',
+    description:
+      'Learn geography with an interactive world map quiz: click continents or answer country questions, build streaks and score. Free, offline-capable, no sign-up.',
+    intro:
+      'Geography without the flashcards: a hand-drawn interactive world map asks you to find continents, then quizzes you on which continent countries belong to. Ten-question rounds, instant colour feedback, streak tracking — and the entire map runs locally with zero image fetches.',
+    faqs: [
+      {
+        question: 'How does the map quiz work?',
+        answer: 'Two modes: in click mode the page names a continent and you tap it on the SVG map; in country mode you match a country to its continent from four options. Rounds are ten questions.',
+      },
+      {
+        question: 'Can I focus on one continent?',
+        answer: 'Yes — the continent filter narrows the question pool so you can drill the region you keep forgetting, from Europe to Oceania.',
+      },
+      {
+        question: 'Is my score saved?',
+        answer: 'Your streak and round score are stored in your browser localStorage on this device only — no accounts, no servers, no analytics.',
+      },
+    ],
+  },
+  'sprite-sheet-editor': {
+    title: 'Free Sprite Sheet Editor Online — Slice, Preview & Export PNG + JSON',
+    description:
+      'Slice sprite sheets into frames, preview animations at any FPS and export packed PNGs with JSON manifests — all in your browser. No upload, no install, free.',
+    intro:
+      'A sprite workbench that never uploads your art: drop in a PNG, slice it into a frame grid, scrub the animated preview at your own FPS and export a clean JSON manifest plus packed PNG. Your game art stays on your machine — the editor is 100% client-side.',
+    faqs: [
+      {
+        question: 'How does frame slicing work?',
+        answer: 'Drop a PNG, set columns and rows (or explicit frame size), and the editor overlays the grid instantly. Click any cell to preview it enlarged before you export.',
+      },
+      {
+        question: 'What does the export contain?',
+        answer: 'A packed PNG of the sheet plus a JSON manifest listing each frame\'s name, x, y, width and height — ready to plug straight into most game engines and sprite libraries.',
+      },
+      {
+        question: 'Can I preview the animation before exporting?',
+        answer: 'Yes — the preview loops your frames at an adjustable frames-per-second (2 to 24) so you can check timing before committing to the export.',
+      },
+    ],
+  },
+  'screen-ruler': {
+    title: 'On-Screen Ruler Online Free — Calibrated px, cm & Inch Measurement',
+    description:
+      'A browser ruler for px, cm and inches with credit-card or DPI calibration. Measure elements, gaps and mockups on screen — free, offline-capable, no install.',
+    intro:
+      'A ruler that lives in your browser: read pixel, centimetre and inch scales from a crisp calibrated strip, or click two points and read the exact distance. Calibrate once with any bank card (85.60 mm wide) or a known DPI, and every measurement on that display becomes trustworthy.',
+    faqs: [
+      {
+        question: 'How do I calibrate the ruler?',
+        answer: 'Drag the calibration card outline until it matches a real 85.60 mm card on your screen, or type your display DPI manually. The setting is saved locally for next time.',
+      },
+      {
+        question: 'Which units can I measure in?',
+        answer: 'Pixels, centimetres and inches — switch units at any time and the tick marks re-scale to the calibrated factor. A two-point measure mode reads any distance on screen.',
+      },
+      {
+        question: 'Why does the scale differ between monitors?',
+        answer: 'Screens pack different physical sizes into the same number of pixels. Calibration converts your display\'s px-per-mm once, and the ruler stays accurate on this device.',
+      },
+    ],
+  },
+  'js-playground': {
+    title: 'JavaScript Playground Online — Run JS with Console, No Setup',
+    description:
+      'Run JavaScript instantly in a sandboxed browser console. Free online JS playground with console capture, timers and reset — no sign-up, nothing leaves your device.',
+    intro:
+      'Need to test a snippet, prove an idea or debug a expression without spinning up Node? Type JavaScript below and hit Run — the code executes in a locked-down Web Worker sandbox and every console.log streams back to you. Nothing is uploaded anywhere.',
+    faqs: [
+      {
+        question: 'Where does my code run?',
+        answer: 'Inside a sandboxed Web Worker on your own device. It has no access to the page, cookies or storage, is terminated automatically if it runs past the timeout, and nothing is transmitted anywhere.',
+      },
+      {
+        question: 'Can I use async code, promises or fetch?',
+        answer: 'Async code and promises are supported with await-style patterns, and errors or unhandled rejections are captured in the output. Network access from the sandbox is restricted by the browser sandbox.',
+      },
+      {
+        question: 'How do I see output?',
+        answer: 'console.log, console.info, console.warn and console.error are all captured and printed in order, alongside runtime errors with line feedback. Hit Reset to clear the session.',
+      },
+      {
+        question: 'Is there a runtime limit?',
+        answer: 'Yes — runs that exceed the selected timeout are stopped automatically so a runaway loop can never freeze your tab. Choose 5, 10 or 30 seconds before running.',
+      },
+    ],
+  },
+  'python-compiler': {
+    title: 'Python Compiler Online Free — Run Python in Your Browser',
+    description:
+      'Run Python 3 online free with a real interpreter running locally via WebAssembly. Execute scripts, see stdout and errors instantly — no upload, no sign-up, no install.',
+    intro:
+      'A full CPython-based interpreter (Pyodide) compiled to WebAssembly runs on your machine, so your Python code executes locally — the first run downloads the runtime once, then it is cached.',
+    faqs: [
+      {
+        question: 'Is my Python code uploaded anywhere?',
+        answer: 'No. The Pyodide runtime is fetched once from a CDN, but execution happens entirely on your device via WebAssembly. Your code and output never leave the browser.',
+      },
+      {
+        question: 'Which Python version and libraries are included?',
+        answer: 'The Pyodide runtime ships a recent CPython with the standard library. Third-party packages are not preloaded, so keep snippets to stdlib code.',
+      },
+      {
+        question: 'Why does the first run take longer?',
+        answer: 'The first execution downloads and initialises the WebAssembly runtime (roughly 10 MB). After that the browser caches it and start-up takes about a second.',
+      },
+      {
+        question: 'Can I read files or use network calls?',
+        answer: 'No — the sandbox is deliberately offline: no sockets, no package installs. File access is limited to the in-memory virtual filesystem that dies with the run.',
+      },
+    ],
+  },
+  'online-compiler': {
+    title: 'Online Compiler — Run Java, C++, C, Go, Rust, TS & SQL Free',
+    description:
+      'Compile and run Java, C++, C, Go, Rust, TypeScript and SQL online. Free multi-language code runner with stdin support and instant output, no sign-up required.',
+    intro:
+      'Pick a language, paste your program and press Run. Code executes on a hosted sandbox reached through our own edge proxy — your source is sent to the runner only for the duration of the execution and never stored.',
+    faqs: [
+      {
+        question: 'Which languages are supported?',
+        answer: 'Java, C++, C, Go, Rust, TypeScript and SQL (SQLite) are wired up with ready-to-edit starter templates. The runtime versions are managed by the execution backend.',
+      },
+      {
+        question: 'Is there an execution timeout?',
+        answer: 'Yes. Runs are capped at a few seconds of CPU and a small memory budget, and source is capped in size — enough for algorithms, interviews and quick experiments, not for long workloads.',
+      },
+      {
+        question: 'Where does my code run?',
+        answer: 'On a free public execution sandbox (Piston), proxied through our own edge worker so no third-party key or direct upstream call happens from your browser. Requests are stateless and nothing is stored.',
+      },
+      {
+        question: 'Does it support interactive input?',
+        answer: 'Yes — anything typed into the stdin box is piped into the program before it starts, which covers scanf/input() style prompts.',
+      },
+    ],
+  },
+  'weather': {
+    title: 'Weather Forecast — Live Local Weather by City, Free & No Ads',
+    description:
+      'Check the live weather forecast for any city: temperature, wind, rain and a 5-day outlook from Open-Meteo. Free weather lookup with city search or geolocation.',
+    intro:
+      'Search any city or use your device location to get current conditions, hourly temperature and a seven-day outlook. Forecasts come from Open-Meteo through our own proxy, so there is no tracking and no key involved.',
+    faqs: [
+      {
+        question: 'Is the weather data free and reliable?',
+        answer: 'It comes from Open-Meteo, a free open-source weather service that blends national weather models. Forecasts are fetched live through our edge proxy with a short cache.',
+      },
+      {
+        question: 'Do I have to share my location?',
+        answer: 'Never — location is optional. Searching a city name is the default; the geolocation button only works when you explicitly allow it in your browser and sends just coordinates to fetch the forecast.',
+      },
+      {
+        question: 'How accurate are the forecasts?',
+        answer: 'Short-range forecasts (today and tomorrow) are typically very close to national weather services. Beyond a week, treat any forecast as indicative.',
+      },
+      {
+        question: 'Is weather history stored?',
+        answer: 'No. The worker is stateless: nothing is logged, persisted or analysed, and your last searched city stays only in your browser local storage.',
+      },
+    ],
+  },
+  'game-deals': {
+    title: 'Game Price Comparison — Compare PC Game Deals Across Stores',
+    description:
+      'Compare PC game prices across Steam, GOG, Epic and more. Find the cheapest storefront for any game with live deal data — free, no account, no tracking.',
+    intro:
+      'Type a game title and see current prices side by side, with the cheapest storefront highlighted and historical low context. Data comes from the CheapShark API through our own edge proxy, so the client never calls third parties directly.',
+    faqs:
+      [
+      {
+        question: 'Which stores are compared?',
+        answer: 'The stores CheapShark tracks, including Steam, GOG, Epic Games Store, GamersGate, GameStop, WinGameStore, Gamesplanet and more — whichever currently lists the game.',
+      },
+      {
+        question: 'Does buying happen on your site?',
+        answer: 'No — this tool is read-only price data. Clicking through goes to the store page on the storefront itself; nothing is sold here and no affiliate tagging is applied.',
+      },
+      {
+        question: 'How fresh are the prices?',
+        answer: 'Deals are queried live per search with a short edge cache (about a minute), so prices reflect the stores within a couple of minutes of their own updates.',
+      },
+      {
+        question: 'Are console games included?',
+        answer: 'No — CheapShark covers PC storefronts only. Console prices are out of scope.',
+      },
+    ],
+  },
+  'game-requirements': {
+    title: 'PC Game Requirements Checker — Can My PC Run This Game?',
+    description:
+      'Check if your PC can run popular games. Detects your CPU cores, RAM and GPU in-browser and compares them with curated minimum and recommended specs — nothing uploaded.',
+    intro:
+      'Your hardware is detected locally in the browser (CPU threads, memory, GPU renderer via WebGL) and compared against a curated spec table for popular titles, with a clear verdict per game.',
+    faqs: [
+      {
+        question: 'How does it detect my hardware?',
+        answer: 'Through standard browser APIs only: navigator hardware and device memory plus the WebGL renderer string. Nothing is uploaded — the whole comparison runs on your device.',
+      },
+      {
+        question: 'Why does my GPU show a generic name?',
+        answer: 'Browsers deliberately limit driver details for privacy. The checker reads the WebGL renderer string, which some drivers report generically; in that case the verdict leans on your other specs and says so.',
+      },
+      {
+        question: 'Are the game specs exhaustive?',
+        answer: 'The table is a curated snapshot of popular titles, not a full database. Treat results as a sanity check — for a definitive answer consult the game\'s official requirements.',
+      },
+      {
+        question: 'Does the check test actual performance?',
+        answer: 'No — it compares detected specs with stated requirements. Real performance also depends on drivers, thermals and resolution.',
+      },
+    ],
+  },
 }
