@@ -369,7 +369,7 @@ export default function AppShell({ children }: { children: ReactNode }) {
       <aside
         data-collapsed={collapsed}
         className={`fixed inset-y-0 left-0 z-40 hidden flex-col border-r border-line bg-surface transition-[width] lg:flex ${
-          collapsed ? 'w-[68px]' : 'w-[220px]'
+          collapsed ? 'w-[68px]' : 'w-[252px]'
         }`}
       >
         <div
