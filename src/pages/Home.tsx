@@ -81,39 +81,6 @@ function RecentlyAdded() {
   )
 }
 
-/** Compact crawlable directory: every tool as a plain text link, grouped by category. */
-function AllToolsDirectory() {
-  return (
-    <section className={`${shell} pb-12 pt-2`} aria-labelledby="all-tools-heading">
-      <h2 id="all-tools-heading" className={sectionHeading}>
-        All tools
-      </h2>
-      <p className="mt-1 text-sm text-muted">Every {tools.length} utilities, grouped by category.</p>
-      <div data-testid="seo-directory" className="mt-4 grid gap-x-8 gap-y-5 sm:grid-cols-2 lg:grid-cols-3">
-        {CATEGORY_LIST.map((item) => (
-          <div key={item}>
-            <h3 className="text-xs font-bold uppercase tracking-[0.14em] text-muted">{item}</h3>
-            <ul className="mt-1.5">
-              {tools
-                .filter((tool) => tool.category === item)
-                .map((tool) => (
-                  <li key={tool.slug}>
-                    <Link
-                      href={`/${tool.slug}`}
-                      className="text-sm leading-[1.7] text-muted transition-colors hover:text-accent hover:underline"
-                    >
-                      {tool.name}
-                    </Link>
-                  </li>
-                ))}
-            </ul>
-          </div>
-        ))}
-      </div>
-    </section>
-  )
-}
-
 /** Compact strip of tool shortcuts; hidden entirely when `slugs` resolves to nothing. */
 function ToolStrip({ heading, id, slugs }: { heading: string; id: string; slugs: string[] }) {
   const items = slugs.map(findTool).filter((tool): tool is Tool => tool !== undefined)
@@ -325,7 +292,6 @@ export default function Home() {
           <AdSlot />
         </div>
       </section>
-      <AllToolsDirectory />
     </main>
   )
 }

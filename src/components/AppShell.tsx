@@ -14,7 +14,6 @@ import {
   Film,
   Gamepad2,
   HeartPulse,
-  Home,
   Image as ImageIcon,
   Keyboard,
   Menu,
@@ -139,15 +138,15 @@ function useActiveCategory(): Exclude<Category, 'All'> | null {
 
 /**
  * Expanded category navigation shared by the desktop sidebar and the mobile
- * drawer. Every category is expanded by default so the full tool map is
- * visible at a glance; the chevron collapses it. Every entry is a real
- * <a href> so crawlers keep full link equity.
+ * drawer. Categories start collapsed — the chevron expands one; the active
+ * category's group opens automatically. Every entry is a real <a href> so
+ * crawlers keep full link equity.
  */
 function SidebarNav({ onNavigate }: { onNavigate?: () => void }) {
   const path = usePath()
   const currentTool = findTool(path.slice(1))
   const active = useActiveCategory()
-  const [open, setOpen] = useState<Set<Exclude<Category, 'All'>>>(() => new Set(CATEGORY_LIST))
+  const [open, setOpen] = useState<Set<Exclude<Category, 'All'>>>(() => new Set())
 
   // Follow the workspace when the user lands on a tool page or jumps to a
   // `/#category-*` breadcrumb/sidebar link (expand, never re-collapse).
@@ -185,17 +184,6 @@ function SidebarNav({ onNavigate }: { onNavigate?: () => void }) {
 
   return (
     <nav aria-label="Tool categories" data-testid="app-sidebar" className="flex flex-col">
-      <Link
-        href="/"
-        aria-current={active === null ? 'page' : undefined}
-        onClick={() => onNavigate?.()}
-        className={`mx-3 flex min-h-11 items-center gap-2 rounded-[10px] px-3 text-sm font-semibold transition-colors hover:bg-soft hover:text-accent ${
-          active === null ? 'bg-tint text-accent' : 'text-ink'
-        }`}
-      >
-        <Home size={16} strokeWidth={1.8} aria-hidden="true" />
-        All tools
-      </Link>
       <p className="px-6 pb-1 pt-3 text-[10px] font-bold uppercase tracking-[0.16em] text-muted">Categories</p>
       <div className="flex flex-col gap-0.5 px-3 pb-6">
         {CATEGORY_LIST.map((cat) => {

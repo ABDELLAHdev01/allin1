@@ -1,5 +1,4 @@
 import { expect, test } from '@playwright/test'
-import { tools } from '../../src/data/tools'
 
 type Box = { x: number; y: number; width: number; height: number }
 
@@ -19,7 +18,7 @@ function overlap(a: Box, b: Box): boolean {
 }
 
 test.describe('homepage', () => {
-  test('renders hero, 8 recently added cards, the sidebar and the full SEO directory', async ({ page }) => {
+  test('renders hero, 8 recently added cards and the collapsed sidebar', async ({ page }) => {
     await page.goto('/')
     await expect(page.getByRole('heading', { level: 1 })).toContainText('Every everyday tool')
     await expect(page.getByLabel('Search tools')).toBeVisible()
@@ -31,19 +30,13 @@ test.describe('homepage', () => {
       await expect(page.getByTestId('recent-grid').locator(`a[href="/${slug}"]`)).toBeVisible()
     }
 
-    // …a persistent sidebar with all 17 category accordions + counts,
-    // every category expanded by default…
+    // …a persistent sidebar with all 17 category accordions, collapsed by
+    // default, and no giant "All tools" directory.
     await expect(page.getByTestId('app-sidebar')).toBeVisible()
     await expect(page.locator('[data-testid^="sidebar-category-"]')).toHaveCount(17)
-    await expect(sidebarGroup(page, 'entertainment').locator('a[href]')).toHaveCount(5)
-    await expect(sidebarGroup(page, 'pdf-tools').locator('a[href="/merge-pdf"]')).toBeVisible()
-
-    // …and every registered tool as a crawlable text link in the SEO directory.
-    await expect(page.getByTestId('seo-directory')).toBeVisible()
-    expect(tools.length).toBe(199)
-    for (const tool of tools) {
-      await expect(page.getByTestId('seo-directory').locator(`a[href="/${tool.slug}"]`)).toHaveCount(1)
-    }
+    await expect(sidebarGroup(page, 'entertainment')).toBeHidden()
+    await expect(sidebarGroup(page, 'pdf-tools')).toBeHidden()
+    await expect(page.getByTestId('seo-directory')).toHaveCount(0)
   })
 
   test('sidebar category filters the workspace below', async ({ page }) => {
@@ -132,7 +125,8 @@ test.describe('homepage', () => {
 
   test('sidebar tool link navigation reaches every tool page', async ({ page }) => {
     await page.goto('/')
-    await sidebarCategory(page, 'Network & Domain').click()
+    await page.getByTestId('sidebar-toggle-network-domain').click()
+    await expect(sidebarGroup(page, 'network-domain')).toBeVisible()
     await sidebarGroup(page, 'network-domain').locator('a[href="/dns-lookup"]').click()
     await expect(page.getByRole('heading', { name: 'DNS Lookup' })).toBeVisible()
     await expect(page.getByRole('link', { name: 'Back to tools' })).toBeVisible()
@@ -169,16 +163,18 @@ test.describe('homepage', () => {
     }
   })
 
-  test('sidebar accordions start expanded and toggle per category', async ({ page }) => {
+  test('sidebar accordions start collapsed and expand per category', async ({ page }) => {
     await page.goto('/')
     const toggle = page.getByTestId('sidebar-toggle-entertainment')
+    await expect(toggle).toHaveAttribute('aria-expanded', 'false')
+    await expect(sidebarGroup(page, 'entertainment')).toBeHidden()
+    await toggle.click()
     await expect(toggle).toHaveAttribute('aria-expanded', 'true')
+    await expect(sidebarGroup(page, 'entertainment')).toBeVisible()
     await expect(sidebarGroup(page, 'entertainment').locator('a[href]')).toHaveCount(5)
     await toggle.click()
     await expect(toggle).toHaveAttribute('aria-expanded', 'false')
     await expect(sidebarGroup(page, 'entertainment')).toBeHidden()
-    await toggle.click()
-    await expect(sidebarGroup(page, 'entertainment').locator('a[href]')).toHaveCount(5)
   })
 
   test('collapsing the sidebar swaps to an icon rail with hover tooltips', async ({ page }) => {
