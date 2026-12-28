@@ -5,7 +5,7 @@ import { Activity, AlignLeft, AppWindow, ArrowDownUp, ArrowLeftRight, Baby, Bank
 export const categories = ['All', 'PDF Tools', 'Images & Design', 'Video Tools', 'Audio Tools', 'Typing Speed', 'Entertainment', 'Games & Randomizers', 'Games & Arcade', 'Word & Geography Quizzes', 'Finance & Money', 'Health & Fitness', 'Date, Time & Study', 'Text & Converters', 'Developer Tools', 'Online Compilers & Playgrounds', 'Network & Domain', 'Security & Auth'] as const
 export type Category = (typeof categories)[number]
 
-export type ToolMode = 'client' | 'edge'
+export type ToolMode = 'client' | 'edge' | 'local'
 
 export interface Tool {
   slug: string
@@ -1971,7 +1971,7 @@ export const tools: Tool[] = [
     category: 'Online Compilers & Playgrounds',
     keywords: ['python', 'py', 'compiler', 'interpreter', 'pyodide', 'wasm', 'run', 'online'],
     icon: Terminal,
-    mode: 'client',
+    mode: 'local',
     component: () => import('../tools/python-compiler'),
   },
   {
@@ -2011,7 +2011,7 @@ export const tools: Tool[] = [
     category: 'Online Compilers & Playgrounds',
     keywords: ['game', 'requirements', 'pc', 'specs', 'gpu', 'cpu', 'can i run', 'hardware', 'webgl', 'checker'],
     icon: Monitor,
-    mode: 'client',
+    mode: 'local',
     component: () => import('../tools/game-requirements'),
   },
 ]

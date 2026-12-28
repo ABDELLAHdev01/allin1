@@ -1,76 +1,79 @@
 import { useEffect, useRef, useState } from 'react'
 import { ArrowLeft, Search } from 'lucide-react'
 import AdSlot from '../components/AdSlot'
-import Badge from '../components/Badge'
 import { categoryAnchor } from '../components/Breadcrumbs'
 import FavoriteStar from '../components/FavoriteStar'
 import { shell } from '../components/Layout'
 import { categories, findTool, tools } from '../data/tools'
-import type { Category, Tool } from '../data/tools'
+import type { Category, Tool, ToolMode } from '../data/tools'
 import { useFavorites, useRecentTools } from '../lib/favorites'
 import { Link } from '../lib/router'
 
 const cardClasses =
-  'group relative flex min-h-[92px] w-full items-start gap-3.5 rounded-[14px] border border-line bg-surface p-4 pr-12 text-left shadow-[0_1px_2px_#171b3310] transition hover:border-accent/55 hover:bg-soft'
+  'group relative flex min-h-[112px] w-full cursor-pointer flex-col gap-2.5 rounded-[14px] border border-line bg-surface p-4 text-left shadow-[0_1px_2px_#171b3310] transition hover:-translate-y-0.5 hover:border-accent/55 hover:bg-soft hover:shadow-[0_10px_28px_#171b331f]'
+
+/** Where a tool runs, with a colour-coded dot for quick scanning. */
+const RUN_MODE: Record<ToolMode, { label: string; chip: string; dot: string }> = {
+  client: { label: 'Browser', chip: 'bg-[var(--green-bg)] text-[var(--green)]', dot: 'bg-emerald-500' },
+  local: { label: 'Local', chip: 'bg-tint text-accent', dot: 'bg-accent' },
+  edge: { label: 'Edge', chip: 'bg-soft text-muted ring-1 ring-inset ring-line', dot: 'bg-sky-500' },
+}
 
 function ToolCard({ tool }: { tool: Tool }) {
   const Icon = tool.icon
+  const run = RUN_MODE[tool.mode]
   return (
     <div className="relative">
       <Link href={`/${tool.slug}`} className={cardClasses}>
-        <span className="grid size-11 shrink-0 place-items-center rounded-[11px] bg-tint text-accent">
-          <Icon size={20} strokeWidth={1.7} aria-hidden="true" />
+        <span className="flex items-center gap-3">
+          <span className="grid size-11 shrink-0 place-items-center rounded-[11px] bg-tint text-accent">
+            <Icon size={20} strokeWidth={1.7} aria-hidden="true" />
+          </span>
+          <span className="min-w-0 text-[10px] font-bold uppercase tracking-[0.13em] text-muted">{tool.category}</span>
         </span>
-        <span className="min-w-0 flex-1">
-          <span className="flex items-start justify-between gap-2">
-            <span className="line-clamp-1 text-[15px] font-bold tracking-[-0.025em]">{tool.name}</span>
-            <span className="shrink-0 text-muted transition-colors group-hover:text-accent" aria-hidden="true">
-              <ArrowForward />
-            </span>
-          </span>
-          <span className="mt-1 flex">
-            <Badge tone={tool.mode === 'edge' ? 'accent' : 'neutral'}>{tool.mode === 'edge' ? 'Edge' : 'Browser'}</Badge>
-          </span>
-          <span title={tool.shortDescription} className="mt-1.5 line-clamp-2 block text-sm leading-[1.45] text-muted">
-            {tool.shortDescription}
-          </span>
+        <span data-testid="card-title" className="line-clamp-1 text-[15px] font-bold tracking-[-0.025em] text-ink">
+          {tool.name}
+        </span>
+        <span title={tool.shortDescription} className="truncate text-sm leading-[1.45] text-muted">
+          {tool.shortDescription}
+        </span>
+        <span
+          data-testid="card-run"
+          className={`inline-flex w-fit shrink-0 items-center gap-1.5 rounded-full px-2 py-[3px] text-[11px] font-semibold ${run.chip}`}
+        >
+          <span className={`size-1.5 rounded-full ${run.dot}`} aria-hidden="true" />
+          {run.label}
         </span>
       </Link>
-      <FavoriteStar slug={tool.slug} className="absolute right-2 top-1/2 z-10 -translate-y-1/2" />
+      <FavoriteStar slug={tool.slug} className="absolute right-2 top-2 z-10" />
     </div>
   )
 }
 
 const CATEGORY_LIST = categories.filter((item): item is Exclude<Category, 'All'> => item !== 'All')
 
-/** Curated homepage spotlight; every slug must exist in the registry. */
-const FEATURED_SLUGS = [
-  'wallpapers',
-  'random-movie-picker',
-  'random-anime-picker',
-  'image-compress',
-  'merge-pdf',
-  'json-formatter',
-  'password-generator',
-  'speed-test',
-]
+/** Newest additions first; derived from registry order so it stays current. */
+const RECENT_COUNT = 8
+const RECENT_TOOLS = [...tools].slice(-RECENT_COUNT).reverse()
 
 const sectionHeading = 'text-[22px] font-[750] tracking-[-0.045em]'
 
-/** Popular spotlight — 8 curated cards (2 rows on desktop). */
-function PopularTools() {
-  const featured = FEATURED_SLUGS.map(findTool).filter((tool): tool is Tool => tool !== undefined)
-  if (!featured.length) return null
+/** Recently added — the 8 newest tools as full cards (newest first). */
+function RecentlyAdded() {
+  if (!RECENT_TOOLS.length) return null
   return (
-    <section aria-labelledby="popular-heading">
+    <section aria-labelledby="recent-heading">
       <div className="mb-3.5 flex items-baseline justify-between gap-3">
-        <h2 id="popular-heading" className={sectionHeading}>
-          Popular tools
+        <h2 id="recent-heading" className={sectionHeading}>
+          Recently added
         </h2>
         <p className="text-sm font-medium text-muted">{tools.length} tools in the directory</p>
       </div>
-      <div data-testid="featured-grid" className="grid auto-rows-fr grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
-        {featured.map((tool) => (
+      <div
+        data-testid="recent-grid"
+        className="grid auto-rows-fr grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"
+      >
+        {RECENT_TOOLS.map((tool) => (
           <ToolCard key={tool.slug} tool={tool} />
         ))}
       </div>
@@ -150,14 +153,6 @@ function QuickAccessStrips() {
       <ToolStrip heading="Pinned Tools" id="pinned-tools-heading" slugs={favorites} />
       <ToolStrip heading="Recently Used" id="recently-used-heading" slugs={recentTools} />
     </div>
-  )
-}
-
-function ArrowForward() {
-  return (
-    <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
-      <path d="M7 17 17 7M7 7h10v10" />
-    </svg>
   )
 }
 
@@ -268,7 +263,7 @@ export default function Home() {
       <section className={`${shell} pb-8 pt-[26px]`} aria-label="Tool directory">
         {isOverview ? (
           <div className="flex flex-col gap-9">
-            <PopularTools />
+            <RecentlyAdded />
           </div>
         ) : (
           <>

@@ -19,24 +19,23 @@ function overlap(a: Box, b: Box): boolean {
 }
 
 test.describe('homepage', () => {
-  test('renders hero, 8 popular cards, the sidebar and the full SEO directory', async ({ page }) => {
+  test('renders hero, 8 recently added cards, the sidebar and the full SEO directory', async ({ page }) => {
     await page.goto('/')
     await expect(page.getByRole('heading', { level: 1 })).toContainText('Every everyday tool')
     await expect(page.getByLabel('Search tools')).toBeVisible()
 
-    // Overview: 8 curated popular cards (2 rows on desktop)…
-    await expect(page.getByRole('heading', { name: 'Popular tools' })).toBeVisible()
-    await expect(page.getByTestId('featured-grid').getByRole('link')).toHaveCount(8)
-    for (const slug of ['wallpapers', 'random-movie-picker', 'random-anime-picker', 'image-compress', 'merge-pdf', 'json-formatter', 'password-generator', 'speed-test']) {
-      await expect(page.getByTestId('featured-grid').locator(`a[href="/${slug}"]`)).toBeVisible()
+    // Overview: the 8 newest tools as cards, newest first…
+    await expect(page.getByRole('heading', { name: 'Recently added' })).toBeVisible()
+    await expect(page.getByTestId('recent-grid').getByRole('link')).toHaveCount(8)
+    for (const slug of ['game-requirements', 'game-deals', 'weather', 'online-compiler', 'python-compiler', 'js-playground', 'screen-ruler', 'sprite-sheet-editor']) {
+      await expect(page.getByTestId('recent-grid').locator(`a[href="/${slug}"]`)).toBeVisible()
     }
 
-    // …a persistent sidebar with all 17 category accordions + counts…
+    // …a persistent sidebar with all 17 category accordions + counts,
+    // every category expanded by default…
     await expect(page.getByTestId('app-sidebar')).toBeVisible()
     await expect(page.locator('[data-testid^="sidebar-category-"]')).toHaveCount(17)
-    await sidebarCategory(page, 'Entertainment').click()
     await expect(sidebarGroup(page, 'entertainment').locator('a[href]')).toHaveCount(5)
-    await sidebarCategory(page, 'PDF Tools').click()
     await expect(sidebarGroup(page, 'pdf-tools').locator('a[href="/merge-pdf"]')).toBeVisible()
 
     // …and every registered tool as a crawlable text link in the SEO directory.
@@ -53,7 +52,7 @@ test.describe('homepage', () => {
     await expect(page.locator('#directory-heading')).toHaveText('PDF Tools')
     await expect(page.getByText('19 tools')).toBeVisible()
     await expect(page.getByRole('button', { name: 'All categories' })).toBeVisible()
-    await expect(page.getByRole('heading', { name: 'Popular tools' })).toBeHidden()
+    await expect(page.getByRole('heading', { name: 'Recently added' })).toBeHidden()
   })
 
   test('sidebar Entertainment category shows its 5 tools', async ({ page }) => {
@@ -72,7 +71,7 @@ test.describe('homepage', () => {
     await sidebarCategory(page, 'PDF Tools').click()
     await expect(page.locator('#directory-heading')).toHaveText('PDF Tools')
     await page.getByRole('button', { name: 'All categories' }).click()
-    await expect(page.getByRole('heading', { name: 'Popular tools' })).toBeVisible()
+    await expect(page.getByRole('heading', { name: 'Recently added' })).toBeVisible()
     await expect(page.getByTestId('tool-grid')).toHaveCount(0)
   })
 
@@ -108,15 +107,15 @@ test.describe('homepage', () => {
     await expect(page.getByText('No tools found')).toBeVisible()
     await page.getByRole('button', { name: 'Clear filters' }).click()
     await expect(search).toHaveValue('')
-    await expect(page.getByRole('heading', { name: 'Popular tools' })).toBeVisible()
+    await expect(page.getByRole('heading', { name: 'Recently added' })).toBeVisible()
   })
 
   test('typing in the hero search swaps the overview for matching cards', async ({ page }) => {
     await page.goto('/')
     await page.getByLabel('Search tools').fill('pdf')
     await expect(page.getByRole('heading', { name: 'Matching tools' })).toBeVisible()
-    await expect(page.getByRole('heading', { name: 'Popular tools' })).toBeHidden()
-    await expect(page.getByTestId('featured-grid')).toHaveCount(0)
+    await expect(page.getByRole('heading', { name: 'Recently added' })).toBeHidden()
+    await expect(page.getByTestId('recent-grid')).toHaveCount(0)
     await expect(page.getByTestId('tool-grid').locator('a[href="/merge-pdf"]')).toBeVisible()
   })
 
@@ -151,6 +150,62 @@ test.describe('homepage', () => {
     await expect(drawer).toBeHidden()
     await expect(page.locator('#directory-heading')).toHaveText('Entertainment')
     await expect(page.getByText('5 tools', { exact: true })).toBeVisible()
+  })
+
+  test('recently added cards show category, name, one-line description and run location', async ({ page }) => {
+    await page.goto('/')
+    const grid = page.getByTestId('recent-grid')
+    await expect(grid.getByRole('link')).toHaveCount(8)
+    // Newest first: the requirements checker runs Local (on-device hardware detection)…
+    const first = grid.locator('a[href="/game-requirements"]')
+    await expect(first.getByTestId('card-title')).toHaveText('PC Game Requirements Checker')
+    await expect(first.getByText('Online Compilers & Playgrounds', { exact: true })).toBeVisible()
+    await expect(first.getByTestId('card-run')).toHaveText('Local')
+    // …and every card carries a valid run-location chip.
+    const chips = await grid.getByTestId('card-run').allTextContents()
+    expect(chips).toHaveLength(8)
+    for (const chip of chips) {
+      expect(['Browser', 'Local', 'Edge'], `run chip "${chip}"`).toContain(chip)
+    }
+  })
+
+  test('sidebar accordions start expanded and toggle per category', async ({ page }) => {
+    await page.goto('/')
+    const toggle = page.getByTestId('sidebar-toggle-entertainment')
+    await expect(toggle).toHaveAttribute('aria-expanded', 'true')
+    await expect(sidebarGroup(page, 'entertainment').locator('a[href]')).toHaveCount(5)
+    await toggle.click()
+    await expect(toggle).toHaveAttribute('aria-expanded', 'false')
+    await expect(sidebarGroup(page, 'entertainment')).toBeHidden()
+    await toggle.click()
+    await expect(sidebarGroup(page, 'entertainment').locator('a[href]')).toHaveCount(5)
+  })
+
+  test('collapsing the sidebar swaps to an icon rail with hover tooltips', async ({ page }) => {
+    await page.goto('/')
+    await page.getByTestId('sidebar-collapse').click()
+    const railItem = page.getByTestId('sidebar-rail-pdf-tools')
+    await expect(railItem).toBeVisible()
+    await expect(page.getByTestId('sidebar-category-pdf-tools')).toHaveCount(0)
+    // Hovering a rail icon reveals the category tooltip.
+    const tooltip = railItem.getByTestId('rail-tooltip')
+    await expect(tooltip).toBeHidden()
+    await railItem.hover()
+    await expect(tooltip).toBeVisible()
+    await expect(tooltip).toHaveText('PDF Tools · 19')
+    // Expanding restores the full navigation.
+    await page.getByTestId('sidebar-expand').click()
+    await expect(page.getByTestId('sidebar-category-pdf-tools')).toBeVisible()
+  })
+
+  test('the active category is highlighted with the light-purple tint', async ({ page }) => {
+    await page.goto('/')
+    await sidebarCategory(page, 'PDF Tools').click()
+    await expect(page.locator('#directory-heading')).toHaveText('PDF Tools')
+    await expect(page.locator('#category-pdf-tools')).toHaveClass(/bg-tint/)
+    // Back to the overview clears the active highlight.
+    await page.getByRole('button', { name: 'All categories' }).click()
+    await expect(page.locator('#category-pdf-tools')).not.toHaveClass(/bg-tint/)
   })
 
   test('unknown route shows the 404 page', async ({ page }) => {

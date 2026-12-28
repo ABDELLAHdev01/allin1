@@ -11,23 +11,23 @@ test.describe('favorites: pinning & recently used', () => {
     await page.goto('/')
 
     await expect(page.getByRole('heading', { name: 'Pinned Tools' })).toHaveCount(0)
-    await page.getByRole('button', { name: 'Pin Merge PDF' }).click()
-    await expect(page.getByRole('button', { name: 'Pin Merge PDF' })).toHaveAttribute('aria-pressed', 'true')
+    await page.getByRole('button', { name: 'Pin JavaScript Playground' }).click()
+    await expect(page.getByRole('button', { name: 'Pin JavaScript Playground' })).toHaveAttribute('aria-pressed', 'true')
 
     // The pin is reflected in the pinned strip immediately.
     const strip = page.locator('section[aria-labelledby="pinned-tools-heading"]')
     await expect(page.getByRole('heading', { name: 'Pinned Tools' })).toBeVisible()
-    await expect(strip.locator('a[href="/merge-pdf"]')).toHaveCount(1)
+    await expect(strip.locator('a[href="/js-playground"]')).toHaveCount(1)
 
     // Persisted: still pinned after a full reload.
     await page.reload()
-    await expect(page.getByRole('button', { name: 'Pin Merge PDF' })).toHaveAttribute('aria-pressed', 'true')
+    await expect(page.getByRole('button', { name: 'Pin JavaScript Playground' })).toHaveAttribute('aria-pressed', 'true')
     await expect(page.getByRole('heading', { name: 'Pinned Tools' })).toBeVisible()
-    await expect(strip.locator('a[href="/merge-pdf"]')).toHaveCount(1)
+    await expect(strip.locator('a[href="/js-playground"]')).toHaveCount(1)
 
     // Unpinning empties the strip again.
-    await page.getByRole('button', { name: 'Pin Merge PDF' }).click()
-    await expect(page.getByRole('button', { name: 'Pin Merge PDF' })).toHaveAttribute('aria-pressed', 'false')
+    await page.getByRole('button', { name: 'Pin JavaScript Playground' }).click()
+    await expect(page.getByRole('button', { name: 'Pin JavaScript Playground' })).toHaveAttribute('aria-pressed', 'false')
     await expect(page.getByRole('heading', { name: 'Pinned Tools' })).toHaveCount(0)
   })
 
@@ -64,9 +64,9 @@ test.describe('favorites: pinning & recently used', () => {
     })
 
     await page.goto('/')
-    await page.getByRole('button', { name: 'Pin JSON Formatter' }).click()
-    await page.goto('/json-formatter')
-    await page.getByRole('button', { name: 'Pin JSON Formatter' }).click()
+    await page.getByRole('button', { name: 'Pin JavaScript Playground' }).click()
+    await page.goto('/js-playground')
+    await page.getByRole('button', { name: 'Pin JavaScript Playground' }).click()
     await page.reload()
     await expect(page.getByRole('heading', { name: 'Pinned Tools' })).toHaveCount(0) // strips are homepage-only
 

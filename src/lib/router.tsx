@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import type { MouseEvent, ReactNode } from 'react'
+import type { AnchorHTMLAttributes, MouseEvent } from 'react'
 
 export function normalizePath(pathname: string): string {
   return pathname.replace(/\/+$/, '') || '/'
@@ -28,14 +28,17 @@ export function navigate(to: string): void {
   window.scrollTo(0, 0)
 }
 
-export function Link({ href, className, children }: { href: string; className?: string; children: ReactNode }) {
+type LinkProps = AnchorHTMLAttributes<HTMLAnchorElement> & { href: string }
+
+export function Link({ href, className, children, onClick, ...rest }: LinkProps) {
   function handleClick(event: MouseEvent<HTMLAnchorElement>) {
+    onClick?.(event)
     if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
     event.preventDefault()
     navigate(href)
   }
   return (
-    <a href={href} className={className} onClick={handleClick}>
+    <a href={href} className={className} onClick={handleClick} {...rest}>
       {children}
     </a>
   )
