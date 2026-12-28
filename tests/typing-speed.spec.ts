@@ -32,6 +32,7 @@ test.describe('Typing Speed category', () => {
 
   test('speed test: Esc restarts cleanly and results never leak into the next run', async ({ page }) => {
     await page.goto('/typing-speed-test')
+    await expect(page.getByTestId('word-display')).toBeVisible()
     await page.keyboard.type('some text to start the timer')
     await page.keyboard.press('Escape')
     await expect(page.getByTestId('results')).toHaveCount(0)
