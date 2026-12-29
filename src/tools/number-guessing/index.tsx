@@ -4,6 +4,7 @@ import AdSlot from '../../components/AdSlot'
 import ToolLayout, { toolPanel } from '../../components/ToolLayout'
 import { primaryButton, secondaryButton } from '../../components/Layout'
 import { readPersonalBest, savePersonalBest } from '../../lib/typingEngine'
+import { secureRandomBelow } from '../../lib/secureRandom'
 
 const RANGES = [100, 500, 1000] as const
 
@@ -22,7 +23,7 @@ function bestKey(max: Range): string {
 
 export default function NumberGuessingPage() {
   const [range, setRange] = useState<Range>(DEFAULT_RANGE)
-  const [secret, setSecret] = useState<number>(() => 1 + Math.floor(Math.random() * DEFAULT_RANGE))
+  const [secret, setSecret] = useState<number>(() => 1 + secureRandomBelow(DEFAULT_RANGE))
   const [input, setInput] = useState('')
   const [attempts, setAttempts] = useState(0)
   const [history, setHistory] = useState<GuessRecord[]>([])
@@ -33,7 +34,7 @@ export default function NumberGuessingPage() {
 
   function newGame(max: Range) {
     setRange(max)
-    setSecret(1 + Math.floor(Math.random() * max))
+    setSecret(1 + secureRandomBelow(max))
     setInput('')
     setAttempts(0)
     setHistory([])

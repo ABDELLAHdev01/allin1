@@ -4,6 +4,7 @@ import AdSlot from '../../components/AdSlot'
 import TextField from '../../components/TextField'
 import ToolLayout, { toolPanel } from '../../components/ToolLayout'
 import { primaryButton, secondaryButton } from '../../components/Layout'
+import { secureRandomBelow } from '../../lib/secureRandom'
 
 const MIN_SIDES = 2
 const MAX_SIDES = 1000
@@ -11,7 +12,7 @@ const MIN_DICE = 1
 const MAX_DICE = 10
 
 function rollDie(sides: number): number {
-  return 1 + (globalThis.crypto.getRandomValues(new Uint32Array(1))[0] % sides)
+  return 1 + secureRandomBelow(sides)
 }
 
 export default function DiceRollerPage() {

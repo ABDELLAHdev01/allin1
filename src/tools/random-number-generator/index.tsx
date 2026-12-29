@@ -2,18 +2,17 @@ import { useState } from 'react'
 import ToolLayout from '../../components/ToolLayout'
 import { primaryButton, secondaryButton } from '../../components/Layout'
 import { Dices } from 'lucide-react'
+import { secureRandomBelow } from '../../lib/secureRandom'
 
 function randomInts(min: number, max: number, count: number, unique: boolean): number[] | string {
   const span = max - min + 1
   if (unique && count > span) return 'Range is too small for that many unique numbers'
-  const cryptoObj = globalThis.crypto
   const results: number[] = []
   const seen = new Set<number>()
   let guard = 0
   while (results.length < count && guard < 2_000_000) {
     guard += 1
-    const random = cryptoObj.getRandomValues(new Uint32Array(1))[0]
-    const value = min + (random % span)
+    const value = min + secureRandomBelow(span)
     if (unique && seen.has(value)) continue
     seen.add(value)
     results.push(value)

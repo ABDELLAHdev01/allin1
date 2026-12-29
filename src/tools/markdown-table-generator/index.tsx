@@ -74,7 +74,11 @@ function parseRows(text: string, delimiter: Delimiter): string[][] {
 
 /** Pipes become \| so they cannot break the table; hard line breaks inside a cell collapse to spaces. */
 function escapeCell(cell: string): string {
-  return cell.trim().replace(/\|/g, '\\|').replace(/\r?\n/g, ' ')
+  return cell
+    .trim()
+    .replace(/\\/g, '\\\\')
+    .replace(/\|/g, '\\|')
+    .replace(/[\r\n]+/g, ' ')
 }
 
 /** Aligned pipe table: every cell is padded to the widest value in its column. */

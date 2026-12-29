@@ -4,18 +4,15 @@ import AdSlot from '../../components/AdSlot'
 import TextField from '../../components/TextField'
 import ToolLayout, { toolPanel } from '../../components/ToolLayout'
 import { primaryButton, secondaryButton } from '../../components/Layout'
+import { secureRandomBelow } from '../../lib/secureRandom'
 
 const MIN_TEAMS = 2
 const MAX_TEAMS = 10
 
-function randomBelow(max: number): number {
-  return globalThis.crypto.getRandomValues(new Uint32Array(1))[0] % max
-}
-
 function shuffleLocally(items: string[]): string[] {
   const shuffled = [...items]
   for (let index = shuffled.length - 1; index > 0; index -= 1) {
-    const swap = randomBelow(index + 1)
+    const swap = secureRandomBelow(index + 1)
     const temp = shuffled[index]
     shuffled[index] = shuffled[swap]
     shuffled[swap] = temp
